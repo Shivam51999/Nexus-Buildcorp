@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus One · Nexus Buildcorp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12161C;--ink2:#1b222c;--ink3:#2b3441;--paper:#F3F1EA;--card:#fff;--line:#E4E0D4;--line2:#EFECE2;--muted:#6a7280;--text:#1a1f27;
+--acc:#F5B700;--acc2:#FFE08A;--good:#168a5c;--warn:#d9820b;--bad:#cf3f3f;--info:#2563c9;--r:10px;
+--fh:'Archivo','Segoe UI',system-ui,sans-serif;--fb:'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:var(--fb);font-size:14px;color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--fh);margin:0;letter-spacing:-.01em}
+a{color:inherit}button{font-family:inherit;cursor:pointer}
+.app{display:flex;min-height:100vh}
+.side{top:0;width:236px;background:var(--ink);color:#c9d0da;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:30;transition:transform .2s}
+.brand{display:flex;align-items:center;gap:10px;padding:18px 18px 14px;color:#fff}
+.brand svg{width:30px;height:30px;flex:none}.brand b{font-family:var(--fh);font-size:17px;font-weight:800;letter-spacing:.01em;display:block;line-height:1}
+.brand small{font-size:10.5px;color:#8b95a3;letter-spacing:.14em;text-transform:uppercase}
+.nav{flex:1;overflow:auto;padding:4px 10px 12px}
+.nav h6{margin:16px 10px 6px;font:600 10.5px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#6f7a89}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;text-decoration:none;color:#c9d0da;font-weight:500;position:relative}
+.nav a svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
+.nav a:hover{background:var(--ink2);color:#fff}
+.nav a.on{background:var(--ink3);color:#fff}.nav a.on:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--acc)}
+.nav .cnt{margin-left:auto;background:var(--acc);color:#1a1400;font-size:11px;font-weight:700;border-radius:20px;padding:1px 7px}
+.sfoot{padding:12px 14px;border-top:1px solid #232b36;font-size:12px}
+.sfoot .who{color:#fff;font-weight:600;font-size:13px}.sfoot .rl{color:#8b95a3}
+.sfoot select{width:100%;margin-top:8px;background:var(--ink2);color:#fff;border:1px solid #333d4b;border-radius:6px;padding:6px}
+main{flex:1;margin-left:236px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:14px 28px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top h2{font-size:21px;font-weight:700;flex:1}.top .ham{display:none;background:none;border:0;font-size:22px}
+.top select,.top .btn{font-size:13px}.top select{width:auto;min-width:130px}
+.demo+.app .side{top:31px}.demo+.app .top{top:31px}.view{padding:22px 28px 60px;max-width:1500px}
+.demo{position:sticky;top:0;z-index:60;background:var(--acc);color:#1a1400;font-weight:600;font-size:12.5px;text-align:center;padding:6px 10px}
+.sub{color:var(--muted);margin:2px 0 18px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+.g21{grid-template-columns:2fr 1fr}.g12{grid-template-columns:1fr 2fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3 .sp{flex:1}.card h3 small{font:500 12px var(--fb);color:var(--muted)}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}.sec h3{font-size:16px}.sec small{color:var(--muted)}.sec .sp{flex:1}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.kpi.good:before{background:var(--good)}.kpi.warn:before{background:var(--warn)}.kpi.bad:before{background:var(--bad)}.kpi.info:before{background:var(--info)}.kpi.acc:before{background:var(--acc)}
+.kpi .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.kpi .v{font:800 26px var(--fh);margin:4px 0 2px;letter-spacing:-.02em}
+.kpi .s{font-size:12px;color:var(--muted)}
+.kpi.click{cursor:pointer}.kpi.click:hover{border-color:#cfc9b6}
+.tw{overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+table{border-collapse:collapse;width:100%}
+th{font:600 11px var(--fb);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);text-align:left;padding:9px 12px;background:#faf8f2;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+td{padding:9px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr.row{cursor:pointer}tbody tr.row:hover td{background:#fbf9f3}
+tr.late td:first-child{box-shadow:inset 3px 0 0 var(--bad)}tr.late td{background:#fff7f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;background:#faf8f2;border-top:1px solid var(--line)}
+.bdg{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600;white-space:nowrap;background:#ece9df;color:#555}
+.bdg.good{background:#dcf3e8;color:#0f6b46}.bdg.warn{background:#fdeccf;color:#8a5200}.bdg.bad{background:#fbdcdc;color:#9c2323}.bdg.info{background:#dce8fb;color:#1c4a99}.bdg.acc{background:var(--acc2);color:#5a4300}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:13px;color:var(--text)}
+.btn:hover{border-color:#bdb7a3}.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.pri:hover{background:#000}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#1a1400}.btn.sm{padding:4px 10px;font-size:12px}.btn.ghost{background:transparent}.btn.danger{color:var(--bad)}
+input,select,textarea{font:inherit;color:inherit;border:1px solid #d6d1c1;border-radius:8px;padding:8px 10px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+.tb{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.tb input,.tb select{width:auto;min-width:150px;padding:7px 10px;font-size:13px}.tb .sp{flex:1}.tb h3{font-size:15px;margin-right:6px}.tb .ct{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 18px;overflow:auto}
+.tabs a{padding:9px 16px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs a.on{color:var(--text);border-color:var(--acc)}.tabs a:hover{color:var(--text)}
+.pb{height:8px;background:#ece9df;border-radius:6px;overflow:hidden;min-width:70px}.pb i{display:block;height:100%;background:var(--info);border-radius:6px}
+.pb.good i{background:var(--good)}.pb.warn i{background:var(--warn)}.pb.bad i{background:var(--bad)}.pb.acc i{background:var(--acc)}
+.hb{display:grid;grid-template-columns:130px 1fr 80px;gap:10px;align-items:center;margin:7px 0;font-size:13px}.hb b{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.small{font-size:12px}.right{text-align:right}.mt{margin-top:14px}.row2{display:flex;gap:10px;align-items:center}.sp{flex:1}
+.stepper{display:flex;gap:0;margin:6px 0 4px;overflow:auto}
+.stepper .st{flex:1;min-width:104px;padding:10px 8px 10px 16px;background:#ece9df;color:#666;font-size:12px;font-weight:600;position:relative;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.stepper .st:first-child{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.stepper .st.done{background:#d3ecdf;color:#0f6b46}.stepper .st.cur{background:var(--acc);color:#1a1400}
+.alert{display:flex;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:6px;background:#fff;border:1px solid var(--line);align-items:flex-start;cursor:pointer;font-size:13px}
+.alert:hover{border-color:#bdb7a3}.alert .d{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none;background:var(--info)}
+.alert.s3 .d{background:var(--bad)}.alert.s2 .d{background:var(--warn)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:12px;align-items:start;overflow:auto}
+.col{background:#ebe8dd;border-radius:var(--r);padding:10px;min-height:120px}.col h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:#555;margin:2px 4px 10px;display:flex;justify-content:space-between}
+.tk{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.tk.late{border-left:3px solid var(--bad)}.tk b{display:block;margin-bottom:4px}.tk .m{color:var(--muted);font-size:12px;margin:2px 0}.tk .ac{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ovl{position:fixed;inset:0;background:rgba(18,22,28,.55);z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:5vh 14px;overflow:auto}
+.mdl{background:#fff;border-radius:14px;width:100%;max-width:720px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mh{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.mh h3{flex:1;font-size:17px}.x{background:none;border:0;font-size:24px;line-height:1;color:#777}
+.mb{padding:18px 20px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 20px}.fld{display:flex;flex-direction:column;gap:5px}.fld.w2{grid-column:1/-1}
+.fld span{font-size:12px;font-weight:600;color:#555}.mf{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--line);background:#faf8f2;border-radius:0 0 14px 14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:99;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.err{background:var(--bad)}
+.auth{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.auth .l{background:var(--ink);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;background-image:radial-gradient(circle at 85% 12%,rgba(245,183,0,.18),transparent 45%)}
+.auth .l h1{font-size:44px;font-weight:800;line-height:1.05;margin:26px 0 12px}.auth .l h1 em{font-style:normal;color:var(--acc)}
+.auth .vals{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:12px;color:#a9b3c0}.auth .vals b{display:block;color:#fff;font-family:var(--fh);margin-bottom:2px}
+.auth .r{display:flex;align-items:center;justify-content:center;padding:30px}.auth form{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+.auth .tabs{margin-bottom:6px}.auth .msg{font-size:13px;padding:9px 12px;border-radius:8px;background:#fbdcdc;color:#9c2323}.auth .msg.ok{background:#dcf3e8;color:#0f6b46}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:2px 0 6px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+svg text{font-family:var(--fb)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:12px}
+.vision{background:var(--ink);color:#fff;border-radius:var(--r);padding:22px 26px;background-image:radial-gradient(circle at 92% 0,rgba(245,183,0,.2),transparent 50%)}
+.vision h3{font-size:22px;margin-bottom:6px}.vision p{margin:4px 0;color:#c9d0da;max-width:820px}.vision b{color:var(--acc)}
+.cond{display:grid;grid-template-columns:34px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line2);align-items:start}.cond:last-child{border:0}
+.cond .no{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--acc);font:700 14px var(--fh);display:flex;align-items:center;justify-content:center}
+.scroll-x{overflow:auto}
+@media(max-width:1100px){.g4,.g5,.g6{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.g21,.g12{grid-template-columns:1fr}.auth{grid-template-columns:1fr}.auth .l{display:none}}
+@media(max-width:820px){.side{transform:translateX(-100%)}.side.open{transform:none}main{margin-left:0}.top .ham{display:block}.top{padding:12px 16px}.view{padding:16px}
+.g2,.g3,.g4,.g5,.g6{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.board{grid-template-columns:repeat(4,260px)}.hb{grid-template-columns:90px 1fr 70px}}
+@media(max-width:520px){.g2,.g3,.g4,.g5,.g6{grid-template-columns:1fr}}
+@media print{.side,.top .btn,.top select,.tb,.ham{display:none!important}main{margin:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* =====================================================================
+   NEXUS ONE — operating portal for Nexus Buildcorp
+   1) Run schema.sql in Supabase.  2) Paste your URL + anon key below.  3) Deploy.
+   Leave the two values empty to run in DEMO MODE (sample data, nothing is saved).
+   ===================================================================== */
+const CONFIG = {
+  SUPABASE_URL: '',          // e.g. https://abcdxyz.supabase.co
+  SUPABASE_ANON_KEY: '',     // Project settings > API > anon public key
+  ALLOWED_EMAIL_DOMAIN: ''   // e.g. 'nexusbuildcorp.com' (optional, blocks other domains at sign-up)
+};
+(()=>{'use strict';
+const DEMO = !CONFIG.SUPABASE_URL || !CONFIG.SUPABASE_ANON_KEY || !window.supabase;
+
+/* ---------- small helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,f)=>a.reduce((s,x)=>s+(+(f?f(x):x)||0),0);
+const pad=n=>String(n).padStart(2,'0');
+const ld=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>ld(new Date());
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():'id'+Math.random().toString(36).slice(2)+Date.now());
+const fmtD=d=>d?new Date(d.slice(0,10)+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
+const dd=(a,b)=>Math.round((new Date(b.slice(0,10)+'T00:00:00')-new Date(a.slice(0,10)+'T00:00:00'))/864e5);
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ld(d)};
+const fmtL=l=>{if(l==null||l==='')return '—';l=+l;const a=Math.abs(l);return a>=100?'₹'+(l/100).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr':'₹'+l.toLocaleString('en-IN',{maximumFractionDigits:1})+' L'};
+const cr=l=>(+l||0)/100;
+const fmtCr=l=>'₹'+cr(l).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr';
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const MONTHS=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
+const monthIdx=s=>((+s.slice(5,7)-1)+9)%12;
+const fyOf=s=>{const y=+s.slice(0,4),m=+s.slice(5,7),st=m>=4?y:y-1;return `FY ${st}-${String((st+1)%100).padStart(2,'0')}`};
+const curFY=()=>fyOf(today());
+const toast=(m,err)=>{const t=document.createElement('div');t.className='toast'+(err?' err':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),err?5000:2400)};
+const tone=s=>{s=String(s||'').toLowerCase();
+  if(/critical|reject|fatal|lost|overdue|blacklist|terminat/.test(s))return 'bad';
+  if(/issued|approved|received|completed|closed|paid|won|verified|rectified|resolved|active|done|handed/.test(s))return 'good';
+  if(/pending|awaiting|partly|proposal|review|objection|scrutiny|negotiation|hold|medium|high|revised|submitted|applied/.test(s))return 'warn';
+  if(/open|progress|raised|planned|lead|meeting|loi|certified|low|construction|design|mobilis|structure|finishing|contracting/.test(s))return 'info';
+  return ''};
+const bdg=(t,c)=>t?`<span class="bdg ${c??tone(t)}">${E(t)}</span>`:'';
+const pbar=(p,c)=>`<div class="pb ${c||''}"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></div>`;
+const kpi=(l,v,s,c,go)=>`<div class="kpi ${c||''} ${go?'click':''}" ${go?`data-go="${go}"`:''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
+const ICON={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',projects:'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1M3 21h18',dd:'M3 17L17 3l4 4L7 21H3zM13 7l4 4',eng:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cbd:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',qhse:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9.5',bd:'M3 17l6-6 4 4 8-8M15 7h6v6',tasks:'M4 4h16v16H4zM8 12l3 3 5-6',plan:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',admin:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8'};
+const ico=n=>`<svg viewBox="0 0 24 24"><path d="${ICON[n]}"/></svg>`;
+const LOGO='<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#F5B700"/><path d="M9 23V9l14 14V9" stroke="#12161C" stroke-width="3.2" fill="none"/></svg>';
+
+/* ---------- roles & access (mirrors schema.sql) ---------- */
+const ROLES={admin:'Administrator',ceo:'CEO',coo:'COO',vp:'VP – Nexus',gm_eng:'GM Engineering',pm:'Project Manager (Engg)',gm_cbd:'GM Contracts & Billing',cbd:'CBD Team',gm_dd:'GM Design & Development',dd:'D&D Team',bd:'Business Development',finance:'Finance',qhse:'QHSE',planning:'Planning',pending:'Awaiting access'};
+const EX=['admin','ceo','coo','vp'], ALL=[...EX,'gm_eng','pm','gm_cbd','cbd','gm_dd','dd','bd','finance','qhse','planning'], SCOPED=['pm','cbd','dd'];
+const ACC={
+ projects:[ALL,EX],project_members:[ALL,[...EX,'gm_eng']],settings:[ALL,['admin','ceo']],
+ aop_targets:[[...EX,'gm_eng','gm_cbd','gm_dd','finance','bd','planning'],['admin','ceo']],
+ billing_plan:[[...EX,'gm_eng','pm','gm_cbd','finance','planning'],[...EX,'gm_eng','planning']],
+ design_items:[ALL,[...EX,'gm_dd','dd']],approvals:[ALL,[...EX,'gm_dd','dd']],design_changes:[ALL,[...EX,'gm_dd','dd','gm_eng','pm']],
+ progress_updates:[ALL,[...EX,'gm_eng','pm','planning']],milestones:[ALL,[...EX,'gm_eng','pm','planning']],
+ site_issues:[ALL,[...EX,'gm_eng','pm','planning','gm_cbd','cbd','gm_dd','dd','qhse']],
+ labour_requests:[[...EX,'gm_eng','pm','planning','gm_cbd','cbd'],[...EX,'gm_eng','pm','planning','gm_cbd','cbd']],
+ contractors:[[...EX,'gm_eng','pm','planning','gm_cbd','cbd','finance','qhse'],[...EX,'gm_cbd','cbd']],
+ contractor_wos:[[...EX,'gm_eng','pm','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd']],
+ ra_bills:[[...EX,'gm_eng','pm','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd','gm_eng','pm','finance']],
+ client_invoices:[[...EX,'gm_eng','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd','finance']],
+ contractor_reviews:[[...EX,'gm_eng','pm','gm_cbd','cbd','qhse'],[...EX,'gm_eng','pm','gm_cbd','cbd','qhse']],
+ incidents:[ALL,[...EX,'gm_eng','pm','qhse']],quality_items:[ALL,[...EX,'gm_eng','pm','qhse','gm_dd']],
+ bd_pipeline:[[...EX,'bd','finance','gm_cbd'],[...EX,'bd']],risks:[[...EX,'gm_eng','gm_cbd','gm_dd','finance'],EX],
+ tasks:[ALL,ALL],profiles:[ALL,['admin']]
+};
+const TABLES=Object.keys(ACC);
+
+/* ---------- state ---------- */
+const S={user:null,profile:null,data:{},fy:curFY(),route:['home'],sb:null,demo:DEMO,ls:{}};
+const role=()=>S.profile?.role;
+const isExec=()=>EX.includes(role());
+const canR=n=>!!ACC[n]?.[0].includes(role());
+const canW=n=>!!ACC[n]?.[1].includes(role());
+const myProjIds=()=>(S.data.project_members||[]).filter(m=>m.user_id===S.user?.id).map(m=>m.project_id);
+function rows(n){
+  let r=S.data[n]||[];
+  if(S.demo){
+    if(!canR(n))return [];
+    if(SCOPED.includes(role())){const ids=myProjIds();
+      if(n==='projects')r=r.filter(p=>ids.includes(p.id));
+      else if(r[0]&&'project_id' in r[0])r=r.filter(x=>!x.project_id||ids.includes(x.project_id));}
+    if(n==='tasks'&&!isExec())r=r.filter(t=>t.assigned_to===S.user.id||t.assigned_by===S.user.id);
+  }
+  return r;
+}
+const byId=(n,id)=>(S.data[n]||[]).find(x=>x.id===id);
+const pname=id=>byId('projects',id)?.name||'—';
+const cname=id=>byId('contractors',id)?.name||'—';
+const uname=id=>byId('profiles',id)?.full_name||'—';
+const setting=(k,d)=>{const r=(S.data.settings||[]).find(x=>x.key===k);return r?r.value:d};
+const isOutside=p=>p.client_type==='Outside developer';
+
+/* ---------- option lists ---------- */
+const STAGES=['Concept & Design','Approvals','Contracting & Mobilisation','Structure','Finishing & MEP','Handover','Post-handover (FM)'];
+const DISC=['Architecture','Structure','MEP – Electrical','MEP – Plumbing & Fire','HVAC','Landscape','Interiors & Finishing','Façade','Infrastructure & Services'];
+const DSTAT=['Planned','In progress','Under review','Issued for construction','Revised','On hold'];
+const AUTH=['PCMC','PMC','PMRDA','MahaRERA','Fire Department','Environment (SEIAA)','AAI / Airport','Tree Authority','Water & Drainage','MSEDCL','Other'];
+const TRADES=['Mason','Shuttering / Carpenter','Bar bender','Helper','Plumber','Electrician','Tiler','Painter','Waterproofing','Aluminium / Glazing','Other'];
+const SEV=['Low','Medium','High','Critical'];
+
+/* ---------- entity definitions (drive forms, lists, CSV) ---------- */
+const F=(k,l,t='text',o={})=>({k,l,t,...o});
+const SL=(k,l,opts,o={})=>F(k,l,'sel',{opts,...o});
+const PR=F('project_id','Project','project',{req:1,list:1});
+const ENT={
+ projects:{label:'project',plural:'Projects',fields:[F('name','Project name','text',{req:1,list:1}),F('code','Short code'),F('client_name','Client','text',{list:1}),SL('client_type','Client type',['Mangalam Group','Outside developer'],{list:1}),F('location','Location'),SL('stage','Lifecycle stage',STAGES,{list:1}),SL('status','Status',['Active','On hold','Handed over','Completed (FM transfer)']),F('wo_in_hand','Work in hand at start of plan FY','money'),F('fy_plan','Billing plan for plan FY','money'),F('profit_pct','Planned profit %','pct'),F('towers','Towers / buildings','int'),F('start_date','Start date','date'),F('committed_handover','Committed handover','date'),F('actual_handover','Actual handover','date'),F('notes','Notes','textarea',{w:1})],defaults:{client_name:'Mangalam Landmarks',client_type:'Mangalam Group',stage:'Concept & Design',status:'Active',profit_pct:5}},
+ design_items:{label:'drawing / deliverable',plural:'Drawing register',sort:['due_date','asc'],late:r=>r.due_date&&r.due_date<today()&&r.status!=='Issued for construction',fields:[PR,SL('discipline','Discipline',DISC,{req:1,list:1}),F('title','Drawing / deliverable','text',{req:1,list:1,w:1}),F('drawing_no','Drawing no.','text',{list:1}),F('rev','Revision'),SL('status','Status',DSTAT,{req:1,list:1,filter:1}),F('due_date','Due','date',{list:1}),F('issued_date','Issued on','date'),F('owner_id','Owner','user',{list:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Planned',rev:'R0'}},
+ approvals:{label:'approval',plural:'Statutory approvals',sort:['expected_date','asc'],late:r=>r.expected_date&&r.expected_date<today()&&!['Received','Rejected'].includes(r.status),fields:[PR,SL('authority','Authority',AUTH,{list:1}),F('approval_type','Approval / permission','text',{req:1,list:1,w:1}),F('ref_no','Reference no.'),F('applied_date','Applied on','date'),F('expected_date','Expected by','date',{list:1}),F('received_date','Received on','date'),SL('status','Status',['Not started','Applied','Under scrutiny','Objection raised','Received','Rejected'],{req:1,list:1,filter:1}),F('owner_id','Owner','user',{list:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Not started'}},
+ design_changes:{label:'RFI / change',plural:'RFIs & design changes',sort:['due_date','asc'],late:r=>r.due_date&&r.due_date<today()&&r.status!=='Closed',fields:[PR,SL('kind','Type',['RFI','Design change','Value engineering'],{list:1}),F('title','Title','text',{req:1,list:1,w:1}),F('description','Details','textarea',{w:1}),F('raised_on','Raised on','date',{list:1}),F('due_date','Response due','date',{list:1}),F('closed_on','Closed on','date'),SL('impact','Impact',['None','Cost','Time','Cost & time'],{list:1}),SL('status','Status',['Open','Responded','Closed'],{list:1,filter:1}),F('owner_id','Owner','user')],defaults:{kind:'RFI',status:'Open',impact:'None',raised_on:''}},
+ progress_updates:{label:'progress update',plural:'Daily progress (DPR)',sort:['update_date','desc'],fields:[PR,F('update_date','Date','date',{req:1,list:1}),F('tower','Tower / block','text',{list:1}),F('planned_pct','Planned cumulative progress','pct',{list:1}),F('actual_pct','Actual cumulative progress','pct',{req:1,list:1}),F('labour_count','Labour on site','int',{list:1}),F('work_done','Work done today','textarea',{w:1}),F('next_plan','Plan for next days','textarea',{w:1}),F('blockers','Blockers','textarea',{w:1})],defaults:{}},
+ milestones:{label:'milestone',plural:'Milestones & schedule',sort:['planned_date','asc'],late:r=>r.status!=='Completed'&&!r.actual_date&&(r.forecast_date||r.planned_date)&&(r.forecast_date||r.planned_date)<today(),fields:[PR,F('tower','Tower / block','text',{list:1}),F('name','Milestone','text',{req:1,list:1,w:1}),F('planned_date','Baseline date','date',{req:1,list:1}),F('forecast_date','Forecast date','date',{list:1}),F('actual_date','Actual date','date',{list:1}),SL('status','Status',['Pending','In progress','Completed'],{list:1,filter:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Pending'}},
+ site_issues:{label:'issue',plural:'Issues & bottlenecks',sort:['due_date','asc'],late:r=>r.due_date&&r.due_date<today()&&!['Resolved','Closed'].includes(r.status),fields:[PR,F('title','Issue','text',{req:1,list:1,w:1}),SL('category','Category',['Design','Approval','Material','Labour','Contractor','Payment','Client decision','Weather','Safety','Other'],{list:1}),SL('severity','Severity',SEV,{list:1}),SL('owner_dept','Owning department',['Design & Development','Engineering','Contracts & Billing','Finance','QHSE','Client','Management'],{list:1}),F('raised_on','Raised on','date'),F('due_date','Resolve by','date',{list:1}),SL('status','Status',['Open','In progress','Resolved','Closed'],{list:1,filter:1}),F('escalated','Escalated to CEO / COO','bool'),F('resolution','Resolution','textarea',{w:1})],defaults:{severity:'Medium',status:'Open'}},
+ labour_requests:{label:'labour requirement',plural:'Labour: requirement vs supply',sort:['from_date','desc'],late:r=>r.from_date<=today()&&(r.to_date||'9')>=today()&&(r.supplied_count||0)<(r.required_count||0),fields:[PR,SL('trade','Trade',TRADES,{req:1,list:1}),F('from_date','From','date',{req:1,list:1}),F('to_date','To','date',{list:1}),F('required_count','Required (PM)','int',{req:1,list:1}),F('supplied_count','Supplied (CBD)','int',{list:1}),F('contractor_id','Supplying contractor','contractor',{list:1}),F('verified_count','Verified on site (PM)','int',{list:1}),F('notes','Notes','textarea',{w:1})],defaults:{}},
+ contractors:{label:'contractor',plural:'Contractors & vendors',sort:['name','asc'],fields:[F('name','Name','text',{req:1,list:1}),F('trades','Trades / scope','text',{list:1}),F('contact_person','Contact person','text',{list:1}),F('phone','Phone','text',{list:1}),F('gst_no','GST no.'),SL('status','Status',['Active','On hold','Blacklisted'],{list:1,filter:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Active'}},
+ contractor_wos:{label:'contractor work order',plural:'Contractor work orders',sort:['start_date','desc'],fields:[PR,F('contractor_id','Contractor','contractor',{req:1,list:1}),F('wo_no','WO no.','text',{list:1}),F('scope','Scope of work','text',{req:1,list:1,w:1}),F('value','WO value','money',{list:1}),F('start_date','Start','date'),F('end_date','End','date'),SL('status','Status',['Active','Completed','Terminated'],{list:1,filter:1})],defaults:{status:'Active'}},
+ ra_bills:{label:'RA bill',plural:'Contractor RA bills',sort:['bill_date','desc'],late:r=>r.status==='Submitted'&&r.bill_date&&dd(r.bill_date,today())>15,fields:[PR,F('contractor_id','Contractor','contractor',{req:1,list:1}),F('bill_no','Bill no.','text',{list:1}),F('bill_date','Bill date','date',{list:1}),F('due_date','Payment due','date'),F('gross_amount','Gross (as billed)','money',{list:1}),F('certified_amount','Certified','money',{list:1}),F('deductions','Deductions','money'),SL('status','Status',['Submitted','Engg verified','CBD certified','Approved','Paid','Rejected'],{req:1,list:1,filter:1}),F('paid_date','Paid on','date'),F('remarks','Remarks','textarea',{w:1})],defaults:{status:'Submitted'}},
+ client_invoices:{label:'client invoice',plural:'Client invoices (Nexus → developer)',sort:['inv_date','desc'],late:r=>r.due_date&&r.due_date<today()&&r.status!=='Received',fields:[PR,F('inv_no','Invoice no.','text',{list:1}),F('inv_date','Invoice date','date',{req:1,list:1}),F('due_date','Payment due','date',{list:1}),F('description','Description / milestone','text',{w:1}),F('amount','Invoice amount (excl. GST)','money',{req:1,list:1}),F('received_amount','Received so far','money',{list:1}),F('received_date','Last received on','date'),SL('status','Status',['Raised','Submitted to client','Partly received','Received'],{list:1,filter:1})],defaults:{status:'Raised',received_amount:0}},
+ contractor_reviews:{label:'contractor rating',plural:'Contractor ratings (by department)',sort:['review_date','desc'],fields:[F('contractor_id','Contractor','contractor',{req:1,list:1}),F('project_id','Project','project',{list:1}),SL('dept','Rated by department',['Quality','Safety','Contracts','Engineering'],{req:1,list:1}),F('score','Score (1 poor – 5 excellent)','int',{req:1,list:1}),F('review_date','Date','date',{list:1}),F('comment','Comment','textarea',{w:1})],defaults:{}},
+ incidents:{label:'incident',plural:'Safety incidents',sort:['incident_date','desc'],fields:[PR,F('incident_date','Date','date',{req:1,list:1}),SL('type','Type',['Near miss','First aid','Medical treatment','Lost time injury','Fatality','Property damage','Fire','Environmental'],{req:1,list:1}),SL('severity','Severity',SEV,{list:1}),F('description','What happened','textarea',{req:1,w:1}),F('injured_count','People injured','int',{list:1}),F('root_cause','Root cause','textarea',{w:1}),F('corrective_action','Corrective action','textarea',{w:1}),SL('status','Status',['Open','Closed'],{list:1,filter:1})],defaults:{status:'Open',injured_count:0}},
+ quality_items:{label:'quality item',plural:'Quality: NCRs, snags & audits',sort:['due_date','asc'],late:r=>r.due_date&&r.due_date<today()&&!['Verified','Closed'].includes(r.status),fields:[PR,SL('kind','Type',['NCR','Snag','Quality audit','Checklist failure','Handover snag'],{list:1}),F('title','Description','text',{req:1,list:1,w:1}),F('location_ref','Location (tower / floor / unit)','text',{list:1}),SL('severity','Severity',SEV,{list:1}),F('contractor_id','Responsible contractor','contractor',{list:1}),F('raised_on','Raised on','date'),F('due_date','Rectify by','date',{list:1}),F('closed_on','Closed on','date'),SL('status','Status',['Open','Rectified','Verified','Closed'],{list:1,filter:1})],defaults:{status:'Open',severity:'Medium'}},
+ bd_pipeline:{label:'opportunity',plural:'Outside-developer pipeline',sort:['expected_close','asc'],fields:[F('developer','Developer / promoter','text',{req:1,list:1}),F('project_name','Project','text',{list:1}),F('location','Location','text',{list:1}),SL('stage','Stage',['Lead','Meeting','Proposal','LoI signed','Negotiation','Work order won','Lost'],{req:1,list:1,filter:1}),F('est_value','Estimated construction value','money',{list:1}),F('probability','Probability %','pct',{list:1}),F('expected_close','Expected close','date',{list:1}),F('owner_id','Nexus owner','user',{list:1}),F('next_step','Next step','text',{w:1}),F('notes','Notes','textarea',{w:1})],defaults:{stage:'Lead',probability:10}},
+ risks:{label:'risk',plural:'Risk register',sort:['title','asc'],fields:[F('title','Risk','text',{req:1,list:1,w:1}),SL('category','Category',['Execution','Orders & Growth','Client concentration','Margin','People & Leadership','Cash & Governance','Safety','Quality','Other'],{list:1}),F('likelihood','Likelihood (1–5)','int',{list:1}),F('impact','Impact (1–5)','int',{list:1}),F('owner_id','Owner','user',{list:1}),SL('status','Status',['Open','Mitigating','Accepted','Closed'],{list:1,filter:1}),F('review_date','Next review','date'),F('mitigation','Mitigation','textarea',{w:1})],defaults:{status:'Open'}},
+ aop_targets:{label:'AOP year',plural:'Annual operating plan',sort:['fy','asc'],fields:[F('fy','Financial year (e.g. FY 2027-28)','text',{req:1,list:1}),F('turnover','Turnover','money',{list:1}),F('order_book_start','Order book needed at start','money',{list:1}),F('billed_share_pct','Share of order book billed','pct',{list:1}),F('new_orders','New orders in the year','money',{list:1}),F('outside_share_pct','Work from outside developers','pct',{list:1}),F('margin_pct','Target margin','pct',{list:1})],defaults:{}},
+ tasks:{label:'task',plural:'Tasks',sort:['due_date','asc'],canEdit:r=>isExec()||r.assigned_by===S.user.id,fields:[F('title','Task','text',{req:1,w:1}),F('description','Details','textarea',{w:1}),F('assigned_to','Assign to','user',{req:1}),F('project_id','Project (optional)','project'),SL('dept','Department',['Design & Development','Engineering','Contracts & Billing','Finance','QHSE','Business Development','Management']),SL('priority','Priority',['Low','Medium','High','Critical']),F('due_date','Due date','date',{req:1})],defaults:{priority:'Medium',status:'Open'}}
+};
+const LATE_TABLE_TONE=e=>e.late;
+
+/* ---------- data layer ---------- */
+async function fetchAll(t){let out=[],from=0,step=1000;const ok=t==='settings'?'key':'id';
+  for(;;){const {data,error}=await S.sb.from(t).select('*').order(ok).range(from,from+step-1);
+    if(error){console.warn('load',t,error.message);break}out=out.concat(data);if(data.length<step)break;from+=step}return out}
+async function loadAll(){const r=await Promise.all(TABLES.map(t=>fetchAll(t)));TABLES.forEach((t,i)=>S.data[t]=r[i])}
+async function reload(t){if(!S.demo)S.data[t]=await fetchAll(t)}
+async function dbIns(t,row){
+  if(S.demo){const r={id:uid(),created_at:new Date().toISOString(),created_by:S.user.id,...row};S.data[t].push(r);return r}
+  const {data,error}=await S.sb.from(t).insert(row).select().single();if(error)throw error;S.data[t].push(data);return data}
+async function dbUpd(t,id,patch,key='id'){
+  if(S.demo){const r=S.data[t].find(x=>x[key]===id);Object.assign(r,patch);return r}
+  const {data,error}=await S.sb.from(t).update(patch).eq(key,id).select().single();if(error)throw error;
+  const i=S.data[t].findIndex(x=>x[key]===id);if(i>=0)S.data[t][i]=data;return data}
+async function dbDel(t,id){
+  if(!S.demo){const {error}=await S.sb.from(t).delete().eq('id',id);if(error)throw error}
+  S.data[t]=S.data[t].filter(x=>x.id!==id)}
+async function dbSetting(key,value){
+  if(S.demo){const r=S.data.settings.find(x=>x.key===key);r?r.value=value:S.data.settings.push({key,value});return}
+  const {error}=await S.sb.from('settings').upsert({key,value});if(error)throw error;await reload('settings')}
+
+/* ---------- modal + generic form ---------- */
+function modal(html){$('#modal').innerHTML=`<div class="ovl"><div class="mdl">${html}</div></div>`;
+  $('#modal').onclick=e=>{if(e.target.classList.contains('ovl')||e.target.closest('[data-close]'))closeModal()}}
+const closeModal=()=>{$('#modal').innerHTML='';$('#modal').onclick=null};
+function optsFor(f){
+  if(f.t==='project')return rows('projects').map(p=>[p.id,p.name]);
+  if(f.t==='contractor')return rows('contractors').map(c=>[c.id,c.name]);
+  if(f.t==='user')return (S.data.profiles||[]).filter(p=>p.active&&p.role!=='pending').map(p=>[p.id,`${p.full_name||p.email} · ${ROLES[p.role]||p.role}`]);
+  return (f.opts||[]).map(o=>[o,o])}
+function fieldHTML(f,v){
+  const id='f_'+f.k;let inp;v=v??'';
+  if(f.t==='textarea')inp=`<textarea id="${id}" rows="3">${E(v)}</textarea>`;
+  else if(['num','money','pct','int'].includes(f.t))inp=`<input id="${id}" type="number" step="${f.t==='int'?1:'any'}" ${f.t==='pct'?'min="0" max="100"':''} value="${E(v)}">`;
+  else if(f.t==='date')inp=`<input id="${id}" type="date" value="${E(v)}">`;
+  else if(f.t==='bool')inp=`<input id="${id}" type="checkbox" style="width:auto" ${v?'checked':''}>`;
+  else if(['sel','project','contractor','user'].includes(f.t))inp=`<select id="${id}"><option value=""></option>${optsFor(f).map(([k,l])=>`<option value="${E(k)}" ${String(k)===String(v)?'selected':''}>${E(l)}</option>`).join('')}</select>`;
+  else inp=`<input id="${id}" type="text" value="${E(v)}">`;
+  return `<label class="fld ${f.w?'w2':''}"><span>${E(f.l)}${f.req?' *':''}${f.t==='money'?' (₹ Lakh)':''}</span>${inp}</label>`}
+function collect(fields){const o={};for(const f of fields){const el=$('#f_'+f.k);if(!el)continue;let v;
+  if(f.t==='bool')v=el.checked;else{v=el.value;if(v==='')v=null;else if(['num','money','pct','int'].includes(f.t))v=Number(v)}o[f.k]=v}return o}
+function openForm(name,id,def={}){
+  const en=ENT[name],r=id?rows(name).find(x=>x.id===id)||byId(name,id):null;
+  const w=canW(name)&&(!en.canEdit||!r||en.canEdit(r));
+  const val=k=>r?r[k]:(def[k]!==undefined?def[k]:(en.defaults?.[k]));
+  modal(`<div class="mh"><h3>${r?(w?'Edit':'View'):'Add'} ${E(en.label)}</h3><button class="x" data-close>×</button></div>
+  <form id="frm"><div class="fg">${en.fields.map(f=>fieldHTML(f,val(f.k))).join('')}</div>
+  <div class="mf">${r&&w?'<button type="button" class="btn ghost danger" id="del">Delete</button>':''}<span class="sp"></span><button type="button" class="btn ghost" data-close>Close</button>${w?'<button class="btn pri">Save</button>':''}</div></form>`);
+  if(!w)$$('#frm input,#frm select,#frm textarea').forEach(x=>x.disabled=true);
+  $('#frm').onsubmit=async e=>{e.preventDefault();const o=collect(en.fields);
+    for(const f of en.fields)if(f.req&&(o[f.k]==null||o[f.k]===''))return toast(`${f.l} is required`,1);
+    if(name==='tasks'&&!r){o.assigned_by=S.user.id;o.status='Open'}
+    if(name==='design_changes'&&!r&&!o.raised_on)o.raised_on=today();
+    try{r?await dbUpd(name,r.id,o):await dbIns(name,o);closeModal();toast('Saved');render()}catch(er){toast(er.message||'Could not save',1)}};
+  if($('#del'))$('#del').onclick=async()=>{if(!confirm('Delete this record?'))return;try{await dbDel(name,r.id);closeModal();toast('Deleted');render()}catch(er){toast(er.message,1)}}}
+
+/* ---------- generic list widget ---------- */
+function cell(f,r){const v=r[f.k];
+  switch(f.t){case 'project':return E(pname(v));case 'contractor':return E(cname(v));case 'user':return E(uname(v));
+  case 'money':return v==null?'':fmtL(v);case 'pct':return v==null?'':v+'%';case 'int':return v==null?'':v;
+  case 'date':return fmtD(v);case 'bool':return v?'✓':'';
+  case 'sel':return ['status','severity','priority','stage'].includes(f.k)?bdg(v):E(v);
+  default:return E(v)}}
+const numCol=f=>['money','pct','int','num'].includes(f.t);
+function csvOut(name,list){const en=ENT[name];
+  const cv=(f,r)=>{let v=r[f.k];if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return '"'+String(v??'').replace(/"/g,'""')+'"'};
+  const txt=[en.fields.map(f=>'"'+f.l+'"').join(','),...list.map(r=>en.fields.map(f=>cv(f,r)).join(','))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=`nexus-${name}-${today()}.csv`;a.click()}
+function listMount(el){
+  const name=el.dataset.list,proj=el.dataset.project||'',en=ENT[name],title=el.dataset.title||en.plural;
+  const key=name+'|'+proj+'|'+title,st=(S.ls[key]=S.ls[key]||{q:'',f:'',p:''});
+  const cols=en.fields.filter(f=>f.list&&!(proj&&f.k==='project_id'));
+  const sf=en.fields.find(f=>f.filter),hasP=!proj&&en.fields.some(f=>f.k==='project_id');
+  const w=canW(name);
+  el.innerHTML=`<div class="tb"><h3>${E(title)}</h3><span class="ct"></span><span class="sp"></span>
+   <input placeholder="Search…" value="${E(st.q)}" data-q>
+   ${hasP?`<select data-p><option value="">All projects</option>${rows('projects').map(p=>`<option value="${p.id}" ${st.p===p.id?'selected':''}>${E(p.name)}</option>`).join('')}</select>`:''}
+   ${sf?`<select data-f><option value="">All ${E(sf.l.toLowerCase())}</option>${sf.opts.map(o=>`<option ${st.f===o?'selected':''}>${E(o)}</option>`).join('')}</select>`:''}
+   <button class="btn sm" data-csv>Export CSV</button>${w?`<button class="btn sm pri" data-add>+ Add</button>`:''}</div><div class="tw"></div>`;
+  const body=()=>{
+    let list=rows(name).slice();if(proj)list=list.filter(r=>r.project_id===proj);else if(st.p)list=list.filter(r=>r.project_id===st.p);
+    if(sf&&st.f)list=list.filter(r=>r[sf.k]===st.f);
+    if(st.q){const q=st.q.toLowerCase();list=list.filter(r=>en.fields.some(f=>{let v=r[f.k];if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return String(v??'').toLowerCase().includes(q)}))}
+    if(en.sort){const[k,d]=en.sort;list.sort((a,b)=>{const x=a[k]??'',y=b[k]??'';return (x<y?-1:x>y?1:0)*(d==='desc'?-1:1)})}
+    $('.ct',el).textContent=list.length+' record'+(list.length===1?'':'s');
+    const money=cols.filter(f=>f.t==='money');
+    $('.tw',el).innerHTML=list.length?`<table><thead><tr>${cols.map(f=>`<th class="${numCol(f)?'n':''}">${E(f.l)}</th>`).join('')}</tr></thead><tbody>${list.map(r=>`<tr class="row ${en.late&&en.late(r)?'late':''}" data-id="${r.id}">${cols.map(f=>`<td class="${numCol(f)?'n':''}">${cell(f,r)}</td>`).join('')}</tr>`).join('')}</tbody>${money.length&&list.length>1?`<tfoot><tr>${cols.map((f,i)=>`<td class="${numCol(f)?'n':''}">${f.t==='money'?fmtL(sum(list,x=>x[f.k])):(i===0?'Total':'')}</td>`).join('')}</tr></tfoot>`:''}</table>`:`<div class="empty">Nothing here yet.${w?' Use “+ Add” to create the first record.':''}</div>`;
+    $$('tr.row',el).forEach(tr=>tr.onclick=()=>openForm(name,tr.dataset.id));
+    el._list=list};
+  $('[data-q]',el).oninput=e=>{st.q=e.target.value;body()};
+  if($('[data-p]',el))$('[data-p]',el).onchange=e=>{st.p=e.target.value;body()};
+  if($('[data-f]',el))$('[data-f]',el).onchange=e=>{st.f=e.target.value;body()};
+  $('[data-csv]',el).onclick=()=>csvOut(name,el._list||[]);
+  if($('[data-add]',el))$('[data-add]',el).onclick=()=>openForm(name,null,proj?{project_id:proj}:(st.p?{project_id:st.p}:{}));
+  body()}
+const LM=(name,o={})=>`<div class="mt" data-list="${name}" ${o.project?`data-project="${o.project}"`:''} ${o.title?`data-title="${E(o.title)}"`:''}></div>`;
+
+/* ---------- charts ---------- */
+function chart({labels,series,h=230,unit='Cr'}){
+  const W=760,pl=46,pr=10,pt=12,pb=26,iw=W-pl-pr,ih=h-pt-pb,n=labels.length;
+  const all=series.flatMap(s=>s.v);let mx=Math.max(1,...all)*1.12;const mag=Math.pow(10,Math.floor(Math.log10(mx)));mx=Math.ceil(mx/mag*2)/2*mag;
+  const y=v=>pt+ih-(v/mx)*ih,gw=iw/n,bars=series.filter(s=>s.type!=='line'),bw=Math.min(26,gw*0.72/Math.max(1,bars.length));
+  let g='';for(let i=0;i<=4;i++){const v=mx*i/4,yy=y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#ece9df"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10.5" fill="#8a8f98">${+v.toFixed(v<10?1:0)}</text>`}
+  labels.forEach((l,i)=>g+=`<text x="${pl+gw*i+gw/2}" y="${h-8}" text-anchor="middle" font-size="11" fill="#6a7280">${E(l)}</text>`);
+  bars.forEach((s,j)=>s.v.forEach((v,i)=>{const x=pl+gw*i+gw/2-(bars.length*bw)/2+j*bw,hh=Math.max(0,ih-(y(v)-pt));g+=`<rect x="${x}" y="${y(v)}" width="${bw-2}" height="${hh}" rx="2" fill="${s.color}"><title>${E(s.name)} ${E(labels[i])}: ${v.toFixed(2)} ${unit}</title></rect>`}));
+  series.filter(s=>s.type==='line').forEach(s=>{const pts=s.v.map((v,i)=>v==null?null:`${pl+gw*i+gw/2},${y(v)}`).filter(Boolean);
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.4" ${s.dash?'stroke-dasharray="5 4"':''}/>`;
+    s.v.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${pl+gw*i+gw/2}" cy="${y(v)}" r="3" fill="${s.color}"><title>${E(s.name)} ${E(labels[i])}: ${v.toFixed(2)} ${unit}</title></circle>`})});
+  return `<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${E(s.name)}</span>`).join('')}<span>(₹ ${unit})</span></div><svg viewBox="0 0 ${W} ${h}" width="100%" role="img">${g}</svg>`}
+const hbars=(items,fmt=v=>v,max)=>{const m=max||Math.max(1,...items.map(i=>i.v));return items.map(i=>`<div class="hb"><span title="${E(i.l)}">${E(i.l)}</span>${pbar(i.v/m*100,i.c)}<b>${fmt(i.v)}</b></div>`).join('')||'<div class="empty">No data yet</div>'};
+
+/* ---------- metrics (all money in ₹ Lakh) ---------- */
+const planFY=()=>setting('plan_fy','FY 2026-27');
+const nextFY=fy=>{const s=+fy.slice(3,7)+1;return `FY ${s}-${String((s+1)%100).padStart(2,'0')}`};
+const monthsDone=fy=>{const n=curFY();return fy===n?monthIdx(today()):(fy<n?12:0)};
+const fyStartDate=fy=>`${fy.slice(3,7)}-04-01`;
+function planMonths(p,fy){
+  const bp=rows('billing_plan').filter(b=>b.project_id===p.id&&b.fy===fy);
+  if(bp.length){const a=Array(12).fill(0);bp.forEach(b=>a[b.month_idx]+=+b.amount||0);return a}
+  return Array(12).fill(fy===planFY()?(+p.fy_plan||0)/12:0)}
+function towerLatest(pid){const by={};rows('progress_updates').filter(x=>x.project_id===pid&&x.actual_pct!=null).sort((a,b)=>a.update_date<b.update_date?-1:1).forEach(x=>by[x.tower||'—']=x);return Object.values(by)}
+function projM(p,fy=S.fy){
+  const inv=rows('client_invoices').filter(i=>i.project_id===p.id&&i.inv_date&&fyOf(i.inv_date)===fy),billed=sum(inv,i=>i.amount);
+  const pm=planMonths(p,fy),plan=fy===planFY()?(+p.fy_plan||0):sum(pm),mi=monthsDone(fy);
+  const act=Array(12).fill(0);inv.forEach(i=>act[monthIdx(i.inv_date)]+=+i.amount||0);
+  const ytdPlan=sum(pm.slice(0,mi)),ytdAct=sum(act.slice(0,mi));
+  const base=setting('baseline_date','2026-04-01');
+  const billedSince=sum(rows('client_invoices').filter(i=>i.project_id===p.id&&i.inv_date>=base),i=>i.amount);
+  const outstanding=sum(rows('client_invoices').filter(i=>i.project_id===p.id),i=>(+i.amount||0)-(+i.received_amount||0));
+  const cost=sum(rows('ra_bills').filter(b=>b.project_id===p.id&&b.bill_date&&fyOf(b.bill_date)===fy&&['CBD certified','Approved','Paid'].includes(b.status)),b=>b.certified_amount);
+  const tw=towerLatest(p.id),prog=tw.length?sum(tw,x=>x.actual_pct)/tw.length:null,progPlan=tw.length&&tw.every(x=>x.planned_pct!=null)?sum(tw,x=>x.planned_pct)/tw.length:null;
+  const t=today();
+  return {plan,billed,pm,act,ytdPlan,ytdAct,remaining:(+p.wo_in_hand||0)-billedSince,outstanding,cost,prog,progPlan,
+    openIssues:rows('site_issues').filter(x=>x.project_id===p.id&&!['Resolved','Closed'].includes(x.status)).length,
+    lateMs:rows('milestones').filter(x=>x.project_id===p.id&&ENT.milestones.late(x)).length,
+    labourDay:sum(tw,x=>x.labour_count)}}
+function M(){
+  const fy=S.fy,pfy=planFY(),P=rows('projects'),tgt=rows('aop_targets').find(t=>t.fy===fy);
+  const pms=P.map(p=>({p,...projM(p,fy)}));
+  const plan=fy===pfy?sum(pms,x=>x.plan):(tgt?+tgt.turnover:sum(pms,x=>x.plan));
+  const billed=sum(pms,x=>x.billed);
+  let planM=Array(12).fill(0);pms.forEach(x=>x.pm.forEach((v,i)=>planM[i]+=v));
+  if(!sum(planM)&&plan)planM=planM.map(()=>plan/12);
+  const actM=Array(12).fill(0);pms.forEach(x=>x.act.forEach((v,i)=>actM[i]+=v));
+  const mi=monthsDone(fy),ytdPlan=sum(planM.slice(0,mi)),ytdAct=sum(actM.slice(0,mi));
+  const woTot=sum(P,p=>p.wo_in_hand),obStart=fy===pfy?woTot:(tgt?+tgt.order_book_start:woTot);
+  const outP=P.filter(isOutside),outBilled=sum(pms.filter(x=>isOutside(x.p)),x=>x.billed),outPlan=sum(outP,p=>p.fy_plan);
+  const cost=sum(pms,x=>x.cost);
+  const big=P.slice().sort((a,b)=>b.wo_in_hand-a.wo_in_hand)[0];
+  const tot=+setting('delivered_total',0),ont=+setting('delivered_on_time',0);
+  const hand=P.filter(p=>p.actual_handover);const hOn=hand.filter(p=>p.committed_handover&&p.actual_handover<=p.committed_handover).length;
+  return {fy,P,pms,plan,billed,planM,actM,mi,ytdPlan,ytdAct,woTot,obStart,obRemaining:sum(pms,x=>x.remaining),
+    outShare:billed?outBilled/billed*100:0,outPlanShare:sum(P,p=>p.fy_plan)?outPlan/sum(P,p=>p.fy_plan)*100:0,
+    marginPlan:woTot?sum(P,p=>(+p.wo_in_hand||0)*(+p.profit_pct||0))/woTot:0,marginAct:billed&&cost?(billed-cost)/billed*100:null,cost,
+    outstanding:sum(pms,x=>x.outstanding),big,bigShare:woTot&&big?big.wo_in_hand/woTot*100:0,
+    fatal:rows('incidents').filter(i=>i.type==='Fatality'&&i.incident_date&&fyOf(i.incident_date)===fy).length,
+    delivered:tot+hand.length,deliveredOn:ont+hOn,
+    rr:fy===curFY()?(plan-billed)/Math.max(1,12-mi):null,avgSoFar:mi?billed/(mi+1):0}}
+function alerts(pid){
+  const t=today(),A=[],inP=r=>!pid||r.project_id===pid,pn=r=>pid?'':` — ${pname(r.project_id)}`;
+  rows('milestones').filter(r=>inP(r)&&ENT.milestones.late(r)).forEach(r=>A.push({s:3,x:`Milestone “${r.name}” is late${pn(r)}`,go:'#/eng/milestones'}));
+  rows('approvals').filter(r=>inP(r)&&ENT.approvals.late(r)).forEach(r=>A.push({s:3,x:`Approval pending past date: ${r.approval_type}${pn(r)}`,go:'#/dd/approvals'}));
+  rows('design_items').filter(r=>inP(r)&&ENT.design_items.late(r)).forEach(r=>A.push({s:2,x:`Drawing overdue: ${r.title}${pn(r)}`,go:'#/dd/drawings'}));
+  rows('design_changes').filter(r=>inP(r)&&ENT.design_changes.late(r)).forEach(r=>A.push({s:2,x:`${r.kind} awaiting response: ${r.title}${pn(r)}`,go:'#/dd/changes'}));
+  rows('site_issues').filter(r=>inP(r)&&!['Resolved','Closed'].includes(r.status)&&(r.severity==='Critical'||r.escalated||ENT.site_issues.late(r))).forEach(r=>A.push({s:r.severity==='Critical'||r.escalated?3:2,x:`${r.escalated?'Escalated: ':r.severity==='Critical'?'Critical: ':'Overdue: '}${r.title}${pn(r)}`,go:'#/eng/issues'}));
+  rows('ra_bills').filter(r=>inP(r)&&ENT.ra_bills.late(r)).forEach(r=>A.push({s:2,x:`RA bill waiting ${dd(r.bill_date,t)} days for verification: ${cname(r.contractor_id)}${pn(r)}`,go:'#/cbd/rabills'}));
+  rows('client_invoices').filter(r=>inP(r)&&ENT.client_invoices.late(r)).forEach(r=>A.push({s:2,x:`Client payment overdue: ${fmtL((r.amount||0)-(r.received_amount||0))}${pn(r)}`,go:'#/cbd/invoices'}));
+  rows('labour_requests').filter(r=>inP(r)&&ENT.labour_requests.late(r)).forEach(r=>A.push({s:2,x:`Labour shortage: ${r.trade} short by ${(r.required_count||0)-(r.supplied_count||0)}${pn(r)}`,go:'#/eng/labour'}));
+  rows('quality_items').filter(r=>inP(r)&&ENT.quality_items.late(r)).forEach(r=>A.push({s:1,x:`Quality item overdue: ${r.title}${pn(r)}`,go:'#/qhse/quality'}));
+  rows('incidents').filter(r=>inP(r)&&r.type==='Fatality'&&r.incident_date>=addDays(t,-30)).forEach(r=>A.push({s:3,x:`Fatality recorded ${fmtD(r.incident_date)}${pn(r)}`,go:'#/qhse/incidents'}));
+  rows('projects').filter(p=>!pid||p.id===pid).forEach(p=>{const x=projM(p);if(x.ytdPlan>0&&x.ytdAct<x.ytdPlan*.8)A.push({s:x.ytdAct<x.ytdPlan*.6?3:2,x:`${p.name} billing is ${Math.round(x.ytdAct/x.ytdPlan*100)}% of plan to date`,go:'#/project/'+p.id})});
+  if(!pid)rows('tasks').filter(r=>ENT.tasks.late||true).filter(r=>r.status!=='Completed'&&r.due_date&&r.due_date<t&&(isExec()||r.assigned_to===S.user.id||r.assigned_by===S.user.id)).forEach(r=>A.push({s:2,x:`Task overdue: ${r.title} (${uname(r.assigned_to)})`,go:'#/tasks'}));
+  return A.sort((a,b)=>b.s-a.s)}
+const alertsHTML=(A,n=8)=>A.length?A.slice(0,n).map(a=>`<div class="alert s${a.s}" data-go="${a.go}"><span class="d"></span><span>${E(a.x)}</span></div>`).join('')+(A.length>n?`<div class="small muted">+ ${A.length-n} more</div>`:''):'<div class="empty">All clear. Nothing overdue right now.</div>';
+
+/* ---------- demo data ---------- */
+function demoSeed(){
+  const D={};TABLES.forEach(t=>D[t]=[]);S.data=D;
+  const mk=(t,o)=>{const r={id:uid(),created_at:new Date().toISOString(),...o};D[t].push(r);return r};
+  const d=n=>addDays(today(),n);
+  [['admin','Demo Admin'],['ceo','Demo CEO'],['coo','Demo COO'],['vp','Demo VP Nexus'],['gm_eng','Demo GM Engineering'],['pm','Demo Project Manager'],['gm_cbd','Demo GM CBD'],['cbd','Demo CBD Executive'],['gm_dd','Demo GM D&D'],['dd','Demo Design Lead'],['bd','Demo BD Head'],['finance','Demo Finance Head'],['qhse','Demo QHSE Head'],['planning','Demo Planning Head']]
+   .forEach(([r,n])=>mk('profiles',{id:'u_'+r,email:r+'@demo.local',full_name:n,role:r,active:true,designation:ROLES[r]}));
+  [['plan_fy','FY 2026-27'],['baseline_date','2026-04-01'],['delivered_total','25'],['delivered_on_time','25']].forEach(([key,value])=>D.settings.push({key,value}));
+  [['FY 2026-27',23000,132336,17,null,0,5],['FY 2027-28',50000,110000,45,130000,15,null],['FY 2028-29',85000,190000,45,210000,30,6],['FY 2029-30',140000,315000,44,310000,40,null],['FY 2030-31',230000,485000,47,345000,50,null],['FY 2031-32',300000,600000,50,300000,60,7.5]]
+   .forEach(([fy,turnover,order_book_start,billed_share_pct,new_orders,outside_share_pct,margin_pct])=>mk('aop_targets',{fy,turnover,order_book_start,billed_share_pct,new_orders,outside_share_pct,margin_pct}));
+  const PR_={};
+  [['Midas City','MID',36565,8500],['Aikyam','AIK',31338,3000],['Momento','MOM',26313,1000],['Melisma','MEL',9613,3000],['Shyni Gold','SHG',9254,3500],['Mithila 2','MI2',7784,1000],['Mithila 1','MI1',4085,1500],['Myra','MYR',3784,500],['Niyoshi Park','NIY',3600,1000]]
+   .forEach(([name,code,wo,plan],i)=>PR_[name]=mk('projects',{name,code,client_name:'Mangalam Landmarks',client_type:'Mangalam Group',stage:['Structure','Structure','Approvals','Finishing & MEP','Finishing & MEP','Structure','Handover','Finishing & MEP','Handover'][i],status:'Active',wo_in_hand:wo,fy_plan:plan,profit_pct:5,towers:[6,4,3,2,2,2,1,1,1][i],committed_handover:d(120+i*70)}));
+  const pid=n=>PR_[n].id;
+  [['pm',['Midas City','Aikyam']],['cbd',['Midas City','Aikyam','Momento']],['dd',['Midas City','Momento']]].forEach(([u,ps])=>ps.forEach(p=>mk('project_members',{project_id:pid(p),user_id:'u_'+u})));
+  const C={};['Demo Contractor 1 – RCC & structure','Demo Contractor 2 – Masonry & plaster','Demo Contractor 3 – MEP','Demo Contractor 4 – Waterproofing','Demo Contractor 5 – Finishing','Demo Contractor 6 – Aluminium & glazing'].forEach((n,i)=>C[i]=mk('contractors',{name:n,trades:n.split('– ')[1],phone:'—',status:'Active'}));
+  const names=Object.keys(PR_);
+  /* invoices + RA bills: months Apr..Nov of plan FY */
+  const f=[.5,.6,.72,.66,.8,.78,.9,.86];
+  names.forEach((n,pi)=>{const p=PR_[n],k=[1.05,.55,.35,.9,.85,.8,1,.8,.9][pi];
+    for(let m=0;m<8;m++){const amt=Math.round(p.fy_plan/12*f[m]*k),dt=`2026-${pad(m+4)}-28`;
+      mk('client_invoices',{project_id:p.id,inv_no:`NX/${p.code}/${pad(m+1)}`,inv_date:dt,due_date:addDays(dt,30),description:`Progress billing – ${MONTHS[m]}`,amount:amt,received_amount:m<6?amt:(m===6?Math.round(amt*.5):0),status:m<6?'Received':(m===6?'Partly received':'Submitted to client')});
+      mk('ra_bills',{project_id:p.id,contractor_id:C[(pi+m)%6].id,bill_no:`RA-${pad(m+1)}`,bill_date:dt,gross_amount:Math.round(amt*.9),certified_amount:Math.round(amt*.86),deductions:Math.round(amt*.05),status:m<5?'Paid':m<6?'Approved':m<7?'CBD certified':m<8?(pi%2?'Engg verified':'Submitted'):'Submitted'})}});
+  [['Midas City',0,'RCC frame – 6 towers'],['Aikyam',1,'Masonry & plaster'],['Momento',2,'MEP rough-in'],['Melisma',3,'Waterproofing'],['Shyni Gold',4,'Finishing package'],['Mithila 2',5,'Glazing']].forEach(([n,ci,s])=>mk('contractor_wos',{project_id:pid(n),contractor_id:C[ci].id,wo_no:'CWO/'+PR_[n].code+'/01',scope:s,value:Math.round(PR_[n].wo_in_hand*.18),start_date:'2026-04-10',end_date:d(200),status:'Active'}));
+  [[0,'Quality',4],[0,'Safety',3],[0,'Contracts',4],[0,'Engineering',4],[1,'Quality',3],[1,'Safety',4],[1,'Contracts',3],[1,'Engineering',3],[2,'Quality',5],[2,'Safety',5],[3,'Safety',2],[3,'Quality',3]].forEach(([c,dp,s])=>mk('contractor_reviews',{contractor_id:C[c].id,project_id:pid('Midas City'),dept:dp,score:s,review_date:d(-20)}));
+  DISC.slice(0,6).forEach((ds,i)=>['Midas City','Momento','Aikyam'].forEach((n,j)=>mk('design_items',{project_id:pid(n),discipline:ds,title:`${ds} – GFC set ${j+1}`,drawing_no:`${PR_[n].code}-${ds.slice(0,3).toUpperCase()}-${pad(i+1)}`,rev:'R'+(i%3),status:['Issued for construction','Issued for construction','Under review','In progress','Planned','Issued for construction'][(i+j)%6],due_date:d(-10+i*9-j*4),owner_id:'u_dd'})));
+  [['Midas City','PCMC','Revised building permission','Under scrutiny',-5],['Momento','MahaRERA','Registration / extension','Applied',12],['Momento','Fire Department','Provisional fire NOC','Objection raised',-12],['Aikyam','PMC','Commencement certificate (new tower)','Received',-40],['Midas City','Environment (SEIAA)','EC amendment','Applied',25],['Melisma','PCMC','Occupancy certificate','Under scrutiny',20]].forEach(([n,au,ty,st,e])=>mk('approvals',{project_id:pid(n),authority:au,approval_type:ty,status:st,expected_date:d(e),applied_date:d(e-45),owner_id:'u_gm_dd'}));
+  [['Midas City','RFI','Podium slab depth clarification','Open',-3,'Time'],['Aikyam','Design change','Lobby layout revision','Responded',4,'Cost'],['Momento','RFI','Shaft size for MEP risers','Open',6,'None'],['Midas City','Value engineering','Facade fixing alternative','Closed',-15,'Cost']].forEach(([n,k,t,s,du,im])=>mk('design_changes',{project_id:pid(n),kind:k,title:t,status:s,due_date:d(du),raised_on:d(du-10),closed_on:s==='Closed'?d(du+2):null,impact:im,owner_id:'u_dd'}));
+  names.forEach((n,i)=>{const tw=PR_[n].towers>1?['Tower A','Tower B']:['Main block'];tw.forEach((t,j)=>[-21,-14,-7,-1].forEach((o,k)=>mk('progress_updates',{project_id:pid(n),tower:t,update_date:d(o),planned_pct:30+i*4+j*5+k*3,actual_pct:Math.max(2,30+i*4+j*5+k*3-(i<3?7+k:2)),labour_count:40+i*9+j*6,work_done:'Slab casting and block work as per plan'})))});
+  [['Midas City','Tower A','Podium slab complete',-20,-5,null,'In progress'],['Midas City','Tower B','10th floor slab',10,20,null,'In progress'],['Aikyam','Tower A','Terrace slab',-12,-4,null,'In progress'],['Aikyam','Tower B','Plastering complete',30,45,null,'Pending'],['Momento','Tower A','Foundation complete',-60,-60,d(-58),'Completed'],['Melisma','Main block','Flooring complete',15,15,null,'In progress'],['Niyoshi Park','Main block','Handover snag closure',25,25,null,'Pending']].forEach(([n,t,nm,pl,fc,ac,st])=>mk('milestones',{project_id:pid(n),tower:t,name:nm,planned_date:d(pl),forecast_date:d(fc),actual_date:ac,status:st}));
+  [['Midas City','Shuttering material shortage','Material','High','Contracts & Billing',-2,'Open',true],['Aikyam','Client decision on tile selection','Client decision','Medium','Client',6,'Open',false],['Momento','MEP drawing clash at basement','Design','Critical','Design & Development',3,'In progress',true],['Melisma','Contractor payment delay','Payment','Medium','Finance',9,'Open',false],['Shyni Gold','Lift installation delay','Contractor','Medium','Engineering',-4,'In progress',false]].forEach(([n,t,c,sv,dp,du,st,es])=>mk('site_issues',{project_id:pid(n),title:t,category:c,severity:sv,owner_dept:dp,due_date:d(du),status:st,escalated:es,raised_on:d(du-12)}));
+  [['Midas City','Mason',60,48,0],['Midas City','Bar bender',25,25,0],['Aikyam','Shuttering / Carpenter',30,18,1],['Momento','Electrician',10,10,2]].forEach(([n,tr,rq,sp,ci])=>mk('labour_requests',{project_id:pid(n),trade:tr,from_date:d(-5),to_date:d(10),required_count:rq,supplied_count:sp,contractor_id:C[ci].id,verified_count:sp-2}));
+  [['Midas City',-45,'Near miss','Low','Unsecured material at edge'],['Aikyam',-20,'First aid','Low','Minor hand injury'],['Momento',-70,'Property damage','Medium','Scaffold tie failure, no injury'],['Midas City',-110,'Lost time injury','High','Fall from low height, recovered']].forEach(([n,o,ty,sv,ds])=>mk('incidents',{project_id:pid(n),incident_date:d(o),type:ty,severity:sv,description:ds,injured_count:ty==='Near miss'||ty==='Property damage'?0:1,status:'Closed'}));
+  [['Midas City','NCR','Honeycombing in column C7','Tower A, 4th floor','High',-6,'Open',0],['Aikyam','Snag','Plaster cracks at lobby','Tower A, G floor','Low',8,'Open',1],['Melisma','Quality audit','Third-party audit observations','Main block','Medium',14,'Rectified',4],['Niyoshi Park','Handover snag','Door alignment, 14 flats','Main block','Low',5,'Open',4]].forEach(([n,k,t,l,sv,du,st,ci])=>mk('quality_items',{project_id:pid(n),kind:k,title:t,location_ref:l,severity:sv,due_date:d(du),status:st,contractor_id:C[ci].id}));
+  [['Demo Developer A','Residential, Wakad','Pune','LoI signed',42000,70],['Demo Developer B','Township phase 1, Hinjewadi','Pune','Proposal',65000,35],['Demo Developer C','Mid-rise, Baner','Pune','Meeting',28000,20],['Demo Developer D','Towers, Kharadi','Pune','Negotiation',51000,55],['Demo Developer E','Premium, Mumbai suburb','Mumbai','Lead',90000,10]].forEach(([dv,pn,lo,st,v,pb],i)=>mk('bd_pipeline',{developer:dv,project_name:pn,location:lo,stage:st,est_value:v,probability:pb,expected_close:d(40+i*35),owner_id:'u_bd',next_step:'Follow-up meeting'}));
+  [['Execution pace must nearly triple','Execution',4,5],['New orders of about ₹13,000 Cr in five years','Orders & Growth',4,5],['Outside developers may hesitate to use a competitor’s sister company','Client concentration',3,5],['Margin is a flat 5% mark-up','Margin',3,4],['Leadership in place before turnover doubles','People & Leadership',4,4],['Project heads trained a year ahead','People & Leadership',3,4],['Cash and governance keep pace with growth','Cash & Governance',3,5]].forEach(([t,c,l,i])=>mk('risks',{title:t,category:c,likelihood:l,impact:i,status:'Open',owner_id:'u_ceo'}));
+  [['Finalise outside-developer contract template','u_vp','u_ceo','Management','High',7,'In progress'],['Close Momento MEP clash','u_gm_dd','u_coo','Design & Development','Critical',-1,'Open'],['Raise Aikyam billing pace plan','u_gm_eng','u_ceo','Engineering','High',5,'Awaiting approval'],['Clear pending RA bills','u_cbd','u_gm_cbd','Contracts & Billing','Medium',-2,'In progress'],['Update drawing register Midas City','u_dd','u_gm_dd','Design & Development','Medium',9,'Open'],['Monthly safety audit report','u_qhse','u_coo','QHSE','Medium',12,'Completed']].forEach(([t,to,by,dp,pr,du,st])=>mk('tasks',{title:t,assigned_to:to,assigned_by:by,dept:dp,priority:pr,due_date:d(du),status:st,submitted_at:st==='Awaiting approval'||st==='Completed'?new Date().toISOString():null}));
+  S.fy=planFY()}
+
+/* ---------- navigation ---------- */
+const NAV=[
+ {g:'Overview',items:[{id:'home',l:'Command Centre',r:ALL}]},
+ {g:'Delivery',items:[{id:'projects',l:'Projects',r:ALL},{id:'dd',l:'Design & Development',r:ALL},{id:'eng',l:'Engineering',r:ALL},{id:'cbd',l:'Contracts & Billing',r:[...EX,'gm_eng','pm','gm_cbd','cbd','finance']},{id:'qhse',l:'Safety & Quality',r:ALL}]},
+ {g:'Growth',items:[{id:'bd',l:'Business Development',r:[...EX,'bd','finance','gm_cbd']}]},
+ {g:'Work',items:[{id:'tasks',l:'Tasks & Approvals',r:ALL}]},
+ {g:'Strategy',items:[{id:'plan',l:'AOP & Risks',r:[...EX,'gm_eng','gm_cbd','gm_dd','finance','planning','bd']}]},
+ {g:'Admin',items:[{id:'admin',l:'People & Access',r:ALL}]}];
+const navItem=id=>NAV.flatMap(g=>g.items).find(i=>i.id===id);
+const allowed=id=>id==='project'?canR('projects'):!!navItem(id)?.r.includes(role());
+const tabsHTML=(base,tabs,cur)=>`<div class="tabs">${tabs.map(([id,l])=>`<a href="#/${base}${id===tabs[0][0]?'':'/'+id}" class="${(cur||tabs[0][0])===id?'on':''}">${l}</a>`).join('')}</div>`;
+const scopeNote=()=>SCOPED.includes(role())?`<div class="sub">Showing your assigned projects only.</div>`:'';
+
+/* ---------- PAGE: Command Centre ---------- */
+function pageHome(){
+  const m=M(),r=role(),lead=isExec()||['gm_eng','gm_cbd','gm_dd','finance','planning'].includes(r),money=canR('client_invoices');
+  const hr=new Date().getHours(),first=(S.profile.full_name||'').split(' ')[0]||'there';
+  let h=`<div class="sub">Good ${hr<12?'morning':hr<17?'afternoon':'evening'}, ${E(first)}. ${E(S.fy)} · ${fmtD(today())}</div>`;
+  const tg=fy=>rows('aop_targets').find(x=>x.fy===fy)||{},a=tg('FY 2028-29'),b=tg('FY 2031-32');
+  if(lead&&canR('aop_targets')){
+    const st=(c)=>c?`<span class="bdg ${c}">${c==='good'?'On track':c==='warn'?'Watch':'Off track'}</span>`:'';
+    const rowsS=[
+     ['Turnover billed this year',fmtCr(m.billed),fmtCr(m.plan),fmtCr(a.turnover),fmtCr(b.turnover),m.ytdPlan?(m.ytdAct>=m.ytdPlan*.95?'good':m.ytdAct>=m.ytdPlan*.8?'warn':'bad'):''],
+     ['Order book still to bill',fmtCr(m.obRemaining),`${fmtCr(m.obStart)} at start`,fmtCr(a.order_book_start)+' at start',fmtCr(b.order_book_start)+' at start',''],
+     ['Share of order book billed in the year',pct(m.billed,m.obStart)+'%',pct(m.plan,m.obStart)+'% planned',a.billed_share_pct!=null?a.billed_share_pct+'%':'—',b.billed_share_pct!=null?b.billed_share_pct+'%':'—',''],
+     ['Blended profit margin',m.marginAct!=null?m.marginAct.toFixed(1)+'% (indicative)':'—',m.marginPlan.toFixed(1)+'% planned',a.margin_pct!=null?a.margin_pct+'%':'—',b.margin_pct==7.5?'7 to 8%':(b.margin_pct!=null?b.margin_pct+'%':'—'),''],
+     ['Work from outside developers',m.outShare.toFixed(0)+'%',m.outPlanShare.toFixed(0)+'% planned',a.outside_share_pct+'%',b.outside_share_pct+'%',''],
+     ['Projects handed over on time',`${m.deliveredOn} of ${m.delivered}`,'100%','100%','100%',m.deliveredOn<m.delivered?'warn':'good'],
+     ['Fatal accidents',String(m.fatal),'Zero','Zero','Zero',m.fatal?'bad':'good'],
+     ['Largest project, share of order book',m.big?`${m.bigShare.toFixed(0)}% (${E(m.big.name)})`:'—','—','Under 20%','Under 10%',m.bigShare>20?'warn':'good']];
+    h+=`<div class="sec"><h3>AOP scorecard</h3><small>Live from the portal, against the Vision 2032 path</small></div><div class="tw"><table><thead><tr><th>Measure</th><th>Live now</th><th>This year's plan</th><th>FY 2028-29</th><th>FY 2031-32</th><th></th></tr></thead><tbody>${rowsS.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${st(x[5])}</td></tr>`).join('')}</tbody></table></div>`}
+  if(money){
+    const behind=m.ytdAct-m.ytdPlan;
+    h+=`<div class="sec"><h3>Billing this year</h3><small>${E(S.fy)}${m.mi<12&&S.fy===curFY()?` · ${m.mi} of 12 months complete`:''}</small></div><div class="grid g5">
+     ${kpi('Plan for the year',fmtCr(m.plan),`${m.P.length} projects`,'acc')}
+     ${kpi('Billed so far',fmtCr(m.billed),`${pct(m.billed,m.plan)}% of plan`,m.billed>=m.plan*.5?'good':'info')}
+     ${kpi('Ahead / behind plan to date',(behind>=0?'+':'−')+fmtCr(Math.abs(behind)),`Plan to date ${fmtCr(m.ytdPlan)}`,m.ytdPlan?(behind>=-m.ytdPlan*.05?'good':behind>=-m.ytdPlan*.2?'warn':'bad'):'')}
+     ${kpi('Needed per month from now',m.rr!=null?fmtCr(Math.max(0,m.rr)):'—',m.rr!=null?`Average so far ${fmtCr(m.avgSoFar)} a month`:'Current year only',m.rr!=null&&m.avgSoFar&&m.rr>m.avgSoFar*1.25?'bad':'')}
+     ${kpi('Receivable from clients',fmtCr(m.outstanding),'Invoiced, not yet received',m.outstanding>m.plan*.15?'warn':'')}</div>
+     <div class="grid g2 mt"><div class="card"><h3>Monthly billing: plan vs actual</h3>${chart({labels:MONTHS,series:[{name:'Plan',color:'#d9d3bd',v:m.planM.map(cr)},{name:'Billed',color:'#12161C',v:m.actM.map((v,i)=>i<=m.mi||v?cr(v):0)}]})}</div>
+     <div class="card"><h3>Cumulative: plan vs actual</h3>${(()=>{let p=0,q=0;return chart({labels:MONTHS,series:[{name:'Plan',type:'line',color:'#b8ad82',dash:1,v:m.planM.map(v=>cr(p+=v))},{name:'Billed',type:'line',color:'#12161C',v:m.actM.map((v,i)=>{q+=v;return i<=m.mi?cr(q):null})}]})})()}</div></div>`}
+  /* projects table */
+  const shown=m.pms.slice().sort((x,y)=>y.p.wo_in_hand-x.p.wo_in_hand),top3=new Set(shown.slice(0,3).map(x=>x.p.id));
+  h+=`<div class="sec"><h3>${SCOPED.includes(r)?'Your projects':'Projects & order book'}</h3><small>Top three projects carry most of the year</small><span class="sp"></span><a href="#/projects" class="btn sm">Open Projects</a></div>
+  <div class="tw"><table><thead><tr><th>Project</th><th>Client</th><th>Stage</th><th class="n">Work in hand</th><th class="n">Share</th>${money?'<th class="n">Plan</th><th class="n">Billed</th><th>% of plan</th>':''}<th>Physical progress</th><th class="n">Open issues</th><th></th></tr></thead><tbody>
+  ${shown.map(x=>{const p=x.p,pp=pct(x.billed,x.plan);return `<tr class="row" data-go="#/project/${p.id}"><td><b>${E(p.name)}</b></td><td>${E(p.client_name)} ${isOutside(p)?bdg('Outside','acc'):''}</td><td>${bdg(p.stage)}</td><td class="n">${fmtCr(p.wo_in_hand)}</td><td class="n">${pct(p.wo_in_hand,m.woTot)}%</td>${money?`<td class="n">${fmtCr(x.plan)}</td><td class="n">${fmtCr(x.billed)}</td><td style="min-width:110px">${pbar(pp,x.ytdPlan&&x.ytdAct<x.ytdPlan*.8?'bad':'good')}<span class="small muted">${pp}%</span></td>`:''}<td style="min-width:110px">${x.prog!=null?pbar(x.prog,x.progPlan!=null&&x.prog<x.progPlan-8?'warn':'good')+`<span class="small muted">${x.prog.toFixed(0)}%${x.progPlan!=null?' vs '+x.progPlan.toFixed(0)+'% plan':''}</span>`:'<span class="muted small">no DPR yet</span>'}</td><td class="n">${x.openIssues}</td><td>${top3.has(p.id)?bdg('Top 3','info'):''} ${x.lateMs?bdg(x.lateMs+' late','bad'):''}</td></tr>`}).join('')||'<tr><td colspan="11" class="empty">No projects yet</td></tr>'}
+  </tbody></table></div>`;
+  /* alerts + tasks */
+  const mine=rows('tasks').filter(t=>t.assigned_to===S.user.id&&t.status!=='Completed').sort((x,y)=>(x.due_date||'9')<(y.due_date||'9')?-1:1);
+  const toAppr=rows('tasks').filter(t=>t.status==='Awaiting approval'&&(t.assigned_by===S.user.id||isExec()));
+  h+=`<div class="grid g21 mt"><div class="card"><h3>Needs attention<span class="sp"></span><small>${alerts().length} open</small></h3>${alertsHTML(alerts(),9)}</div>
+  <div class="card"><h3>My tasks<span class="sp"></span><a class="btn sm" href="#/tasks">Open</a></h3>${toAppr.length?`<div class="alert s2" data-go="#/tasks/approve"><span class="d"></span><span>${toAppr.length} task${toAppr.length>1?'s':''} waiting for your approval</span></div>`:''}
+   ${mine.slice(0,6).map(t=>`<div class="alert ${t.due_date&&t.due_date<today()?'s3':''}" data-go="#/tasks"><span class="d"></span><span>${E(t.title)}<br><span class="small muted">Due ${fmtD(t.due_date)} · ${E(t.status)}</span></span></div>`).join('')||'<div class="empty">No open tasks assigned to you.</div>'}</div></div>`;
+  return h}
+
+/* ---------- PAGE: Projects ---------- */
+function pageProjects(tab){
+  const m=M(),w=canW('projects');
+  let h=tabsHTML('projects',[['list','Portfolio'],['plan','Monthly billing plan']],tab==='plan'?'plan':'list')+scopeNote();
+  if(tab==='plan')return h+billingGrid();
+  h+=`<div class="grid g4">${kpi('Projects',m.P.length,`${m.P.filter(p=>p.status==='Active').length} active`)}${kpi('Work in hand',fmtCr(m.woTot),'Across all projects','acc')}${kpi('Plan for '+planFY(),fmtCr(sum(m.P,p=>p.fy_plan)),pct(sum(m.P,p=>p.fy_plan),m.woTot)+'% of work in hand')}${kpi('Outside-developer work',m.outPlanShare.toFixed(0)+'%','Of this year\'s plan',m.outPlanShare?'good':'warn')}</div>
+  <div class="tb mt"><h3>All projects</h3><span class="sp"></span><button class="btn sm" data-act="csv-projects">Export CSV</button>${w?'<button class="btn sm pri" data-act="proj-add">+ Add project</button>':''}</div>
+  <div class="tw"><table><thead><tr><th>Project</th><th>Client</th><th>Stage</th><th class="n">Work in hand</th><th class="n">Plan</th><th class="n">Billed</th><th class="n">Margin</th><th>Handover</th><th></th></tr></thead><tbody>
+  ${m.pms.sort((a,b)=>b.p.wo_in_hand-a.p.wo_in_hand).map(x=>{const p=x.p,late=p.committed_handover&&!p.actual_handover&&p.committed_handover<today();return `<tr class="row ${late?'late':''}" data-go="#/project/${p.id}"><td><b>${E(p.name)}</b><br><span class="small muted">${E(p.location||'')}</span></td><td>${E(p.client_name)}<br>${isOutside(p)?bdg('Outside developer','acc'):'<span class="small muted">Group company</span>'}</td><td>${bdg(p.stage)}</td><td class="n">${fmtCr(p.wo_in_hand)}</td><td class="n">${fmtCr(x.plan)}</td><td class="n">${fmtCr(x.billed)}</td><td class="n">${p.profit_pct??'—'}%</td><td>${fmtD(p.actual_handover||p.committed_handover)||'—'}<br><span class="small muted">${p.actual_handover?'Handed over':'Committed'}</span></td><td>${w?`<button class="btn sm" data-act="proj-edit" data-id="${p.id}">Edit</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="9" class="empty">No projects yet</td></tr>'}
+  </tbody><tfoot><tr><td>Total</td><td></td><td></td><td class="n">${fmtCr(m.woTot)}</td><td class="n">${fmtCr(sum(m.pms,x=>x.plan))}</td><td class="n">${fmtCr(m.billed)}</td><td></td><td></td><td></td></tr></tfoot></table></div>`;
+  return h}
+function billingGrid(){
+  const fy=S.fy,w=canW('billing_plan'),P=rows('projects');
+  return `<div class="sub">Plan each project's billing by month for <b>${E(fy)}</b> (₹ Lakh). Months left blank follow an even spread of the project plan. Actual billing comes from client invoices.</div>
+  <div class="tw"><table><thead><tr><th>Project</th>${MONTHS.map(x=>`<th class="n">${x}</th>`).join('')}<th class="n">Total</th><th class="n">Plan</th></tr></thead><tbody>
+  ${P.map(p=>{const a=planMonths(p,fy);return `<tr><td><b>${E(p.name)}</b></td>${a.map((v,i)=>`<td style="min-width:70px"><input type="number" step="any" data-bp="${p.id}" data-m="${i}" value="${Math.round(v*100)/100}" ${w?'':'disabled'} style="padding:5px 6px;text-align:right"></td>`).join('')}<td class="n"><b data-bt="${p.id}">${Math.round(sum(a))}</b></td><td class="n">${Math.round(p.fy_plan||0)}</td></tr>`}).join('')}
+  </tbody></table></div>${w?`<div class="row2 mt"><button class="btn pri" data-act="bp-save">Save monthly plan</button><button class="btn" data-act="bp-even">Spread each project's plan evenly</button></div>`:''}`}
+
+/* ---------- PAGE: Project 360 ---------- */
+function pageProject(idTab,tab){
+  const p=byId('projects',idTab),w=canW('projects');
+  if(!p||!rows('projects').find(x=>x.id===p.id))return '<div class="empty">Project not found or not assigned to you.</div>';
+  const x=projM(p),tabs=[['overview','Overview'],['design','Design & approvals'],['progress','Progress & schedule'],['issues','Issues & labour'],['money','Billing & contracts'],['qhse','Safety & quality'],['team','Team']],cur=tab||'overview',base='project/'+p.id;
+  let h=`<div class="row2" style="margin-bottom:6px"><a href="#/projects" class="btn sm">← All projects</a><span class="sp"></span>${w?`<button class="btn sm" data-act="proj-edit" data-id="${p.id}">Edit project</button>`:''}</div>
+  <div class="sub">${E(p.client_name)} ${isOutside(p)?bdg('Outside developer','acc'):''} · ${E(p.location||'Location not set')} · ${p.towers||'—'} tower(s) · Committed handover ${fmtD(p.committed_handover)||'not set'}</div>
+  ${tabsHTML(base,tabs,cur)}`;
+  if(cur==='overview'){
+    const si=STAGES.indexOf(p.stage);
+    h+=`<div class="stepper">${STAGES.map((s,i)=>`<div class="st ${i<si?'done':i===si?'cur':''}">${E(s)}</div>`).join('')}</div>
+    <div class="grid g4 mt">${kpi('Work in hand',fmtCr(p.wo_in_hand),`${fmtCr(x.remaining)} left to bill`,'acc')}${kpi('Plan '+S.fy,fmtCr(x.plan),`Billed ${fmtCr(x.billed)} (${pct(x.billed,x.plan)}%)`,x.ytdPlan&&x.ytdAct<x.ytdPlan*.8?'bad':'good')}${kpi('Physical progress',x.prog!=null?x.prog.toFixed(0)+'%':'—',x.progPlan!=null?`Planned ${x.progPlan.toFixed(0)}%`:'Add a daily progress update',x.prog!=null&&x.progPlan!=null&&x.prog<x.progPlan-8?'warn':'')}${kpi('Margin',`${p.profit_pct??'—'}% planned`,x.billed&&x.cost?`Indicative ${((x.billed-x.cost)/x.billed*100).toFixed(1)}% (billed − certified contractor cost)`:'No cost booked yet')}</div>
+    <div class="grid g4 mt">${kpi('Receivable',fmtCr(x.outstanding),'Invoiced, not received',x.outstanding>x.plan*.2?'warn':'')}${kpi('Open issues',x.openIssues,'In Issues & labour',x.openIssues>3?'warn':'',`#/${base}/issues`)}${kpi('Late milestones',x.lateMs,'Past forecast date',x.lateMs?'bad':'good',`#/${base}/progress`)}${kpi('Labour on site',x.labourDay||'—','Latest DPRs, all towers')}</div>
+    <div class="grid g2 mt"><div class="card"><h3>Monthly billing</h3>${chart({h:200,labels:MONTHS,series:[{name:'Plan',color:'#d9d3bd',v:x.pm.map(cr)},{name:'Billed',color:'#12161C',v:x.act.map(cr)}]})}</div>
+    <div class="card"><h3>Needs attention</h3>${alertsHTML(alerts(p.id),7)}<h3 class="mt">Tower progress</h3>${towerLatest(p.id).map(t=>`<div class="hb"><span>${E(t.tower||'—')}</span>${pbar(t.actual_pct,t.planned_pct!=null&&t.actual_pct<t.planned_pct-8?'warn':'good')}<b>${t.actual_pct}%</b></div>`).join('')||'<div class="empty">No progress updates yet</div>'}</div></div>`}
+  if(cur==='design')h+=LM('design_items',{project:p.id})+LM('approvals',{project:p.id})+LM('design_changes',{project:p.id});
+  if(cur==='progress')h+=LM('milestones',{project:p.id})+LM('progress_updates',{project:p.id});
+  if(cur==='issues')h+=LM('site_issues',{project:p.id})+LM('labour_requests',{project:p.id});
+  if(cur==='money')h+=LM('client_invoices',{project:p.id})+LM('contractor_wos',{project:p.id})+LM('ra_bills',{project:p.id});
+  if(cur==='qhse')h+=LM('incidents',{project:p.id})+LM('quality_items',{project:p.id});
+  if(cur==='team'){const mem=rows('project_members').filter(x=>x.project_id===p.id);
+    h+=`<div class="card"><h3>Assigned team</h3>${mem.map(mm=>`<div class="hb" style="grid-template-columns:200px 1fr"><span>${E(uname(mm.user_id))}</span><span class="muted">${E(ROLES[byId('profiles',mm.user_id)?.role]||'')}</span></div>`).join('')||'<div class="empty">No one assigned yet. Project managers, CBD and D&D team members only see projects they are assigned to.</div>'}<div class="small muted mt">Leadership (CEO, COO, VP, GMs) see all projects. Assign people in People & Access.</div></div>`}
+  return h}
+
+/* ---------- PAGE: Design & Development ---------- */
+function pageDD(tab){
+  const tabs=[['overview','Overview'],['drawings','Drawing register'],['approvals','Approvals'],['changes','RFIs & changes']];
+  let h=tabsHTML('dd',tabs,tab)+scopeNote();
+  if(tab==='drawings')return h+LM('design_items');if(tab==='approvals')return h+LM('approvals');if(tab==='changes')return h+LM('design_changes');
+  const D=rows('design_items'),A=rows('approvals'),R=rows('design_changes'),iss=D.filter(x=>x.status==='Issued for construction'),late=D.filter(ENT.design_items.late);
+  const pend=A.filter(x=>!['Received','Rejected'].includes(x.status)),lateA=A.filter(ENT.approvals.late),openR=R.filter(x=>x.status!=='Closed'),cl=R.filter(x=>x.status==='Closed'&&x.closed_on&&x.raised_on);
+  h+=`<div class="grid g5">${kpi('Drawings issued for construction',`${iss.length} / ${D.length}`,pct(iss.length,D.length)+'% of register','good')}${kpi('Drawings overdue',late.length,'Past due date, not issued',late.length?'bad':'good')}${kpi('Approvals pending',pend.length,`${lateA.length} past expected date`,lateA.length?'bad':'')}${kpi('Open RFIs & changes',openR.length,`${openR.filter(ENT.design_changes.late).length} overdue`,openR.some(ENT.design_changes.late)?'warn':'')}${kpi('Average RFI turnaround',cl.length?Math.round(sum(cl,x=>dd(x.raised_on,x.closed_on))/cl.length)+' days':'—','Closed items')}</div>
+  <div class="grid g2 mt"><div class="card"><h3>Issued by discipline</h3>${hbars(DISC.map(ds=>{const l=D.filter(x=>x.discipline===ds);return l.length?{l:ds,v:pct(l.filter(x=>x.status==='Issued for construction').length,l.length),c:'good'}:null}).filter(Boolean),v=>v+'%',100)}</div>
+  <div class="card"><h3>Pending approvals by authority</h3>${hbars(AUTH.map(au=>({l:au,v:pend.filter(x=>x.authority===au).length,c:'warn'})).filter(x=>x.v),v=>v)}</div></div>
+  <div class="sec"><h3>By project</h3></div><div class="tw"><table><thead><tr><th>Project</th><th class="n">Drawings issued</th><th class="n">Overdue</th><th class="n">Approvals pending</th><th class="n">Open RFIs</th></tr></thead><tbody>
+  ${rows('projects').map(p=>{const d=D.filter(x=>x.project_id===p.id),i=d.filter(x=>x.status==='Issued for construction').length,l=d.filter(ENT.design_items.late).length;return `<tr class="row" data-go="#/project/${p.id}/design"><td><b>${E(p.name)}</b></td><td class="n">${i} / ${d.length}</td><td class="n">${l?`<span class="bdg bad">${l}</span>`:0}</td><td class="n">${pend.filter(x=>x.project_id===p.id).length}</td><td class="n">${openR.filter(x=>x.project_id===p.id).length}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No projects</td></tr>'}</tbody></table></div>`;
+  return h}
+
+/* ---------- PAGE: Engineering ---------- */
+function pageEng(tab){
+  const tabs=[['overview','Overview'],['progress','Daily progress'],['milestones','Milestones'],['issues','Issues'],['labour','Labour']];
+  let h=tabsHTML('eng',tabs,tab)+scopeNote();
+  if(tab==='progress')return h+LM('progress_updates');if(tab==='milestones')return h+LM('milestones');if(tab==='issues')return h+LM('site_issues');if(tab==='labour')return h+LM('labour_requests');
+  const m=M(),I=rows('site_issues').filter(x=>!['Resolved','Closed'].includes(x.status)),L=rows('labour_requests').filter(ENT.labour_requests.late),lm=rows('milestones').filter(ENT.milestones.late);
+  const progs=m.pms.filter(x=>x.prog!=null),money=canR('client_invoices');
+  h+=`<div class="grid g5">${kpi('Average physical progress',progs.length?(sum(progs,x=>x.prog)/progs.length).toFixed(0)+'%':'—',`${progs.length} projects reporting`,'acc')}${money?kpi('Billed vs plan to date',m.ytdPlan?pct(m.ytdAct,m.ytdPlan)+'%':'—',`${fmtCr(m.ytdAct)} of ${fmtCr(m.ytdPlan)}`,m.ytdPlan&&m.ytdAct<m.ytdPlan*.8?'bad':'good'):''}${kpi('Open issues',I.length,`${I.filter(x=>x.escalated).length} escalated, ${I.filter(x=>x.severity==='Critical').length} critical`,I.some(x=>x.escalated||x.severity==='Critical')?'bad':'')}${kpi('Late milestones',lm.length,'Past forecast date',lm.length?'bad':'good')}${kpi('Labour shortages today',L.length,'Requirement not met by supply',L.length?'warn':'good')}</div>
+  <div class="sec"><h3>Execution pace by project</h3><small>The AOP needs billing pace to rise from 17% to about 45% of work in hand</small></div>
+  <div class="tw"><table><thead><tr><th>Project</th>${money?'<th>Billing vs plan to date</th><th class="n">Pace: plan ÷ work in hand</th>':''}<th>Physical vs planned</th><th class="n">Labour on site</th><th class="n">Open issues</th><th class="n">Late milestones</th></tr></thead><tbody>
+  ${m.pms.sort((a,b)=>b.p.wo_in_hand-a.p.wo_in_hand).map(x=>{const bp=x.ytdPlan?pct(x.ytdAct,x.ytdPlan):null;return `<tr class="row" data-go="#/project/${x.p.id}/progress"><td><b>${E(x.p.name)}</b></td>${money?`<td style="min-width:130px">${bp!=null?pbar(bp,bp<80?'bad':bp<95?'warn':'good')+`<span class="small muted">${bp}% · ${fmtCr(x.ytdAct)} of ${fmtCr(x.ytdPlan)}</span>`:'<span class="muted small">no plan</span>'}</td><td class="n">${pct(x.plan,x.p.wo_in_hand)}%</td>`:''}<td style="min-width:130px">${x.prog!=null?pbar(x.prog,x.progPlan!=null&&x.prog<x.progPlan-8?'warn':'good')+`<span class="small muted">${x.prog.toFixed(0)}%${x.progPlan!=null?' vs '+x.progPlan.toFixed(0)+'%':''}</span>`:'<span class="muted small">no DPR yet</span>'}</td><td class="n">${x.labourDay||'—'}</td><td class="n">${x.openIssues}</td><td class="n">${x.lateMs?`<span class="bdg bad">${x.lateMs}</span>`:0}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No projects</td></tr>'}</tbody></table></div>
+  <div class="grid g2 mt"><div class="card"><h3>Issues by owning department</h3>${hbars(['Design & Development','Engineering','Contracts & Billing','Finance','QHSE','Client','Management'].map(d=>({l:d,v:I.filter(x=>x.owner_dept===d).length,c:'warn'})).filter(x=>x.v),v=>v)}</div>
+  <div class="card"><h3>Needs attention</h3>${alertsHTML(alerts().filter(a=>/#\/(eng|dd)/.test(a.go)||/billing/.test(a.x)),7)}</div></div>`;
+  return h}
+
+/* ---------- PAGE: Contracts & Billing ---------- */
+function pageCBD(tab){
+  const tabs=[['overview','Overview'],['invoices','Client invoices'],['wos','Contractor WOs'],['rabills','RA bills'],['contractors','Contractors'],['ratings','Ratings']];
+  let h=tabsHTML('cbd',tabs,tab)+scopeNote();
+  if(tab==='invoices')return h+LM('client_invoices');if(tab==='wos')return h+LM('contractor_wos');if(tab==='rabills')return h+LM('ra_bills');if(tab==='contractors')return h+LM('contractors');
+  if(tab==='ratings'){
+    const C=rows('contractors'),RV=rows('contractor_reviews'),dp=['Quality','Safety','Contracts','Engineering'];
+    h+=`<div class="sub">Each department rates contractors on its own purpose. Scores are 1 (poor) to 5 (excellent).</div><div class="tw"><table><thead><tr><th>Contractor</th>${dp.map(x=>`<th class="n">${x}</th>`).join('')}<th class="n">Overall</th><th class="n">Active WO value</th></tr></thead><tbody>${C.map(c=>{const r=RV.filter(x=>x.contractor_id===c.id),av=a=>a.length?sum(a,x=>x.score)/a.length:null,sc=v=>v==null?'<span class="muted">—</span>':`<span class="bdg ${v>=4?'good':v>=3?'warn':'bad'}">${v.toFixed(1)}</span>`;
+      return `<tr><td><b>${E(c.name)}</b></td>${dp.map(d=>`<td class="n">${sc(av(r.filter(x=>x.dept===d)))}</td>`).join('')}<td class="n">${sc(av(r))}</td><td class="n">${fmtL(sum(rows('contractor_wos').filter(x=>x.contractor_id===c.id&&x.status==='Active'),x=>x.value))}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No contractors yet</td></tr>'}</tbody></table></div>`+LM('contractor_reviews');return h}
+  const m=M(),R=rows('ra_bills'),st=['Submitted','Engg verified','CBD certified','Approved','Paid','Rejected'],inv=rows('client_invoices'),lateI=inv.filter(ENT.client_invoices.late);
+  const pendingCert=R.filter(x=>['Submitted','Engg verified'].includes(x.status)),payable=R.filter(x=>['CBD certified','Approved'].includes(x.status));
+  h+=`<div class="grid g5">${kpi('Billed to clients this year',fmtCr(m.billed),`${pct(m.billed,m.plan)}% of plan`,'acc')}${kpi('Receivable',fmtCr(m.outstanding),`${lateI.length} invoice(s) overdue`,lateI.length?'bad':'')}${kpi('RA bills awaiting certification',pendingCert.length,fmtL(sum(pendingCert,x=>x.gross_amount)),pendingCert.length>6?'warn':'')}${kpi('Certified, payable to contractors',fmtL(sum(payable,x=>(+x.certified_amount||0)-(+x.deductions||0))),`${payable.length} bills`)}${kpi('Contractors on roll',rows('contractors').filter(c=>c.status==='Active').length,`${rows('contractor_wos').filter(x=>x.status==='Active').length} active work orders`)}</div>
+  <div class="grid g2 mt"><div class="card"><h3>RA bill pipeline</h3>${hbars(st.map(s=>({l:s,v:sum(R.filter(x=>x.status===s),x=>x.gross_amount),c:s==='Paid'?'good':s==='Rejected'?'bad':'warn'})),v=>fmtL(v))}<div class="small muted">Value as billed by contractors, by stage.</div></div>
+  <div class="card"><h3>Monthly billing: plan vs actual</h3>${chart({h:210,labels:MONTHS,series:[{name:'Plan',color:'#d9d3bd',v:m.planM.map(cr)},{name:'Billed',color:'#12161C',v:m.actM.map(cr)}]})}</div></div>
+  <div class="sec"><h3>Receivables by project</h3></div><div class="tw"><table><thead><tr><th>Project</th><th class="n">Billed (FY)</th><th class="n">Received</th><th class="n">Outstanding</th><th class="n">Overdue invoices</th></tr></thead><tbody>${m.pms.map(x=>{const l=lateI.filter(i=>i.project_id===x.p.id);return `<tr class="row" data-go="#/project/${x.p.id}/money"><td><b>${E(x.p.name)}</b></td><td class="n">${fmtCr(x.billed)}</td><td class="n">${fmtCr(sum(inv.filter(i=>i.project_id===x.p.id&&fyOf(i.inv_date)===S.fy),i=>i.received_amount))}</td><td class="n">${fmtCr(x.outstanding)}</td><td class="n">${l.length?`<span class="bdg bad">${l.length}</span>`:0}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No projects</td></tr>'}</tbody></table></div>`;
+  return h}
+
+/* ---------- PAGE: Safety & Quality ---------- */
+function pageQHSE(tab){
+  const tabs=[['overview','Overview'],['incidents','Safety incidents'],['quality','Quality']];
+  let h=tabsHTML('qhse',tabs,tab)+scopeNote();
+  if(tab==='incidents')return h+LM('incidents');if(tab==='quality')return h+LM('quality_items');
+  const I=rows('incidents'),Q=rows('quality_items'),fy=S.fy,fat=I.filter(i=>i.type==='Fatality'&&fyOf(i.incident_date)===fy).length,ser=I.filter(i=>['Lost time injury','Fatality'].includes(i.type)).sort((a,b)=>a.incident_date<b.incident_date?1:-1)[0];
+  const openQ=Q.filter(x=>!['Verified','Closed'].includes(x.status));
+  h+=`<div class="grid g5">${kpi('Fatal accidents',fat,'Target: zero, every year',fat?'bad':'good')}${kpi('Days since last lost-time injury',ser?dd(ser.incident_date,today()):'—',ser?`${E(ser.type)} on ${fmtD(ser.incident_date)}`:'None recorded',ser&&dd(ser.incident_date,today())<30?'warn':'good')}${kpi('Incidents this year',I.filter(i=>fyOf(i.incident_date)===fy).length,`${I.filter(i=>i.type==='Near miss'&&fyOf(i.incident_date)===fy).length} near misses`)}${kpi('Open quality items',openQ.length,`${openQ.filter(ENT.quality_items.late).length} overdue`,openQ.some(ENT.quality_items.late)?'warn':'good')}${kpi('Open NCRs',openQ.filter(x=>x.kind==='NCR').length,'Awaiting rectification')}</div>
+  <div class="grid g2 mt"><div class="card"><h3>Incidents by type (this year)</h3>${hbars(['Near miss','First aid','Medical treatment','Lost time injury','Fatality','Property damage','Fire','Environmental'].map(t=>({l:t,v:I.filter(i=>i.type===t&&fyOf(i.incident_date)===fy).length,c:t==='Fatality'||t==='Lost time injury'?'bad':'warn'})).filter(x=>x.v),v=>v)}</div>
+  <div class="card"><h3>Open quality items by project</h3>${hbars(rows('projects').map(p=>({l:p.name,v:openQ.filter(x=>x.project_id===p.id).length,c:'warn'})).filter(x=>x.v),v=>v)}</div></div>`;
+  return h}
+
+/* ---------- PAGE: Business Development ---------- */
+function pageBD(tab){
+  let h=tabsHTML('bd',[['overview','Pipeline'],['list','All opportunities']],tab);if(tab==='list')return h+LM('bd_pipeline');
+  const B=rows('bd_pipeline'),stg=['Lead','Meeting','Proposal','LoI signed','Negotiation','Work order won','Lost'],open=B.filter(x=>!['Work order won','Lost'].includes(x.stage)),wtd=sum(open,x=>(+x.est_value||0)*(+x.probability||0)/100);
+  const nx=rows('aop_targets').find(t=>t.fy===nextFY(S.fy)),won=B.filter(x=>x.stage==='Work order won');
+  h+=`<div class="grid g4">${kpi('Open pipeline',fmtCr(sum(open,x=>x.est_value)),`${open.length} opportunities`,'acc')}${kpi('Probability-weighted',fmtCr(wtd),nx?`Need ${fmtCr(nx.new_orders)} new orders in ${nx.fy}`:'',nx&&wtd<nx.new_orders*.5?'warn':'good')}${kpi('LoIs signed',B.filter(x=>x.stage==='LoI signed').length,'First outside LoIs are an FY 2026-27 goal',B.some(x=>x.stage==='LoI signed')?'good':'warn')}${kpi('Work orders won',fmtCr(sum(won,x=>x.est_value)),`${won.length} from outside developers`,'good')}</div>
+  <div class="grid g2 mt"><div class="card"><h3>Funnel by stage</h3>${hbars(stg.map(s=>({l:s,v:sum(B.filter(x=>x.stage===s),x=>x.est_value),c:s==='Work order won'?'good':s==='Lost'?'bad':'acc'})),v=>fmtCr(v))}</div>
+  <div class="card"><h3>Next actions</h3>${open.sort((a,b)=>(a.expected_close||'9')<(b.expected_close||'9')?-1:1).slice(0,6).map(x=>`<div class="alert" data-go="#/bd/list"><span class="d"></span><span><b>${E(x.developer)}</b> · ${E(x.project_name||'')}<br><span class="small muted">${E(x.next_step||'No next step set')} · close ${fmtD(x.expected_close)||'—'} · ${bdg(x.stage)}</span></span></div>`).join('')||'<div class="empty">No open opportunities</div>'}</div></div>`;
+  return h}
+
+/* ---------- PAGE: Tasks ---------- */
+function pageTasks(tab){
+  const me=S.user.id,T=rows('tasks'),tabs=[['mine','Assigned to me'],['by','Assigned by me'],['approve','To approve'],...(isExec()?[['all','Everyone']]:[])];
+  const cur=tab||'mine',set={mine:T.filter(t=>t.assigned_to===me),by:T.filter(t=>t.assigned_by===me),approve:T.filter(t=>t.status==='Awaiting approval'&&(t.assigned_by===me||isExec())),all:T}[cur]||[];
+  const cols=['Open','In progress','Awaiting approval','Completed'],t0=today();
+  const card=t=>{const late=t.due_date&&t.due_date<t0&&t.status!=='Completed',isTo=t.assigned_to===me,isBy=t.assigned_by===me||isExec();
+    return `<div class="tk ${late?'late':''}"><b>${E(t.title)}</b><div class="m">${E(uname(t.assigned_by))} → ${E(uname(t.assigned_to))}</div><div class="m">${t.project_id?E(pname(t.project_id))+' · ':''}Due <span style="${late?'color:var(--bad);font-weight:600':''}">${fmtD(t.due_date)||'—'}</span> ${t.priority?bdg(t.priority,t.priority==='Critical'?'bad':t.priority==='High'?'warn':''):''}</div>${t.send_back_reason&&t.status==='In progress'?`<div class="m" style="color:var(--bad)">Sent back: ${E(t.send_back_reason)}</div>`:''}
+     <div class="ac">${isTo&&t.status==='Open'?`<button class="btn sm" data-act="task-start" data-id="${t.id}">Start</button>`:''}${isTo&&t.status==='In progress'?`<button class="btn sm acc" data-act="task-submit" data-id="${t.id}">Submit for approval</button>`:''}${isBy&&t.status==='Awaiting approval'?`<button class="btn sm pri" data-act="task-approve" data-id="${t.id}">Approve</button><button class="btn sm" data-act="task-back" data-id="${t.id}">Send back</button>`:''}<button class="btn sm ghost" data-act="task-edit" data-id="${t.id}">${isBy?'Edit':'Open'}</button></div></div>`};
+  let h=tabsHTML('tasks',tabs,cur)+`<div class="tb"><span class="sub" style="margin:0">Work is completed in two steps: the assignee submits, the assigner approves.</span><span class="sp"></span><button class="btn pri sm" data-act="task-add">+ New task</button></div>
+  <div class="board">${cols.map(c=>{const l=set.filter(t=>t.status===c).sort((a,b)=>(a.due_date||'9')<(b.due_date||'9')?-1:1);return `<div class="col"><h4>${c}<span>${l.length}</span></h4>${(c==='Completed'?l.slice(-15):l).map(card).join('')||'<div class="small muted" style="padding:6px">—</div>'}</div>`}).join('')}</div>`;
+  if(isExec()){const us=(S.data.profiles||[]).filter(p=>p.active&&p.role!=='pending'&&T.some(t=>t.assigned_to===p.id));
+    h+=`<div class="sec"><h3>Team workload</h3><small>Open tasks, overdue, and on-time completion</small></div><div class="tw"><table><thead><tr><th>Person</th><th>Role</th><th class="n">Open</th><th class="n">Overdue</th><th class="n">Awaiting approval</th><th class="n">Completed</th><th class="n">On-time</th></tr></thead><tbody>${us.map(u=>{const l=T.filter(t=>t.assigned_to===u.id),op=l.filter(t=>t.status!=='Completed'),dn=l.filter(t=>t.status==='Completed'),on=dn.filter(t=>!t.due_date||!t.submitted_at||t.submitted_at.slice(0,10)<=t.due_date);const od=op.filter(t=>t.due_date&&t.due_date<t0).length;return `<tr><td><b>${E(u.full_name)}</b></td><td>${E(ROLES[u.role])}</td><td class="n">${op.length}</td><td class="n">${od?`<span class="bdg bad">${od}</span>`:0}</td><td class="n">${l.filter(t=>t.status==='Awaiting approval').length}</td><td class="n">${dn.length}</td><td class="n">${dn.length?pct(on.length,dn.length)+'%':'—'}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No tasks assigned yet</td></tr>'}</tbody></table></div>`}
+  return h}
+
+/* ---------- PAGE: AOP & Risks ---------- */
+function pagePlan(tab){
+  const tabs=[['overview','Vision & AOP'],['risks','Risk register']];let h=tabsHTML('plan',tabs,tab);
+  if(tab==='risks'){const R=rows('risks').map(r=>({...r,sc:(r.likelihood||0)*(r.impact||0)})).sort((a,b)=>b.sc-a.sc);
+    return h+`<div class="grid g4">${kpi('Open risks',R.filter(r=>r.status!=='Closed').length,'')}${kpi('High (score 15+)',R.filter(r=>r.sc>=15&&r.status!=='Closed').length,'Likelihood × impact',R.some(r=>r.sc>=15)?'bad':'good')}${kpi('Not yet rated',R.filter(r=>!r.sc).length,'Rate likelihood and impact',R.some(r=>!r.sc)?'warn':'')}${kpi('Mitigating',R.filter(r=>r.status==='Mitigating').length,'')}</div>`+LM('risks')}
+  const m=M(),A=rows('aop_targets').slice().sort((a,b)=>a.fy<b.fy?-1:1);
+  h+=`<div class="vision"><h3>Vision 2032 · 3000 by 32</h3><p>By 2032, Nexus Buildcorp will be the first choice of Pune's developers for residential construction: a <b>₹3,000 Cr</b> publicly listed EPC company known for on-time, quality and safe delivery, with <b>zero delayed handovers</b> and <b>zero fatal accidents</b> on the way.</p><p><b>You invest. We build. On time, every time.</b></p></div>
+  <div class="grid g21 mt"><div class="card"><h3>Growth path (₹ Cr)</h3>${chart({h:240,labels:A.map(a=>a.fy.slice(3)),series:[{name:'Turnover plan',color:'#12161C',v:A.map(a=>cr(a.turnover))},{name:'Order book at start',color:'#F5B700',v:A.map(a=>cr(a.order_book_start))}]})}</div>
+  <div class="card"><h3>Values</h3>${[['Trust','Our word is our bond'],['Timely Delivery','Speed with discipline'],['Lasting Quality','Right the first time'],['People First','Every worker goes home safe'],['Purposeful Innovation','New methods when they add value']].map(v=>`<div class="hb" style="grid-template-columns:150px 1fr"><b style="text-align:left">${v[0]}</b><span class="muted">${v[1]}</span></div>`).join('')}</div></div>`;
+  h+=LM('aop_targets',{title:'Annual operating plan (₹)'});
+  const B=rows('bd_pipeline'),open=B.filter(x=>!['Work order won','Lost'].includes(x.stage)),wtd=sum(open,x=>(+x.est_value||0)*(+x.probability||0)/100),nx=A.find(t=>t.fy===nextFY(S.fy));
+  const filled=['vp','gm_eng','gm_cbd','gm_dd','planning','bd','finance','qhse'].filter(r=>(S.data.profiles||[]).some(p=>p.role===r&&p.active)).length;
+  const cond=[
+   ['Execution pace nearly triples',`Billing is ${pct(m.plan,m.obStart)}% of work in hand this year; the plan needs about 45% from FY 2027-28.`,pct(m.plan,m.obStart)>=40?'good':'bad',pct(m.plan,m.obStart)+'% today'],
+   ['About ₹13,000 Cr of new orders in five years',nx?`Weighted pipeline ${fmtCr(wtd)} against ${fmtCr(nx.new_orders)} needed in ${nx.fy}.`:'Set the AOP years above.',nx&&wtd>=nx.new_orders*.5?'good':'warn',fmtCr(wtd)],
+   ['Outside developers choose Nexus',`${B.filter(x=>x.stage==='LoI signed').length} LoI(s) signed; outside share is ${m.outShare.toFixed(0)}% today against 30% needed by FY 2028-29.`,B.some(x=>x.stage==='LoI signed')?'warn':'bad',m.outShare.toFixed(0)+'%'],
+   ['Margin rises above 5%',`Planned blended margin is ${m.marginPlan.toFixed(1)}%; outside contracts should earn 8 to 10%.`,m.marginPlan>=6?'good':'warn',m.marginPlan.toFixed(1)+'%'],
+   ['Leadership in place before the doubling',`${filled} of 8 core leadership roles have an active person on the portal (VP, GM Engg, GM CBD, GM D&D, Planning, BD, Finance, QHSE).`,filled>=8?'good':filled>=5?'warn':'bad',filled+' / 8'],
+   ['Project heads ahead of turnover',`${rows('projects').filter(p=>p.status==='Active').length} live sites today against 50+ needed by 2032; ${(S.data.profiles||[]).filter(p=>p.role==='pm'&&p.active).length} project manager(s) on the portal.`,'warn',rows('projects').filter(p=>p.status==='Active').length+' sites'],
+   ['Cash and governance keep pace',`Receivable from clients is ${fmtCr(m.outstanding)}; Mangalam contracts should be at market terms.`,m.outstanding>m.plan*.15?'warn':'good',fmtCr(m.outstanding)]];
+  h+=`<div class="sec"><h3>What must be true</h3><small>Seven conditions from the AOP, tracked live where the portal has the data</small></div><div class="card">${cond.map((c,i)=>`<div class="cond"><div class="no">${i+1}</div><div><b>${c[0]}</b><div class="muted">${c[1]}</div></div><div class="right">${bdg(c[3],c[2])}</div></div>`).join('')}</div>`;
+  return h}
+
+/* ---------- PAGE: People & Access ---------- */
+function pageAdmin(tab){
+  const tabs=[['users','People'],['assign','Project assignments'],['settings','Settings']];let h=tabsHTML('admin',tabs,tab);const adm=role()==='admin';
+  const PF=S.data.profiles||[];
+  if(tab==='assign'){
+    const pid=S.ls.assignP||rows('projects')[0]?.id,w=canW('project_members');
+    return h+`<div class="sub">Project managers, CBD and D&D team members only see the projects assigned here. Leadership roles see everything.</div><div class="tb"><select id="asgP" style="min-width:240px">${rows('projects').map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${E(p.name)}</option>`).join('')}</select></div>
+    <div class="tw"><table><thead><tr><th style="width:60px">Assigned</th><th>Person</th><th>Role</th></tr></thead><tbody>${PF.filter(p=>p.active&&p.role!=='pending').sort((a,b)=>SCOPED.includes(a.role)?-1:1).map(u=>`<tr><td><input type="checkbox" style="width:auto" data-chg="member" data-u="${u.id}" data-p="${pid}" ${(S.data.project_members||[]).some(m=>m.project_id===pid&&m.user_id===u.id)?'checked':''} ${w?'':'disabled'}></td><td><b>${E(u.full_name)}</b><br><span class="small muted">${E(u.email)}</span></td><td>${E(ROLES[u.role])} ${SCOPED.includes(u.role)?bdg('Needs assignment','info'):''}</td></tr>`).join('')}</tbody></table></div>`}
+  if(tab==='settings'){const w=canW('settings');
+    return h+`<div class="card" style="max-width:640px"><h3>Plan settings</h3><div class="fg" style="padding:0">
+    <label class="fld"><span>Plan financial year (project plans apply to this year)</span><input id="s_plan_fy" value="${E(setting('plan_fy','FY 2026-27'))}" ${w?'':'disabled'}></label>
+    <label class="fld"><span>Order-book baseline date</span><input type="date" id="s_baseline_date" value="${E(setting('baseline_date','2026-04-01'))}" ${w?'':'disabled'}></label>
+    <label class="fld"><span>Projects delivered before this portal</span><input type="number" id="s_delivered_total" value="${E(setting('delivered_total','25'))}" ${w?'':'disabled'}></label>
+    <label class="fld"><span>…of which handed over on time</span><input type="number" id="s_delivered_on_time" value="${E(setting('delivered_on_time','25'))}" ${w?'':'disabled'}></label></div>
+    ${w?'<div class="mt"><button class="btn pri" data-act="set-save">Save settings</button></div>':'<div class="small muted mt">Only Admin or CEO can change settings.</div>'}</div>`}
+  const pend=PF.filter(p=>p.role==='pending');
+  return h+(pend.length?`<div class="alert s2" style="cursor:default"><span class="d"></span><span><b>${pend.length} sign-up${pend.length>1?'s':''} waiting for a role.</b> Choose a role below to give access.</span></div>`:'')+
+  `<div class="tw mt"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th></tr></thead><tbody>${PF.map(u=>`<tr class="${u.role==='pending'?'late':''}"><td><b>${E(u.full_name||'—')}</b></td><td>${E(u.email)}</td><td>${adm?`<select data-chg="role" data-id="${u.id}" style="min-width:210px">${Object.entries(ROLES).map(([k,l])=>`<option value="${k}" ${u.role===k?'selected':''}>${l}</option>`).join('')}</select>`:E(ROLES[u.role]||u.role)}</td><td>${adm?`<input type="checkbox" style="width:auto" data-chg="active" data-id="${u.id}" ${u.active?'checked':''}>`:(u.active?'Yes':'No')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="small muted mt">${adm?'New colleagues sign up on the login page and appear here as “Awaiting access”.':'Only Administrators can change roles.'}</div>`}
+
+const PAGES={home:pageHome,projects:pageProjects,project:pageProject,dd:pageDD,eng:pageEng,cbd:pageCBD,qhse:pageQHSE,bd:pageBD,tasks:pageTasks,plan:pagePlan,admin:pageAdmin};
+
+/* ---------- shell, router ---------- */
+function mountShell(){
+  $('#app').innerHTML=`${S.demo?'<div class="demo">DEMO MODE · sample data, nothing is saved. Add your Supabase URL and key in index.html to go live. Use the role switcher at the bottom-left to see each person\'s view.</div>':''}
+  <div class="app"><aside class="side" id="side"><div class="brand">${LOGO}<div><b>NEXUS ONE</b><small>Buildcorp</small></div></div><nav class="nav" id="nav"></nav>
+  <div class="sfoot"><div class="who" id="who"></div><div class="rl" id="rl"></div>${S.demo?`<select id="roleSw">${Object.entries(ROLES).filter(([k])=>k!=='pending').map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>`:'<button class="btn sm" id="out" style="margin-top:8px;width:100%;background:#1b222c;color:#fff;border-color:#333d4b">Sign out</button>'}</div></aside>
+  <main><header class="top"><button class="ham" id="ham">☰</button><h2 id="ttl"></h2><select id="fySel" title="Financial year"></select><button class="btn" id="rfr" title="Reload data">↻</button></header><div class="view" id="view"></div></main></div>`;
+  $('#ham').onclick=()=>$('#side').classList.toggle('open');
+  $('#rfr').onclick=async()=>{if(S.demo)return render();toast('Refreshing…');await loadAll();render()};
+  $('#fySel').onchange=e=>{S.fy=e.target.value;render()};
+  if(S.demo){$('#roleSw').onchange=e=>{const r=e.target.value;S.profile=S.data.profiles.find(p=>p.role===r);S.user={id:S.profile.id};location.hash='#/home';buildNav();render()}}
+  else $('#out').onclick=async()=>{await S.sb.auth.signOut();S.user=S.profile=null;showAuth()};
+  buildNav()}
+function buildNav(){
+  $('#nav').innerHTML=NAV.map(g=>{const it=g.items.filter(i=>i.r.includes(role()));return it.length?`<h6>${g.g}</h6>`+it.map(i=>`<a href="#/${i.id}" data-nav="${i.id}">${ico(i.id==='home'?'home':i.id)}<span>${i.l}</span><span class="cnt" data-cnt="${i.id}" hidden></span></a>`).join(''):''}).join('');
+  $('#nav').onclick=()=>$('#side').classList.remove('open');
+  $('#who').textContent=S.profile.full_name||S.profile.email;$('#rl').textContent=ROLES[role()];
+  if(S.demo)$('#roleSw').value=role()}
+function fyOptions(){const set=new Set([planFY(),curFY(),S.fy,...rows('aop_targets').map(a=>a.fy)]);return [...set].sort()}
+function render(){
+  if(!S.profile||document.querySelector('.auth'))return;
+  S.route=(location.hash.slice(2)||'home').split('/');let id=S.route[0];
+  if(!PAGES[id]||!allowed(id))id='home';
+  $('#fySel').innerHTML=fyOptions().map(f=>`<option ${f===S.fy?'selected':''}>${f}</option>`).join('');
+  let html;try{html=id==='project'?pageProject(S.route[1],S.route[2]):PAGES[id](S.route[1])}catch(er){console.error(er);html=`<div class="card"><h3>Something went wrong on this page</h3><p class="muted">${E(er.message)}</p></div>`}
+  $('#view').innerHTML=html;$$('[data-list]',$('#view')).forEach(listMount);
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===id||(id==='project'&&a.dataset.nav==='projects')));
+  $('#ttl').textContent=id==='project'?(byId('projects',S.route[1])?.name||'Project'):(navItem(id)?.l||'');
+  const pend=rows('tasks').filter(t=>t.assigned_to===S.user.id&&t.status!=='Completed').length,c=$('[data-cnt="tasks"]');if(c){c.textContent=pend;c.hidden=!pend}
+  document.title=`${$('#ttl').textContent} · Nexus One`;window.scrollTo(0,0)}
+window.addEventListener('hashchange',render);
+
+/* ---------- global actions ---------- */
+document.addEventListener('click',async e=>{
+  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+  const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act,id=a.dataset.id,iso=new Date().toISOString();
+  try{switch(act){
+   case 'proj-add':openForm('projects');break;case 'proj-edit':e.stopPropagation();openForm('projects',id);break;
+   case 'csv-projects':csvOut('projects',rows('projects'));break;
+   case 'task-add':openForm('tasks');break;case 'task-edit':openForm('tasks',id);break;
+   case 'task-start':await dbUpd('tasks',id,{status:'In progress'});render();break;
+   case 'task-submit':await dbUpd('tasks',id,{status:'Awaiting approval',submitted_at:iso,send_back_reason:null});toast('Submitted for approval');render();break;
+   case 'task-approve':await dbUpd('tasks',id,{status:'Completed',completed_at:iso});toast('Approved');render();break;
+   case 'task-back':modal(`<div class="mh"><h3>Send back</h3><button class="x" data-close>×</button></div><div class="mb"><label class="fld"><span>What needs to change?</span><textarea id="sb_r" rows="3"></textarea></label></div><div class="mf"><span class="sp"></span><button class="btn ghost" data-close>Cancel</button><button class="btn pri" id="sb_ok">Send back</button></div>`);
+     $('#sb_ok').onclick=async()=>{const r=$('#sb_r').value.trim();if(!r)return toast('Please add a reason',1);try{await dbUpd('tasks',id,{status:'In progress',send_back_reason:r});closeModal();render()}catch(er){toast(er.message,1)}};break;
+   case 'bp-even':$$('[data-bp]').forEach(i=>{const p=byId('projects',i.dataset.bp);i.value=Math.round((+p.fy_plan||0)/12*100)/100});break;
+   case 'bp-save':{const fy=S.fy,out=[];$$('[data-bp]').forEach(i=>out.push({project_id:i.dataset.bp,fy,month_idx:+i.dataset.m,amount:+i.value||0}));
+     if(S.demo){out.forEach(o=>{const r=S.data.billing_plan.find(b=>b.project_id===o.project_id&&b.fy===fy&&b.month_idx===o.month_idx);r?r.amount=o.amount:S.data.billing_plan.push({id:uid(),...o})})}
+     else{const {error}=await S.sb.from('billing_plan').upsert(out,{onConflict:'project_id,fy,month_idx'});if(error)throw error;await reload('billing_plan')}
+     toast('Monthly plan saved');render();break}
+   case 'set-save':for(const k of ['plan_fy','baseline_date','delivered_total','delivered_on_time'])await dbSetting(k,$('#s_'+k).value);toast('Settings saved');render();break;
+  }}catch(er){toast(er.message||'Something went wrong',1)}});
+document.addEventListener('change',async e=>{
+  const t=e.target.closest('[data-chg]');
+  if(!t){if(e.target.id==='asgP'){S.ls.assignP=e.target.value;render()}return}
+  try{const k=t.dataset.chg;
+    if(k==='role'){await dbUpd('profiles',t.dataset.id,{role:t.value});toast('Role updated');render()}
+    if(k==='active'){await dbUpd('profiles',t.dataset.id,{active:t.checked});toast('Updated');render()}
+    if(k==='member'){const {u,p}=t.dataset;if(t.checked)await dbIns('project_members',{project_id:p,user_id:u});else{const r=S.data.project_members.find(m=>m.project_id===p&&m.user_id===u);if(r)await dbDel('project_members',r.id)}toast('Assignment updated')}
+  }catch(er){toast(er.message,1);render()}});
+
+/* ---------- sign in / pending / boot ---------- */
+function showAuth(mode='in'){
+  $('#app').innerHTML=`<div class="auth"><div class="l"><div class="brand" style="padding:0">${LOGO}<div><b style="font-size:20px">NEXUS ONE</b><small>Nexus Buildcorp</small></div></div>
+   <div><h1>You invest.<br>We build.<br><em>On time, every time.</em></h1><p style="color:#a9b3c0;max-width:440px">One portal for design, engineering, contracts, billing, safety and growth. Every project, every number, one place.</p></div>
+   <div class="vals"><div><b>Trust</b>Our word is our bond</div><div><b>Timely Delivery</b>Speed with discipline</div><div><b>Lasting Quality</b>Right the first time</div><div><b>People First</b>Everyone goes home safe</div><div><b>Innovation</b>Purposeful, not for show</div></div></div>
+   <div class="r"><form id="af"><div class="tabs"><a href="#" data-m="in" class="${mode==='in'?'on':''}">Sign in</a><a href="#" data-m="up" class="${mode==='up'?'on':''}">Request access</a></div>
+   ${mode==='up'?'<label class="fld"><span>Full name</span><input id="an" required></label>':''}<label class="fld"><span>Work email</span><input id="ae" type="email" required autocomplete="email"></label>
+   <label class="fld"><span>Password</span><input id="ap" type="password" required minlength="6" autocomplete="${mode==='in'?'current-password':'new-password'}"></label>
+   <div id="am"></div><button class="btn pri" style="padding:11px">${mode==='in'?'Sign in':'Create account'}</button>
+   ${mode==='in'?'<a href="#" id="fg" class="small muted" style="text-align:center">Forgot password?</a>':'<div class="small muted">An administrator will approve your account and assign your role.</div>'}</form></div></div>`;
+  $$('.auth .tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();showAuth(a.dataset.m)});
+  const msg=(t,ok)=>$('#am').innerHTML=`<div class="msg ${ok?'ok':''}">${E(t)}</div>`;
+  if($('#fg'))$('#fg').onclick=async e=>{e.preventDefault();const em=$('#ae').value;if(!em)return msg('Enter your email first');const {error}=await S.sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});msg(error?error.message:'Password reset link sent to your email.',!error)};
+  $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim(),pw=$('#ap').value;
+    if(CONFIG.ALLOWED_EMAIL_DOMAIN&&!em.toLowerCase().endsWith('@'+CONFIG.ALLOWED_EMAIL_DOMAIN.toLowerCase()))return msg('Please use your @'+CONFIG.ALLOWED_EMAIL_DOMAIN+' email');
+    try{if(mode==='in'){const {error}=await S.sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;boot()}
+      else{const {data,error}=await S.sb.auth.signUp({email:em,password:pw,options:{data:{full_name:$('#an').value.trim()}}});if(error)throw error;
+        if(data.session)boot();else msg('Account created. Check your email to confirm, then sign in. An administrator will assign your role.',true)}}
+    catch(er){msg(er.message)}}}
+function showPending(){
+  $('#app').innerHTML=`<div class="auth" style="grid-template-columns:1fr"><div class="r"><div class="card" style="max-width:440px;text-align:center"><div style="width:44px;margin:0 auto 10px">${LOGO}</div><h3 style="justify-content:center;font-size:20px">Almost there</h3><p class="muted">Your account <b>${E(S.profile?.email||'')}</b> is waiting for an administrator to give you a role. You will see your workspace as soon as that is done.</p><div class="row2" style="justify-content:center"><button class="btn pri" id="chk">Check again</button><button class="btn" id="so">Sign out</button></div></div></div></div>`;
+  $('#chk').onclick=boot;$('#so').onclick=async()=>{await S.sb.auth.signOut();showAuth()}}
+async function boot(){
+  if(S.demo){demoSeed();S.profile=S.data.profiles.find(p=>p.role==='ceo');S.user={id:S.profile.id};mountShell();render();return}
+  const {data:{session}}=await S.sb.auth.getSession();if(!session)return showAuth();
+  S.user=session.user;const {data:pr}=await S.sb.from('profiles').select('*').eq('id',S.user.id).maybeSingle();S.profile=pr;
+  if(!pr||pr.role==='pending'||!pr.active)return showPending();
+  $('#app').innerHTML='<div class="empty" style="padding:80px">Loading Nexus One…</div>';
+  await loadAll();S.fy=planFY();mountShell();render()}
+if(!DEMO){S.sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY)}
+boot();
+})();
+</script>
+</body>
+</html>
