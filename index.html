@@ -144,7 +144,7 @@ const dd=(a,b)=>Math.round((new Date(b.slice(0,10)+'T00:00:00')-new Date(a.slice
 const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ld(d)};
 const fmtL=l=>{if(l==null||l==='')return '—';l=+l;const a=Math.abs(l);return a>=100?'₹'+(l/100).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr':'₹'+l.toLocaleString('en-IN',{maximumFractionDigits:1})+' L'};
 const cr=l=>(+l||0)/100;
-const fmtCr=l=>'₹'+cr(l).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr';
+const fmtCr=l=>(l<0?'−':'')+'₹'+Math.abs(cr(l)).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr';
 const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
 const MONTHS=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar'];
 const monthIdx=s=>((+s.slice(5,7)-1)+9)%12;
@@ -160,7 +160,7 @@ const tone=s=>{s=String(s||'').toLowerCase();
 const bdg=(t,c)=>t?`<span class="bdg ${c??tone(t)}">${E(t)}</span>`:'';
 const pbar=(p,c)=>`<div class="pb ${c||''}"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></div>`;
 const kpi=(l,v,s,c,go)=>`<div class="kpi ${c||''} ${go?'click':''}" ${go?`data-go="${go}"`:''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
-const ICON={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',projects:'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1M3 21h18',dd:'M3 17L17 3l4 4L7 21H3zM13 7l4 4',eng:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cbd:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',qhse:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9.5',bd:'M3 17l6-6 4 4 8-8M15 7h6v6',tasks:'M4 4h16v16H4zM8 12l3 3 5-6',plan:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',admin:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8'};
+const ICON={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',projects:'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1M3 21h18',dd:'M3 17L17 3l4 4L7 21H3zM13 7l4 4',eng:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cbd:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',qhse:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9.5',bd:'M3 17l6-6 4 4 8-8M15 7h6v6',tasks:'M4 4h16v16H4zM8 12l3 3 5-6',pnl:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',plan:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',admin:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8'};
 const ico=n=>`<svg viewBox="0 0 24 24"><path d="${ICON[n]}"/></svg>`;
 const LOGO='<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#F5B700"/><path d="M9 23V9l14 14V9" stroke="#12161C" stroke-width="3.2" fill="none"/></svg>';
 
@@ -180,7 +180,7 @@ const ACC={
  ra_bills:[[...EX,'gm_eng','pm','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd','gm_eng','pm','finance']],
  client_invoices:[[...EX,'gm_eng','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd','finance']],
  contractor_reviews:[[...EX,'gm_eng','pm','gm_cbd','cbd','qhse'],[...EX,'gm_eng','pm','gm_cbd','cbd','qhse']],
- incidents:[ALL,[...EX,'gm_eng','pm','qhse']],quality_items:[ALL,[...EX,'gm_eng','pm','qhse','gm_dd']],
+ expenses:[[...EX,'finance','gm_cbd','cbd','gm_eng','pm'],[...EX,'finance','gm_cbd','cbd']],incidents:[ALL,[...EX,'gm_eng','pm','qhse']],quality_items:[ALL,[...EX,'gm_eng','pm','qhse','gm_dd']],
  bd_pipeline:[[...EX,'bd','finance','gm_cbd'],[...EX,'bd']],risks:[[...EX,'gm_eng','gm_cbd','gm_dd','finance'],EX],
  tasks:[ALL,ALL],profiles:[ALL,['admin']]
 };
@@ -200,6 +200,7 @@ function rows(n){
     if(SCOPED.includes(role())){const ids=myProjIds();
       if(n==='projects')r=r.filter(p=>ids.includes(p.id));
       else if(r[0]&&'project_id' in r[0])r=r.filter(x=>!x.project_id||ids.includes(x.project_id));}
+    if(n==='expenses'&&!(isExec()||role()==='finance'))r=r.filter(x=>x.cost_type!=='Overhead');
     if(n==='tasks'&&!isExec())r=r.filter(t=>t.assigned_to===S.user.id||t.assigned_by===S.user.id);
   }
   return r;
@@ -218,6 +219,7 @@ const DSTAT=['Planned','In progress','Under review','Issued for construction','R
 const AUTH=['PCMC','PMC','PMRDA','MahaRERA','Fire Department','Environment (SEIAA)','AAI / Airport','Tree Authority','Water & Drainage','MSEDCL','Other'];
 const TRADES=['Mason','Shuttering / Carpenter','Bar bender','Helper','Plumber','Electrician','Tiler','Painter','Waterproofing','Aluminium / Glazing','Other'];
 const SEV=['Low','Medium','High','Critical'];
+const CATS=['Material – cement & steel','Material – other','Plant & machinery','Site salaries','Site expenses (power, water, camp)','Safety & quality','Statutory & insurance','Salaries – head office','HR expenses (recruitment, training, welfare)','Rent & admin','IT & software','Travel & other','Professional fees','Finance cost'];
 
 /* ---------- entity definitions (drive forms, lists, CSV) ---------- */
 const F=(k,l,t='text',o={})=>({k,l,t,...o});
@@ -232,11 +234,12 @@ const ENT={
  milestones:{label:'milestone',plural:'Milestones & schedule',sort:['planned_date','asc'],late:r=>r.status!=='Completed'&&!r.actual_date&&(r.forecast_date||r.planned_date)&&(r.forecast_date||r.planned_date)<today(),fields:[PR,F('tower','Tower / block','text',{list:1}),F('name','Milestone','text',{req:1,list:1,w:1}),F('planned_date','Baseline date','date',{req:1,list:1}),F('forecast_date','Forecast date','date',{list:1}),F('actual_date','Actual date','date',{list:1}),SL('status','Status',['Pending','In progress','Completed'],{list:1,filter:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Pending'}},
  site_issues:{label:'issue',plural:'Issues & bottlenecks',sort:['due_date','asc'],late:r=>r.due_date&&r.due_date<today()&&!['Resolved','Closed'].includes(r.status),fields:[PR,F('title','Issue','text',{req:1,list:1,w:1}),SL('category','Category',['Design','Approval','Material','Labour','Contractor','Payment','Client decision','Weather','Safety','Other'],{list:1}),SL('severity','Severity',SEV,{list:1}),SL('owner_dept','Owning department',['Design & Development','Engineering','Contracts & Billing','Finance','QHSE','Client','Management'],{list:1}),F('raised_on','Raised on','date'),F('due_date','Resolve by','date',{list:1}),SL('status','Status',['Open','In progress','Resolved','Closed'],{list:1,filter:1}),F('escalated','Escalated to CEO / COO','bool'),F('resolution','Resolution','textarea',{w:1})],defaults:{severity:'Medium',status:'Open'}},
  labour_requests:{label:'labour requirement',plural:'Labour: requirement vs supply',sort:['from_date','desc'],late:r=>r.from_date<=today()&&(r.to_date||'9')>=today()&&(r.supplied_count||0)<(r.required_count||0),fields:[PR,SL('trade','Trade',TRADES,{req:1,list:1}),F('from_date','From','date',{req:1,list:1}),F('to_date','To','date',{list:1}),F('required_count','Required (PM)','int',{req:1,list:1}),F('supplied_count','Supplied (CBD)','int',{list:1}),F('contractor_id','Supplying contractor','contractor',{list:1}),F('verified_count','Verified on site (PM)','int',{list:1}),F('notes','Notes','textarea',{w:1})],defaults:{}},
- contractors:{label:'contractor',plural:'Contractors & vendors',sort:['name','asc'],fields:[F('name','Name','text',{req:1,list:1}),F('trades','Trades / scope','text',{list:1}),F('contact_person','Contact person','text',{list:1}),F('phone','Phone','text',{list:1}),F('gst_no','GST no.'),SL('status','Status',['Active','On hold','Blacklisted'],{list:1,filter:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Active'}},
+ contractors:{label:'contractor',plural:'Contractors & vendors',sort:['name','asc'],fields:[F('name','Name','text',{req:1,list:1}),SL('party_type','Type',['Contractor','Material vendor','Service vendor'],{list:1}),F('trades','Trades / scope / materials','text',{list:1}),F('contact_person','Contact person','text',{list:1}),F('phone','Phone','text',{list:1}),F('gst_no','GST no.'),SL('status','Status',['Active','On hold','Blacklisted'],{list:1,filter:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Active',party_type:'Contractor'}},
  contractor_wos:{label:'contractor work order',plural:'Contractor work orders',sort:['start_date','desc'],fields:[PR,F('contractor_id','Contractor','contractor',{req:1,list:1}),F('wo_no','WO no.','text',{list:1}),F('scope','Scope of work','text',{req:1,list:1,w:1}),F('value','WO value','money',{list:1}),F('start_date','Start','date'),F('end_date','End','date'),SL('status','Status',['Active','Completed','Terminated'],{list:1,filter:1})],defaults:{status:'Active'}},
  ra_bills:{label:'RA bill',plural:'Contractor RA bills',sort:['bill_date','desc'],late:r=>r.status==='Submitted'&&r.bill_date&&dd(r.bill_date,today())>15,fields:[PR,F('contractor_id','Contractor','contractor',{req:1,list:1}),F('bill_no','Bill no.','text',{list:1}),F('bill_date','Bill date','date',{list:1}),F('due_date','Payment due','date'),F('gross_amount','Gross (as billed)','money',{list:1}),F('certified_amount','Certified','money',{list:1}),F('deductions','Deductions','money'),SL('status','Status',['Submitted','Engg verified','CBD certified','Approved','Paid','Rejected'],{req:1,list:1,filter:1}),F('paid_date','Paid on','date'),F('remarks','Remarks','textarea',{w:1})],defaults:{status:'Submitted'}},
  client_invoices:{label:'client invoice',plural:'Client invoices (Nexus → developer)',sort:['inv_date','desc'],late:r=>r.due_date&&r.due_date<today()&&r.status!=='Received',fields:[PR,F('inv_no','Invoice no.','text',{list:1}),F('inv_date','Invoice date','date',{req:1,list:1}),F('due_date','Payment due','date',{list:1}),F('description','Description / milestone','text',{w:1}),F('amount','Invoice amount (excl. GST)','money',{req:1,list:1}),F('received_amount','Received so far','money',{list:1}),F('received_date','Last received on','date'),SL('status','Status',['Raised','Submitted to client','Partly received','Received'],{list:1,filter:1})],defaults:{status:'Raised',received_amount:0}},
  contractor_reviews:{label:'contractor rating',plural:'Contractor ratings (by department)',sort:['review_date','desc'],fields:[F('contractor_id','Contractor','contractor',{req:1,list:1}),F('project_id','Project','project',{list:1}),SL('dept','Rated by department',['Quality','Safety','Contracts','Engineering'],{req:1,list:1}),F('score','Score (1 poor – 5 excellent)','int',{req:1,list:1}),F('review_date','Date','date',{list:1}),F('comment','Comment','textarea',{w:1})],defaults:{}},
+ expenses:{label:'cost entry',plural:'Costs & expenses',sort:['exp_date','desc'],validate:o=>o.cost_type!=='Overhead'&&!o.project_id?'Choose the project for this cost (only company overheads can be left without a project)':null,fields:[F('project_id','Project (blank = company-wide overhead)','project',{list:1}),SL('cost_type','Cost type',['Material & vendor','Site cost','Overhead'],{req:1,list:1,filter:1}),SL('category','Category',CATS,{req:1,list:1}),F('exp_date','Date','date',{req:1,list:1}),F('party_id','Vendor / party','contractor',{list:1}),F('bill_no','Bill / reference no.'),F('description','Description','text',{w:1,list:1}),F('amount','Amount (excl. GST)','money',{req:1,list:1}),SL('status','Status',['Booked','Paid'],{list:1}),F('paid_date','Paid on','date')],defaults:{cost_type:'Material & vendor',status:'Booked'}},
  incidents:{label:'incident',plural:'Safety incidents',sort:['incident_date','desc'],fields:[PR,F('incident_date','Date','date',{req:1,list:1}),SL('type','Type',['Near miss','First aid','Medical treatment','Lost time injury','Fatality','Property damage','Fire','Environmental'],{req:1,list:1}),SL('severity','Severity',SEV,{list:1}),F('description','What happened','textarea',{req:1,w:1}),F('injured_count','People injured','int',{list:1}),F('root_cause','Root cause','textarea',{w:1}),F('corrective_action','Corrective action','textarea',{w:1}),SL('status','Status',['Open','Closed'],{list:1,filter:1})],defaults:{status:'Open',injured_count:0}},
  quality_items:{label:'quality item',plural:'Quality: NCRs, snags & audits',sort:['due_date','asc'],late:r=>r.due_date&&r.due_date<today()&&!['Verified','Closed'].includes(r.status),fields:[PR,SL('kind','Type',['NCR','Snag','Quality audit','Checklist failure','Handover snag'],{list:1}),F('title','Description','text',{req:1,list:1,w:1}),F('location_ref','Location (tower / floor / unit)','text',{list:1}),SL('severity','Severity',SEV,{list:1}),F('contractor_id','Responsible contractor','contractor',{list:1}),F('raised_on','Raised on','date'),F('due_date','Rectify by','date',{list:1}),F('closed_on','Closed on','date'),SL('status','Status',['Open','Rectified','Verified','Closed'],{list:1,filter:1})],defaults:{status:'Open',severity:'Medium'}},
  bd_pipeline:{label:'opportunity',plural:'Outside-developer pipeline',sort:['expected_close','asc'],fields:[F('developer','Developer / promoter','text',{req:1,list:1}),F('project_name','Project','text',{list:1}),F('location','Location','text',{list:1}),SL('stage','Stage',['Lead','Meeting','Proposal','LoI signed','Negotiation','Work order won','Lost'],{req:1,list:1,filter:1}),F('est_value','Estimated construction value','money',{list:1}),F('probability','Probability %','pct',{list:1}),F('expected_close','Expected close','date',{list:1}),F('owner_id','Nexus owner','user',{list:1}),F('next_step','Next step','text',{w:1}),F('notes','Notes','textarea',{w:1})],defaults:{stage:'Lead',probability:10}},
@@ -274,6 +277,7 @@ function optsFor(f){
   if(f.t==='project')return rows('projects').map(p=>[p.id,p.name]);
   if(f.t==='contractor')return rows('contractors').map(c=>[c.id,c.name]);
   if(f.t==='user')return (S.data.profiles||[]).filter(p=>p.active&&p.role!=='pending').map(p=>[p.id,`${p.full_name||p.email} · ${ROLES[p.role]||p.role}`]);
+  if(f.k==='cost_type'&&!(isExec()||role()==='finance'))return (f.opts||[]).filter(o=>o!=='Overhead').map(o=>[o,o]);
   return (f.opts||[]).map(o=>[o,o])}
 function fieldHTML(f,v){
   const id='f_'+f.k;let inp;v=v??'';
@@ -296,6 +300,7 @@ function openForm(name,id,def={}){
   if(!w)$$('#frm input,#frm select,#frm textarea').forEach(x=>x.disabled=true);
   $('#frm').onsubmit=async e=>{e.preventDefault();const o=collect(en.fields);
     for(const f of en.fields)if(f.req&&(o[f.k]==null||o[f.k]===''))return toast(`${f.l} is required`,1);
+    if(en.validate){const vm=en.validate(o);if(vm)return toast(vm,1)}
     if(name==='tasks'&&!r){o.assigned_by=S.user.id;o.status='Open'}
     if(name==='design_changes'&&!r&&!o.raised_on)o.raised_on=today();
     try{r?await dbUpd(name,r.id,o):await dbIns(name,o);closeModal();toast('Saved');render()}catch(er){toast(er.message||'Could not save',1)}};
@@ -314,7 +319,7 @@ function csvOut(name,list){const en=ENT[name];
   const txt=[en.fields.map(f=>'"'+f.l+'"').join(','),...list.map(r=>en.fields.map(f=>cv(f,r)).join(','))].join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=`nexus-${name}-${today()}.csv`;a.click()}
 function listMount(el){
-  const name=el.dataset.list,proj=el.dataset.project||'',en=ENT[name],title=el.dataset.title||en.plural;
+  const name=el.dataset.list,proj=el.dataset.project||'',en=ENT[name],title=el.dataset.title||en.plural,wh=(el.dataset.where||'').match(/^(\w+)(!?):(.*)$/);
   const key=name+'|'+proj+'|'+title,st=(S.ls[key]=S.ls[key]||{q:'',f:'',p:''});
   const cols=en.fields.filter(f=>f.list&&!(proj&&f.k==='project_id'));
   const sf=en.fields.find(f=>f.filter),hasP=!proj&&en.fields.some(f=>f.k==='project_id');
@@ -326,6 +331,7 @@ function listMount(el){
    <button class="btn sm" data-csv>Export CSV</button>${w?`<button class="btn sm pri" data-add>+ Add</button>`:''}</div><div class="tw"></div>`;
   const body=()=>{
     let list=rows(name).slice();if(proj)list=list.filter(r=>r.project_id===proj);else if(st.p)list=list.filter(r=>r.project_id===st.p);
+    if(wh)list=list.filter(r=>wh[2]?r[wh[1]]!==wh[3]:r[wh[1]]===wh[3]);
     if(sf&&st.f)list=list.filter(r=>r[sf.k]===st.f);
     if(st.q){const q=st.q.toLowerCase();list=list.filter(r=>en.fields.some(f=>{let v=r[f.k];if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return String(v??'').toLowerCase().includes(q)}))}
     if(en.sort){const[k,d]=en.sort;list.sort((a,b)=>{const x=a[k]??'',y=b[k]??'';return (x<y?-1:x>y?1:0)*(d==='desc'?-1:1)})}
@@ -338,9 +344,9 @@ function listMount(el){
   if($('[data-p]',el))$('[data-p]',el).onchange=e=>{st.p=e.target.value;body()};
   if($('[data-f]',el))$('[data-f]',el).onchange=e=>{st.f=e.target.value;body()};
   $('[data-csv]',el).onclick=()=>csvOut(name,el._list||[]);
-  if($('[data-add]',el))$('[data-add]',el).onclick=()=>openForm(name,null,proj?{project_id:proj}:(st.p?{project_id:st.p}:{}));
+  if($('[data-add]',el))$('[data-add]',el).onclick=()=>openForm(name,null,{...(proj?{project_id:proj}:(st.p?{project_id:st.p}:{})),...(wh&&!wh[2]?{[wh[1]]:wh[3]}:{})});
   body()}
-const LM=(name,o={})=>`<div class="mt" data-list="${name}" ${o.project?`data-project="${o.project}"`:''} ${o.title?`data-title="${E(o.title)}"`:''}></div>`;
+const LM=(name,o={})=>`<div class="mt" data-list="${name}" ${o.where?`data-where="${o.where}"`:''} ${o.project?`data-project="${o.project}"`:''} ${o.title?`data-title="${E(o.title)}"`:''}></div>`;
 
 /* ---------- charts ---------- */
 function chart({labels,series,h=230,unit='Cr'}){
@@ -393,12 +399,13 @@ function M(){
   const woTot=sum(P,p=>p.wo_in_hand),obStart=fy===pfy?woTot:(tgt?+tgt.order_book_start:woTot);
   const outP=P.filter(isOutside),outBilled=sum(pms.filter(x=>isOutside(x.p)),x=>x.billed),outPlan=sum(outP,p=>p.fy_plan);
   const cost=sum(pms,x=>x.cost);
+  const fullV=isExec()||role()==='finance',pl=fullV&&rows('expenses').length?plCalc(fy):null;
   const big=P.slice().sort((a,b)=>b.wo_in_hand-a.wo_in_hand)[0];
   const tot=+setting('delivered_total',0),ont=+setting('delivered_on_time',0);
   const hand=P.filter(p=>p.actual_handover);const hOn=hand.filter(p=>p.committed_handover&&p.actual_handover<=p.committed_handover).length;
   return {fy,P,pms,plan,billed,planM,actM,mi,ytdPlan,ytdAct,woTot,obStart,obRemaining:sum(pms,x=>x.remaining),
     outShare:billed?outBilled/billed*100:0,outPlanShare:sum(P,p=>p.fy_plan)?outPlan/sum(P,p=>p.fy_plan)*100:0,
-    marginPlan:woTot?sum(P,p=>(+p.wo_in_hand||0)*(+p.profit_pct||0))/woTot:0,marginAct:billed&&cost?(billed-cost)/billed*100:null,cost,
+    marginPlan:woTot?sum(P,p=>(+p.wo_in_hand||0)*(+p.profit_pct||0))/woTot:0,marginAct:pl&&pl.rev?pl.nm:(billed&&cost?(billed-cost)/billed*100:null),marginFull:!!(pl&&pl.rev),cost,
     outstanding:sum(pms,x=>x.outstanding),big,bigShare:woTot&&big?big.wo_in_hand/woTot*100:0,
     fatal:rows('incidents').filter(i=>i.type==='Fatality'&&i.incident_date&&fyOf(i.incident_date)===fy).length,
     delivered:tot+hand.length,deliveredOn:ont+hOn,
@@ -442,7 +449,9 @@ function demoSeed(){
   names.forEach((n,pi)=>{const p=PR_[n],k=[1.05,.55,.35,.9,.85,.8,1,.8,.9][pi];
     for(let m=0;m<8;m++){const amt=Math.round(p.fy_plan/12*f[m]*k),dt=`2026-${pad(m+4)}-28`;
       mk('client_invoices',{project_id:p.id,inv_no:`NX/${p.code}/${pad(m+1)}`,inv_date:dt,due_date:addDays(dt,30),description:`Progress billing – ${MONTHS[m]}`,amount:amt,received_amount:m<6?amt:(m===6?Math.round(amt*.5):0),status:m<6?'Received':(m===6?'Partly received':'Submitted to client')});
-      mk('ra_bills',{project_id:p.id,contractor_id:C[(pi+m)%6].id,bill_no:`RA-${pad(m+1)}`,bill_date:dt,gross_amount:Math.round(amt*.9),certified_amount:Math.round(amt*.86),deductions:Math.round(amt*.05),status:m<5?'Paid':m<6?'Approved':m<7?'CBD certified':m<8?(pi%2?'Engg verified':'Submitted'):'Submitted'})}});
+      mk('ra_bills',{project_id:p.id,contractor_id:C[(pi+m)%6].id,bill_no:`RA-${pad(m+1)}`,bill_date:dt,gross_amount:Math.round(amt*.97),certified_amount:Math.round(amt*.92),deductions:Math.round(amt*.05),status:m<5?'Paid':m<6?'Approved':m<7?'CBD certified':m<8?(pi%2?'Engg verified':'Submitted'):'Submitted'})}});
+  D.client_invoices.slice().forEach(i=>{const dt=i.inv_date;mk('expenses',{project_id:i.project_id,cost_type:'Material & vendor',category:'Material – cement & steel',exp_date:dt,party_id:C[+dt.slice(5,7)%6].id,description:'Material purchases',amount:Math.round(i.amount*.05),status:'Paid'});mk('expenses',{project_id:i.project_id,cost_type:'Site cost',category:'Site salaries',exp_date:dt,description:'Site staff and expenses',amount:Math.round(i.amount*.02),status:'Paid'})});
+  for(let m=0;m<8;m++){const dt=`2026-${pad(m+4)}-28`;[['Salaries – head office',60],['HR expenses (recruitment, training, welfare)',6],['Rent & admin',9],['IT & software',3]].forEach(([c,a])=>mk('expenses',{cost_type:'Overhead',category:c,exp_date:dt,description:c,amount:a,status:'Paid'}))}
   [['Midas City',0,'RCC frame – 6 towers'],['Aikyam',1,'Masonry & plaster'],['Momento',2,'MEP rough-in'],['Melisma',3,'Waterproofing'],['Shyni Gold',4,'Finishing package'],['Mithila 2',5,'Glazing']].forEach(([n,ci,s])=>mk('contractor_wos',{project_id:pid(n),contractor_id:C[ci].id,wo_no:'CWO/'+PR_[n].code+'/01',scope:s,value:Math.round(PR_[n].wo_in_hand*.18),start_date:'2026-04-10',end_date:d(200),status:'Active'}));
   [[0,'Quality',4],[0,'Safety',3],[0,'Contracts',4],[0,'Engineering',4],[1,'Quality',3],[1,'Safety',4],[1,'Contracts',3],[1,'Engineering',3],[2,'Quality',5],[2,'Safety',5],[3,'Safety',2],[3,'Quality',3]].forEach(([c,dp,s])=>mk('contractor_reviews',{contractor_id:C[c].id,project_id:pid('Midas City'),dept:dp,score:s,review_date:d(-20)}));
   DISC.slice(0,6).forEach((ds,i)=>['Midas City','Momento','Aikyam'].forEach((n,j)=>mk('design_items',{project_id:pid(n),discipline:ds,title:`${ds} – GFC set ${j+1}`,drawing_no:`${PR_[n].code}-${ds.slice(0,3).toUpperCase()}-${pad(i+1)}`,rev:'R'+(i%3),status:['Issued for construction','Issued for construction','Under review','In progress','Planned','Issued for construction'][(i+j)%6],due_date:d(-10+i*9-j*4),owner_id:'u_dd'})));
@@ -463,6 +472,7 @@ function demoSeed(){
 const NAV=[
  {g:'Overview',items:[{id:'home',l:'Command Centre',r:ALL}]},
  {g:'Delivery',items:[{id:'projects',l:'Projects',r:ALL},{id:'dd',l:'Design & Development',r:ALL},{id:'eng',l:'Engineering',r:ALL},{id:'cbd',l:'Contracts & Billing',r:[...EX,'gm_eng','pm','gm_cbd','cbd','finance']},{id:'qhse',l:'Safety & Quality',r:ALL}]},
+ {g:'Finance',items:[{id:'pnl',l:'Profit & Loss',r:[...EX,'finance']}]},
  {g:'Growth',items:[{id:'bd',l:'Business Development',r:[...EX,'bd','finance','gm_cbd']}]},
  {g:'Work',items:[{id:'tasks',l:'Tasks & Approvals',r:ALL}]},
  {g:'Strategy',items:[{id:'plan',l:'AOP & Risks',r:[...EX,'gm_eng','gm_cbd','gm_dd','finance','planning','bd']}]},
@@ -484,7 +494,7 @@ function pageHome(){
      ['Turnover billed this year',fmtCr(m.billed),fmtCr(m.plan),fmtCr(a.turnover),fmtCr(b.turnover),m.ytdPlan?(m.ytdAct>=m.ytdPlan*.95?'good':m.ytdAct>=m.ytdPlan*.8?'warn':'bad'):''],
      ['Order book still to bill',fmtCr(m.obRemaining),`${fmtCr(m.obStart)} at start`,fmtCr(a.order_book_start)+' at start',fmtCr(b.order_book_start)+' at start',''],
      ['Share of order book billed in the year',pct(m.billed,m.obStart)+'%',pct(m.plan,m.obStart)+'% planned',a.billed_share_pct!=null?a.billed_share_pct+'%':'—',b.billed_share_pct!=null?b.billed_share_pct+'%':'—',''],
-     ['Blended profit margin',m.marginAct!=null?m.marginAct.toFixed(1)+'% (indicative)':'—',m.marginPlan.toFixed(1)+'% planned',a.margin_pct!=null?a.margin_pct+'%':'—',b.margin_pct==7.5?'7 to 8%':(b.margin_pct!=null?b.margin_pct+'%':'—'),''],
+     ['Blended profit margin',m.marginAct!=null?m.marginAct.toFixed(1)+(m.marginFull?'% (net, all costs)':'% (indicative)'):'—',m.marginPlan.toFixed(1)+'% planned',a.margin_pct!=null?a.margin_pct+'%':'—',b.margin_pct==7.5?'7 to 8%':(b.margin_pct!=null?b.margin_pct+'%':'—'),''],
      ['Work from outside developers',m.outShare.toFixed(0)+'%',m.outPlanShare.toFixed(0)+'% planned',a.outside_share_pct+'%',b.outside_share_pct+'%',''],
      ['Projects handed over on time',`${m.deliveredOn} of ${m.delivered}`,'100%','100%','100%',m.deliveredOn<m.delivered?'warn':'good'],
      ['Fatal accidents',String(m.fatal),'Zero','Zero','Zero',m.fatal?'bad':'good'],
@@ -543,14 +553,14 @@ function pageProject(idTab,tab){
   if(cur==='overview'){
     const si=STAGES.indexOf(p.stage);
     h+=`<div class="stepper">${STAGES.map((s,i)=>`<div class="st ${i<si?'done':i===si?'cur':''}">${E(s)}</div>`).join('')}</div>
-    <div class="grid g4 mt">${kpi('Work in hand',fmtCr(p.wo_in_hand),`${fmtCr(x.remaining)} left to bill`,'acc')}${kpi('Plan '+S.fy,fmtCr(x.plan),`Billed ${fmtCr(x.billed)} (${pct(x.billed,x.plan)}%)`,x.ytdPlan&&x.ytdAct<x.ytdPlan*.8?'bad':'good')}${kpi('Physical progress',x.prog!=null?x.prog.toFixed(0)+'%':'—',x.progPlan!=null?`Planned ${x.progPlan.toFixed(0)}%`:'Add a daily progress update',x.prog!=null&&x.progPlan!=null&&x.prog<x.progPlan-8?'warn':'')}${kpi('Margin',`${p.profit_pct??'—'}% planned`,x.billed&&x.cost?`Indicative ${((x.billed-x.cost)/x.billed*100).toFixed(1)}% (billed − certified contractor cost)`:'No cost booked yet')}</div>
+    <div class="grid g4 mt">${kpi('Work in hand',fmtCr(p.wo_in_hand),`${fmtCr(x.remaining)} left to bill`,'acc')}${kpi('Plan '+S.fy,fmtCr(x.plan),`Billed ${fmtCr(x.billed)} (${pct(x.billed,x.plan)}%)`,x.ytdPlan&&x.ytdAct<x.ytdPlan*.8?'bad':'good')}${kpi('Physical progress',x.prog!=null?x.prog.toFixed(0)+'%':'—',x.progPlan!=null?`Planned ${x.progPlan.toFixed(0)}%`:'Add a daily progress update',x.prog!=null&&x.progPlan!=null&&x.prog<x.progPlan-8?'warn':'')}${marginKpi(p,x)}</div>
     <div class="grid g4 mt">${kpi('Receivable',fmtCr(x.outstanding),'Invoiced, not received',x.outstanding>x.plan*.2?'warn':'')}${kpi('Open issues',x.openIssues,'In Issues & labour',x.openIssues>3?'warn':'',`#/${base}/issues`)}${kpi('Late milestones',x.lateMs,'Past forecast date',x.lateMs?'bad':'good',`#/${base}/progress`)}${kpi('Labour on site',x.labourDay||'—','Latest DPRs, all towers')}</div>
     <div class="grid g2 mt"><div class="card"><h3>Monthly billing</h3>${chart({h:200,labels:MONTHS,series:[{name:'Plan',color:'#d9d3bd',v:x.pm.map(cr)},{name:'Billed',color:'#12161C',v:x.act.map(cr)}]})}</div>
     <div class="card"><h3>Needs attention</h3>${alertsHTML(alerts(p.id),7)}<h3 class="mt">Tower progress</h3>${towerLatest(p.id).map(t=>`<div class="hb"><span>${E(t.tower||'—')}</span>${pbar(t.actual_pct,t.planned_pct!=null&&t.actual_pct<t.planned_pct-8?'warn':'good')}<b>${t.actual_pct}%</b></div>`).join('')||'<div class="empty">No progress updates yet</div>'}</div></div>`}
   if(cur==='design')h+=LM('design_items',{project:p.id})+LM('approvals',{project:p.id})+LM('design_changes',{project:p.id});
   if(cur==='progress')h+=LM('milestones',{project:p.id})+LM('progress_updates',{project:p.id});
   if(cur==='issues')h+=LM('site_issues',{project:p.id})+LM('labour_requests',{project:p.id});
-  if(cur==='money')h+=LM('client_invoices',{project:p.id})+LM('contractor_wos',{project:p.id})+LM('ra_bills',{project:p.id});
+  if(cur==='money')h+=LM('client_invoices',{project:p.id})+LM('contractor_wos',{project:p.id})+LM('ra_bills',{project:p.id})+LM('expenses',{project:p.id,where:'cost_type!:Overhead',title:'Material, vendor & site costs'});
   if(cur==='qhse')h+=LM('incidents',{project:p.id})+LM('quality_items',{project:p.id});
   if(cur==='team'){const mem=rows('project_members').filter(x=>x.project_id===p.id);
     h+=`<div class="card"><h3>Assigned team</h3>${mem.map(mm=>`<div class="hb" style="grid-template-columns:200px 1fr"><span>${E(uname(mm.user_id))}</span><span class="muted">${E(ROLES[byId('profiles',mm.user_id)?.role]||'')}</span></div>`).join('')||'<div class="empty">No one assigned yet. Project managers, CBD and D&D team members only see projects they are assigned to.</div>'}<div class="small muted mt">Leadership (CEO, COO, VP, GMs) see all projects. Assign people in People & Access.</div></div>`}
@@ -587,9 +597,9 @@ function pageEng(tab){
 
 /* ---------- PAGE: Contracts & Billing ---------- */
 function pageCBD(tab){
-  const tabs=[['overview','Overview'],['invoices','Client invoices'],['wos','Contractor WOs'],['rabills','RA bills'],['contractors','Contractors'],['ratings','Ratings']];
+  const tabs=[['overview','Overview'],['invoices','Client invoices'],['wos','Contractor WOs'],['rabills','RA bills'],['costs','Vendor & material costs'],['contractors','Contractors & vendors'],['ratings','Ratings']];
   let h=tabsHTML('cbd',tabs,tab)+scopeNote();
-  if(tab==='invoices')return h+LM('client_invoices');if(tab==='wos')return h+LM('contractor_wos');if(tab==='rabills')return h+LM('ra_bills');if(tab==='contractors')return h+LM('contractors');
+  if(tab==='invoices')return h+LM('client_invoices');if(tab==='wos')return h+LM('contractor_wos');if(tab==='rabills')return h+LM('ra_bills');if(tab==='contractors')return h+LM('contractors');if(tab==='costs')return h+LM('expenses',{where:'cost_type!:Overhead',title:'Vendor, material & site costs'});
   if(tab==='ratings'){
     const C=rows('contractors'),RV=rows('contractor_reviews'),dp=['Quality','Safety','Contracts','Engineering'];
     h+=`<div class="sub">Each department rates contractors on its own purpose. Scores are 1 (poor) to 5 (excellent).</div><div class="tw"><table><thead><tr><th>Contractor</th>${dp.map(x=>`<th class="n">${x}</th>`).join('')}<th class="n">Overall</th><th class="n">Active WO value</th></tr></thead><tbody>${C.map(c=>{const r=RV.filter(x=>x.contractor_id===c.id),av=a=>a.length?sum(a,x=>x.score)/a.length:null,sc=v=>v==null?'<span class="muted">—</span>':`<span class="bdg ${v>=4?'good':v>=3?'warn':'bad'}">${v.toFixed(1)}</span>`;
@@ -681,7 +691,60 @@ function pageAdmin(tab){
   `<div class="tw mt"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th></tr></thead><tbody>${PF.map(u=>`<tr class="${u.role==='pending'?'late':''}"><td><b>${E(u.full_name||'—')}</b></td><td>${E(u.email)}</td><td>${adm?`<select data-chg="role" data-id="${u.id}" style="min-width:210px">${Object.entries(ROLES).map(([k,l])=>`<option value="${k}" ${u.role===k?'selected':''}>${l}</option>`).join('')}</select>`:E(ROLES[u.role]||u.role)}</td><td>${adm?`<input type="checkbox" style="width:auto" data-chg="active" data-id="${u.id}" ${u.active?'checked':''}>`:(u.active?'Yes':'No')}</td></tr>`).join('')}</tbody></table></div>
   <div class="small muted mt">${adm?'New colleagues sign up on the login page and appear here as “Awaiting access”.':'Only Administrators can change roles.'}</div>`}
 
-const PAGES={home:pageHome,projects:pageProjects,project:pageProject,dd:pageDD,eng:pageEng,cbd:pageCBD,qhse:pageQHSE,bd:pageBD,tasks:pageTasks,plan:pagePlan,admin:pageAdmin};
+/* ---------- profit & loss ---------- */
+const COST_RA=['CBD certified','Approved','Paid'];
+function plCalc(fy,pid){
+  const inF=d=>d&&fyOf(d)===fy,okP=x=>!pid||x.project_id===pid;
+  const rev=sum(rows('client_invoices').filter(i=>inF(i.inv_date)&&okP(i)),i=>i.amount);
+  const contractor=sum(rows('ra_bills').filter(b=>inF(b.bill_date)&&COST_RA.includes(b.status)&&okP(b)),b=>b.certified_amount);
+  const ex=rows('expenses').filter(e=>inF(e.exp_date)&&okP(e));
+  const material=sum(ex.filter(e=>e.cost_type==='Material & vendor'),e=>e.amount),site=sum(ex.filter(e=>e.cost_type==='Site cost'),e=>e.amount),overhead=sum(ex.filter(e=>e.cost_type==='Overhead'),e=>e.amount);
+  const direct=contractor+material+site,gross=rev-direct,net=gross-overhead;
+  return {rev,contractor,material,site,overhead,direct,gross,net,gm:rev?gross/rev*100:null,nm:rev?net/rev*100:null}}
+function plAll(fy){
+  const co=plCalc(fy),unalloc=sum(rows('expenses').filter(e=>e.cost_type==='Overhead'&&!e.project_id&&e.exp_date&&fyOf(e.exp_date)===fy),e=>e.amount);
+  const per=rows('projects').map(p=>{const c=plCalc(fy,p.id),alloc=co.rev?unalloc*c.rev/co.rev:0,oh=c.overhead+alloc;return {p,...c,oh,net:c.gross-oh}});
+  return {co,per,unalloc}}
+function plMonthly(fy){
+  const z=()=>Array(12).fill(0),r={rev:z(),con:z(),mat:z(),site:z(),oh:z()};
+  rows('client_invoices').forEach(i=>{if(i.inv_date&&fyOf(i.inv_date)===fy)r.rev[monthIdx(i.inv_date)]+=+i.amount||0});
+  rows('ra_bills').forEach(b=>{if(b.bill_date&&fyOf(b.bill_date)===fy&&COST_RA.includes(b.status))r.con[monthIdx(b.bill_date)]+=+b.certified_amount||0});
+  rows('expenses').forEach(e=>{if(!e.exp_date||fyOf(e.exp_date)!==fy)return;const k=e.cost_type==='Overhead'?'oh':e.cost_type==='Site cost'?'site':'mat';r[k][monthIdx(e.exp_date)]+=+e.amount||0});
+  return r}
+function marginKpi(p,x){
+  const full=isExec()||role()==='finance';
+  if(full&&rows('expenses').length){const r=plAll(S.fy).per.find(z=>z.p.id===p.id);
+    if(r&&r.rev){const nm=r.net/r.rev*100,t=+p.profit_pct||0;return kpi('Net margin (all costs)',nm.toFixed(1)+'%',`Target ${t}% · profit ${fmtCr(r.net)}`,nm>=t?'good':nm>=t-2?'warn':'bad')}}
+  return kpi('Margin',`${p.profit_pct??'—'}% planned`,x.billed&&x.cost?`Indicative ${((x.billed-x.cost)/x.billed*100).toFixed(1)}% (billed − certified contractor cost)`:'No cost booked yet')}
+function pagePnl(tab){
+  const tabs=[['overview','Overview'],['projects','By project'],['monthly','Monthly'],['costs','Direct costs'],['overheads','Overheads']];
+  let h=tabsHTML('pnl',tabs,tab);
+  if(tab==='costs')return h+LM('expenses',{where:'cost_type!:Overhead',title:'Material, vendor & site costs'});
+  if(tab==='overheads')return h+LM('expenses',{where:'cost_type:Overhead',title:'Company overheads: salaries, HR, admin and others'});
+  const fy=S.fy,A=plAll(fy),c=A.co,mm=M(),tg=c.rev?sum(A.per,z=>z.rev*(+z.p.profit_pct||0))/c.rev:mm.marginPlan,mi=monthsDone(fy);
+  const noCosts=!rows('expenses').length,pc=v=>c.rev?(v/c.rev*100).toFixed(1)+'% of billing':'';
+  if(tab==='projects'){
+    return h+`<div class="sub">Net profit per project, after its own costs and a share of company overhead (shared in proportion to billing). Target is each project's planned profit %.</div><div class="tw"><table><thead><tr><th>Project</th><th class="n">Billed</th><th class="n">Contractors</th><th class="n">Materials & vendors</th><th class="n">Site costs</th><th class="n">Gross margin</th><th class="n">Overhead share</th><th class="n">Net profit</th><th class="n">Net margin</th><th class="n">Target</th><th></th></tr></thead><tbody>
+    ${A.per.sort((a,b)=>b.rev-a.rev).map(z=>{const nm=z.rev?z.net/z.rev*100:null,t=+z.p.profit_pct||0,gm=z.rev?z.gross/z.rev*100:null;return `<tr class="row" data-go="#/project/${z.p.id}/money"><td><b>${E(z.p.name)}</b></td><td class="n">${fmtCr(z.rev)}</td><td class="n">${fmtCr(z.contractor)}</td><td class="n">${fmtCr(z.material)}</td><td class="n">${fmtCr(z.site)}</td><td class="n">${gm!=null?gm.toFixed(1)+'%':'—'}</td><td class="n">${fmtCr(z.oh)}</td><td class="n"><b>${fmtCr(z.net)}</b></td><td class="n">${nm!=null?nm.toFixed(1)+'%':'—'}</td><td class="n">${t}%</td><td>${nm==null?'':bdg(nm>=t?'On target':nm>=t-2?'Watch':'Below target',nm>=t?'good':nm>=t-2?'warn':'bad')}</td></tr>`}).join('')||'<tr><td colspan="11" class="empty">No projects</td></tr>'}
+    </tbody><tfoot><tr><td>Total</td><td class="n">${fmtCr(c.rev)}</td><td class="n">${fmtCr(c.contractor)}</td><td class="n">${fmtCr(c.material)}</td><td class="n">${fmtCr(c.site)}</td><td class="n">${c.gm!=null?c.gm.toFixed(1)+'%':'—'}</td><td class="n">${fmtCr(c.overhead)}</td><td class="n">${fmtCr(c.net)}</td><td class="n">${c.nm!=null?c.nm.toFixed(1)+'%':'—'}</td><td class="n">${tg.toFixed(1)}%</td><td></td></tr></tfoot></table></div>`}
+  if(tab==='monthly'){
+    const r=plMonthly(fy),tot=i=>r.con[i]+r.mat[i]+r.site[i]+r.oh[i];
+    return h+`<div class="card"><h3>Billing vs total cost by month</h3>${chart({h:240,labels:MONTHS,series:[{name:'Billing',color:'#F5B700',v:r.rev.map(cr)},{name:'Total cost',color:'#12161C',v:r.rev.map((_,i)=>cr(tot(i)))}]})}</div>
+    <div class="tw mt"><table><thead><tr><th>Month</th><th class="n">Billing</th><th class="n">Contractors</th><th class="n">Materials & vendors</th><th class="n">Site costs</th><th class="n">Overheads</th><th class="n">Net profit</th><th class="n">Net margin</th></tr></thead><tbody>${MONTHS.map((m,i)=>{const n=r.rev[i]-tot(i);return (r.rev[i]||tot(i))?`<tr><td><b>${m}</b></td><td class="n">${fmtCr(r.rev[i])}</td><td class="n">${fmtCr(r.con[i])}</td><td class="n">${fmtCr(r.mat[i])}</td><td class="n">${fmtCr(r.site[i])}</td><td class="n">${fmtCr(r.oh[i])}</td><td class="n"><b>${fmtCr(n)}</b></td><td class="n">${r.rev[i]?(n/r.rev[i]*100).toFixed(1)+'%':'—'}</td></tr>`:''}).join('')||'<tr><td colspan="8" class="empty">No billing or costs yet</td></tr>'}</tbody></table></div>`}
+  /* overview */
+  const dr=c.rev?c.direct/c.rev:0,ohRate=mi?c.overhead/mi:0,projRev=Math.max(mm.plan,c.rev),fcNet=fy===curFY()&&c.rev?projRev*(1-dr)-ohRate*12:null,fcNm=fcNet!=null?fcNet/projRev*100:null;
+  const gap=c.net-c.rev*tg/100,tone=c.nm==null?'':c.nm>=tg?'good':c.nm>=tg-2?'warn':'bad';
+  const cats={};rows('expenses').filter(e=>e.cost_type==='Overhead'&&e.exp_date&&fyOf(e.exp_date)===fy).forEach(e=>cats[e.category||'Other']=(cats[e.category||'Other']||0)+(+e.amount||0));
+  h+=(noCosts?`<div class="alert s2" style="cursor:default"><span class="d"></span><span><b>No material, site or overhead costs have been entered yet.</b> Profit below only deducts contractor bills, so it is overstated. Add costs in Direct costs and Overheads.</span></div>`:'')+
+  `<div class="sub">${E(fy)} · profit on billing, after all costs entered in the portal. The target margin is ${tg.toFixed(1)}%, taken as net profit after overheads.</div>
+  <div class="grid g5">${kpi('Billed to clients',fmtCr(c.rev),`${pct(c.rev,mm.plan)}% of the year's plan`,'acc')}${kpi('Direct costs',fmtCr(c.direct),pc(c.direct))}${kpi('Gross profit',fmtCr(c.gross),c.gm!=null?c.gm.toFixed(1)+'% gross margin':'')}${kpi('Overheads',fmtCr(c.overhead),pc(c.overhead))}${kpi('Net profit',fmtCr(c.net),c.nm!=null?`${c.nm.toFixed(1)}% net margin · target ${tg.toFixed(1)}%`:'',tone)}</div>
+  <div class="grid g3 mt">${kpi('Profit target so far',fmtCr(c.rev*tg/100),`${tg.toFixed(1)}% of billing to date`)}${kpi('Ahead / behind target',(gap>=0?'+':'−')+fmtCr(Math.abs(gap)),gap>=0?'Profit is above target':'Profit is below target',gap>=0?'good':'bad')}${kpi('Year-end forecast',fcNet!=null?fmtCr(fcNet):'—',fcNet!=null?`${fcNm.toFixed(1)}% net margin if the full plan is billed at today's cost ratios`:'Current year only',fcNm!=null?(fcNm>=tg?'good':fcNm>=tg-2?'warn':'bad'):'')}</div>
+  <div class="grid g2 mt"><div class="card"><h3>Where each ₹100 of billing goes</h3>${c.rev?hbars([{l:'Contractors',v:c.contractor/c.rev*100,c:'warn'},{l:'Materials & vendors',v:c.material/c.rev*100,c:'warn'},{l:'Site costs',v:c.site/c.rev*100,c:'warn'},{l:'Overheads',v:c.overhead/c.rev*100,c:'warn'},{l:'Profit',v:Math.max(0,c.net/c.rev*100),c:'good'}],v=>'₹'+v.toFixed(1),100):'<div class="empty">No billing yet</div>'}<div class="small muted">Contractor cost counts bills certified by CBD or later.</div></div>
+  <div class="card"><h3>Overheads by category</h3>${hbars(Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([l,v])=>({l,v,c:'acc'})),v=>fmtL(v))}</div></div>
+  <div class="sec"><h3>Projects below target</h3></div><div class="tw"><table><thead><tr><th>Project</th><th class="n">Net margin</th><th class="n">Target</th><th class="n">Profit gap</th></tr></thead><tbody>${A.per.filter(z=>z.rev&&z.net/z.rev*100<(+z.p.profit_pct||0)).map(z=>`<tr class="row" data-go="#/pnl/projects"><td><b>${E(z.p.name)}</b></td><td class="n">${(z.net/z.rev*100).toFixed(1)}%</td><td class="n">${z.p.profit_pct}%</td><td class="n">${fmtCr(z.net-z.rev*(+z.p.profit_pct||0)/100)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Every project with billing is at or above its target margin.</td></tr>'}</tbody></table></div>`;
+  return h}
+
+const PAGES={pnl:pagePnl,home:pageHome,projects:pageProjects,project:pageProject,dd:pageDD,eng:pageEng,cbd:pageCBD,qhse:pageQHSE,bd:pageBD,tasks:pageTasks,plan:pagePlan,admin:pageAdmin};
 
 /* ---------- shell, router ---------- */
 function mountShell(){
