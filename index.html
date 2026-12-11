@@ -476,12 +476,12 @@ function demoSeed(){
 /* ---------- navigation ---------- */
 const NAV=[
  {g:'Overview',items:[{id:'home',l:'Command Centre',r:ALL}]},
- {g:'Delivery',items:[{id:'projects',l:'Projects',r:ALL},{id:'dd',l:'Design & Development',r:ALL},{id:'eng',l:'Engineering',r:ALL},{id:'cbd',l:'Contracts & Billing',r:[...EX,'gm_eng','pm','gm_cbd','cbd','finance']},{id:'qhse',l:'Safety & Quality',r:ALL}]},
+ {g:'Delivery',items:[{id:'projects',l:'Projects',r:ALL},{id:'dd',l:'Design & Development',r:ALL.filter(x=>x!=='pm')},{id:'eng',l:'Engineering',r:ALL},{id:'cbd',l:'Contracts & Billing',r:[...EX,'gm_eng','pm','gm_cbd','cbd','finance']},{id:'qhse',l:'Safety & Quality',r:ALL}]},
  {g:'Finance',items:[{id:'pnl',l:'Profit & Loss',r:[...EX,'finance']}]},
  {g:'Growth',items:[{id:'bd',l:'Business Development',r:[...EX,'bd','finance','gm_cbd']}]},
  {g:'Work',items:[{id:'tasks',l:'Tasks & Approvals',r:ALL}]},
  {g:'Strategy',items:[{id:'plan',l:'AOP & Risks',r:[...EX,'gm_eng','gm_cbd','gm_dd','finance','planning','bd']}]},
- {g:'Admin',items:[{id:'admin',l:'People & Access',r:ALL}]}];
+ {g:'Admin',items:[{id:'admin',l:'People & Access',r:[...EX]}]}];
 const navItem=id=>NAV.flatMap(g=>g.items).find(i=>i.id===id);
 const allowed=id=>id==='project'?canR('projects'):!!navItem(id)?.r.includes(role());
 const tabsHTML=(base,tabs,cur)=>`<div class="tabs">${tabs.map(([id,l])=>`<a href="#/${base}${id===tabs[0][0]?'':'/'+id}" class="${(cur||tabs[0][0])===id?'on':''}">${l}</a>`).join('')}</div>`;
@@ -602,6 +602,7 @@ function pageEng(tab){
 
 /* ---------- PAGE: Contracts & Billing ---------- */
 function pageCBD(tab){
+  if(role()==='pm'){const h=tabsHTML('cbd',[['rabills','RA bills (measurements)']],'rabills')+scopeNote();return h+`<div class="sub">Enter and verify measurements for contractor bills on your projects. CBD certifies and pays them. Labour requests are under Engineering.</div>`+LM('ra_bills')}
   const tabs=[['overview','Overview'],['invoices','Client invoices'],['wos','Contractor WOs'],['rabills','RA bills'],['costs','Vendor & material costs'],['contractors','Contractors & vendors'],['ratings','Ratings']];
   let h=tabsHTML('cbd',tabs,tab)+scopeNote();
   if(tab==='invoices')return h+LM('client_invoices');if(tab==='wos')return h+LM('contractor_wos');if(tab==='rabills')return h+LM('ra_bills');if(tab==='contractors')return h+LM('contractors');if(tab==='costs')return h+LM('expenses',{where:'cost_type!:Overhead',title:'Vendor, material & site costs'});
