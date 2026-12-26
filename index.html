@@ -142,7 +142,7 @@ const uid=()=>(crypto.randomUUID?crypto.randomUUID():'id'+Math.random().toString
 const fmtD=d=>d?new Date(d.slice(0,10)+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}):'';
 const dd=(a,b)=>Math.round((new Date(b.slice(0,10)+'T00:00:00')-new Date(a.slice(0,10)+'T00:00:00'))/864e5);
 const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ld(d)};
-const fmtL=l=>{if(l==null||l==='')return '—';l=+l;const a=Math.abs(l);return a>=100?'₹'+(l/100).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr':'₹'+l.toLocaleString('en-IN',{maximumFractionDigits:1})+' L'};
+const fmtL=l=>{if(l==null||l==='')return '—';l=+l;const a=Math.abs(l);return a>=100?'₹'+(l/100).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr':'₹'+l.toLocaleString('en-IN',{maximumFractionDigits:a<1?3:1})+' L'};
 const cr=l=>(+l||0)/100;
 const fmtCr=l=>(l<0?'−':'')+'₹'+Math.abs(cr(l)).toLocaleString('en-IN',{maximumFractionDigits:2})+' Cr';
 const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
@@ -160,29 +160,31 @@ const tone=s=>{s=String(s||'').toLowerCase();
 const bdg=(t,c)=>t?`<span class="bdg ${c??tone(t)}">${E(t)}</span>`:'';
 const pbar=(p,c)=>`<div class="pb ${c||''}"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></div>`;
 const kpi=(l,v,s,c,go)=>`<div class="kpi ${c||''} ${go?'click':''}" ${go?`data-go="${go}"`:''}><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s||''}</div></div>`;
-const ICON={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',projects:'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1M3 21h18',dd:'M3 17L17 3l4 4L7 21H3zM13 7l4 4',eng:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cbd:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',qhse:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9.5',bd:'M3 17l6-6 4 4 8-8M15 7h6v6',tasks:'M4 4h16v16H4zM8 12l3 3 5-6',pnl:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',plan:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',admin:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8'};
+const ICON={purchase:'M3 4h2l2.5 11h10L20 7H6M9 20h.01M17 20h.01',home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',projects:'M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M14 9h5a1 1 0 0 1 1 1v11M8 7h2M8 11h2M8 15h2M17 13h1M17 17h1M3 21h18',dd:'M3 17L17 3l4 4L7 21H3zM13 7l4 4',eng:'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5',cbd:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',qhse:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5L16 9.5',bd:'M3 17l6-6 4 4 8-8M15 7h6v6',tasks:'M4 4h16v16H4zM8 12l3 3 5-6',pnl:'M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6',plan:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',admin:'M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM21 19v-1a4 4 0 0 0-3-3.9M16 4.1a3.5 3.5 0 0 1 0 6.8'};
 const ico=n=>`<svg viewBox="0 0 24 24"><path d="${ICON[n]}"/></svg>`;
 const LOGO='<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#F5B700"/><path d="M9 23V9l14 14V9" stroke="#12161C" stroke-width="3.2" fill="none"/></svg>';
 
 /* ---------- roles & access (mirrors schema.sql) ---------- */
-const ROLES={admin:'Administrator',ceo:'CEO',coo:'COO',vp:'VP – Nexus',gm_eng:'GM Engineering',pm:'Project Manager (Engg)',gm_cbd:'GM Contracts & Billing',cbd:'CBD Team',gm_dd:'GM Design & Development',dd:'D&D Team',bd:'Business Development',finance:'Finance',qhse:'QHSE',planning:'Planning',pending:'Awaiting access'};
-const EX=['admin','ceo','coo','vp'], ALL=[...EX,'gm_eng','pm','gm_cbd','cbd','gm_dd','dd','bd','finance','qhse','planning'], SCOPED=['pm','cbd','dd'];
+const ROLES={admin:'Administrator',ceo:'CEO',coo:'COO',vp:'VP – Nexus',gm_eng:'GM Engineering',pm:'Project Manager (Engg)',gm_cbd:'GM Contracts & Billing',cbd:'CBD Team',gm_dd:'GM Design & Development',dd:'D&D Team',bd:'Business Development',finance:'Finance',qhse:'QHSE',planning:'Planning',gm_purchase:'GM Purchase',purchase:'Purchase Team',pending:'Awaiting access'};
+const EX=['admin','ceo','coo','vp'], ALL=[...EX,'gm_eng','pm','gm_cbd','cbd','gm_dd','dd','bd','finance','qhse','planning'], SCOPED=['pm','cbd','dd'], PURCH=['gm_purchase','purchase'];
+const PUR_R=[...EX,'gm_eng','pm','gm_purchase','purchase','gm_cbd','finance','planning'], PUR_W=['admin','coo','gm_purchase','purchase'], SITE_W=['admin','coo','gm_eng','pm','gm_purchase','purchase'];
 const ACC={
- projects:[ALL,EX],project_members:[ALL,[...EX,'gm_eng']],settings:[ALL,['admin','ceo']],
+ projects:[[...ALL,...PURCH],EX],project_members:[[...ALL,...PURCH],[...EX,'gm_eng']],settings:[[...ALL,...PURCH],['admin','ceo']],
  aop_targets:[[...EX,'gm_eng','gm_cbd','gm_dd','finance','bd','planning'],['admin','ceo']],
  billing_plan:[[...EX,'gm_eng','pm','gm_cbd','finance','planning'],[...EX,'gm_eng','planning']],
  design_items:[ALL,[...EX,'gm_dd','dd']],approvals:[ALL,[...EX,'gm_dd','dd']],design_changes:[ALL,[...EX,'gm_dd','dd','gm_eng','pm']],
  progress_updates:[ALL,[...EX,'gm_eng','pm','planning']],milestones:[ALL,[...EX,'gm_eng','pm','planning']],
  site_issues:[ALL,[...EX,'gm_eng','pm','planning','gm_cbd','cbd','gm_dd','dd','qhse']],
  labour_requests:[[...EX,'gm_eng','pm','planning','gm_cbd','cbd'],[...EX,'gm_eng','pm','planning','gm_cbd','cbd']],
- contractors:[[...EX,'gm_eng','pm','planning','gm_cbd','cbd','finance','qhse'],[...EX,'gm_cbd','cbd']],
+ contractors:[[...EX,'gm_eng','pm','planning','gm_cbd','cbd','finance','qhse',...PURCH],[...EX,'gm_cbd','cbd',...PURCH]],
  contractor_wos:[[...EX,'gm_eng','pm','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd']],
  ra_bills:[[...EX,'gm_eng','pm','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd','gm_eng','pm','finance']],
  client_invoices:[[...EX,'gm_eng','gm_cbd','cbd','finance'],[...EX,'gm_cbd','cbd','finance']],
  contractor_reviews:[[...EX,'gm_eng','pm','gm_cbd','cbd','qhse'],[...EX,'gm_eng','pm','gm_cbd','cbd','qhse']],
  expenses:[[...EX,'finance','gm_cbd','cbd','gm_eng','pm'],[...EX,'finance','gm_cbd','cbd']],incidents:[ALL,[...EX,'gm_eng','pm','qhse']],quality_items:[ALL,[...EX,'gm_eng','pm','qhse','gm_dd']],
  bd_pipeline:[[...EX,'bd','finance','gm_cbd'],[...EX,'bd']],risks:[[...EX,'gm_eng','gm_cbd','gm_dd','finance'],EX],
- tb_setup:[[...EX,'finance'],[...EX,'finance']],tb_heads:[[...EX,'finance'],[...EX,'finance']],tasks:[ALL,ALL],profiles:[ALL,['admin']]
+ tb_setup:[[...EX,'finance'],[...EX,'finance']],tb_heads:[[...EX,'finance'],[...EX,'finance']],tasks:[[...ALL,...PURCH],[...ALL,...PURCH]],profiles:[[...ALL,...PURCH],['admin']],
+ materials:[[...ALL,...PURCH],PUR_W],material_requests:[PUR_R,SITE_W],purchase_orders:[PUR_R,['admin','gm_purchase','purchase']],po_items:[PUR_R,[]],grns:[[...PUR_R,'qhse'],SITE_W],grn_items:[[...PUR_R,'qhse'],[]],stock_entries:[PUR_R,SITE_W]
 };
 const TABLES=Object.keys(ACC);
 
@@ -238,8 +240,12 @@ const ENT={
  contractor_wos:{label:'contractor work order',plural:'Contractor work orders',sort:['start_date','desc'],fields:[PR,F('contractor_id','Contractor','contractor',{req:1,list:1}),F('wo_no','WO no.','text',{list:1}),F('scope','Scope of work','text',{req:1,list:1,w:1}),F('value','WO value','money',{list:1}),F('start_date','Start','date'),F('end_date','End','date'),SL('status','Status',['Active','Completed','Terminated'],{list:1,filter:1})],defaults:{status:'Active'}},
  ra_bills:{label:'RA bill',plural:'Contractor RA bills',sort:['bill_date','desc'],late:r=>r.status==='Submitted'&&r.bill_date&&dd(r.bill_date,today())>15,fields:[PR,F('contractor_id','Contractor','contractor',{req:1,list:1}),F('bill_no','Bill no.','text',{list:1}),F('bill_date','Bill date','date',{list:1}),F('due_date','Payment due','date'),F('gross_amount','Gross (as billed)','money',{list:1}),F('certified_amount','Certified','money',{list:1}),F('deductions','Deductions','money'),SL('status','Status',['Submitted','Engg verified','CBD certified','Approved','Paid','Rejected'],{req:1,list:1,filter:1}),F('paid_date','Paid on','date'),F('remarks','Remarks','textarea',{w:1})],defaults:{status:'Submitted'}},
  client_invoices:{label:'client invoice',plural:'Client invoices (Nexus → developer)',sort:['inv_date','desc'],late:r=>r.due_date&&r.due_date<today()&&r.status!=='Received',fields:[PR,F('inv_no','Invoice no.','text',{list:1}),F('inv_date','Invoice date','date',{req:1,list:1}),F('due_date','Payment due','date',{list:1}),F('description','Description / milestone','text',{w:1}),F('amount','Invoice amount (excl. GST)','money',{req:1,list:1}),F('received_amount','Received so far','money',{list:1}),F('received_date','Last received on','date'),SL('status','Status',['Raised','Submitted to client','Partly received','Received'],{list:1,filter:1})],defaults:{status:'Raised',received_amount:0}},
+ materials:{label:'material',plural:'Material list',sort:['name','asc'],canDel:()=>['admin','gm_purchase'].includes(role()),fields:[F('name','Material','text',{req:1,list:1,w:1}),F('code','Code','text',{list:1}),F('category','Category','text',{list:1}),F('unit','Unit (Bag, Tonne, m3, Nos…)','text',{req:1,list:1}),SL('status','Status',['Active','Inactive'],{list:1,filter:1}),F('notes','Notes','textarea',{w:1})],defaults:{status:'Active',unit:'Nos'}},
+ material_requests:{label:'material request',plural:'Material requests',canDel:()=>false,validate:o=>o.qty>0?null:'Quantity must be more than 0',fields:[PR,F('material_id','Material','material',{req:1,list:1}),F('qty','Quantity','num',{req:1,list:1}),F('need_by','Needed by','date',{req:1,list:1}),F('remarks','Remarks (tower, floor, use)','textarea',{w:1})],defaults:{}},
+ stock_entries:{label:'stock entry',plural:'Stock entries',sort:['entry_date','desc'],canEdit:()=>false,canDel:()=>['admin','gm_purchase'].includes(role()),validate:o=>o.qty>0?null:'Quantity must be more than 0',fields:[PR,F('material_id','Material','material',{req:1,list:1}),SL('kind','Type',['Used','Opening','Correction (+)','Correction (-)'],{req:1,list:1,filter:1}),F('qty','Quantity','num',{req:1,list:1}),F('entry_date','Date','date',{req:1,list:1}),F('remarks','Remarks','text',{w:1,list:1})],defaults:{kind:'Used',entry_date:new Date().toLocaleDateString('en-CA')}},
  contractor_reviews:{label:'contractor rating',plural:'Contractor ratings (by department)',sort:['review_date','desc'],fields:[F('contractor_id','Contractor','contractor',{req:1,list:1}),F('project_id','Project','project',{list:1}),SL('dept','Rated by department',['Quality','Safety','Contracts','Engineering'],{req:1,list:1}),F('score','Score (1 poor – 5 excellent)','int',{req:1,list:1}),F('review_date','Date','date',{list:1}),F('comment','Comment','textarea',{w:1})],defaults:{}},
- expenses:{label:'cost entry',plural:'Costs & expenses',sort:['exp_date','desc'],validate:o=>o.cost_type!=='Overhead'&&!o.project_id?'Choose the project for this cost (only company overheads can be left without a project)':null,fields:[F('project_id','Project (blank = company-wide overhead)','project',{list:1}),SL('cost_type','Cost type',['Material & vendor','Site cost','Overhead'],{req:1,list:1,filter:1}),SL('category','Category',CATS,{req:1,list:1}),F('exp_date','Date','date',{req:1,list:1}),F('party_id','Vendor / party','contractor',{list:1}),F('bill_no','Bill / reference no.'),F('description','Description','text',{w:1,list:1}),F('amount','Amount (excl. GST)','money',{req:1,list:1}),SL('status','Status',['Booked','Paid'],{list:1}),F('paid_date','Paid on','date')],defaults:{cost_type:'Material & vendor',status:'Booked'}},
+ expenses:{label:'cost entry',plural:'Costs & expenses',sort:['exp_date','desc'],validate:(o,r)=>{if(o.cost_type!=='Overhead'&&!o.project_id)return 'Choose the project for this cost (only company overheads can be left without a project)';
+   if(!r&&o.cost_type==='Material & vendor'&&o.party_id&&rows('purchase_orders').some(p=>p.project_id===o.project_id&&p.vendor_id===o.party_id&&['Approved','Closed'].includes(p.status))&&!confirm('This vendor has a PO on this project. Goods receipts already add the cost. Add it again only if it is for something else. Continue?'))return 'Not saved. Edit the goods receipt cost row instead.';return null},fields:[F('project_id','Project (blank = company-wide overhead)','project',{list:1}),SL('cost_type','Cost type',['Material & vendor','Site cost','Overhead'],{req:1,list:1,filter:1}),SL('category','Category',CATS,{req:1,list:1}),F('exp_date','Date','date',{req:1,list:1}),F('party_id','Vendor / party','contractor',{list:1}),F('bill_no','Bill / reference no.'),F('description','Description','text',{w:1,list:1}),F('amount','Amount (excl. GST)','money',{req:1,list:1}),SL('status','Status',['Booked','Paid'],{list:1}),F('paid_date','Paid on','date')],defaults:{cost_type:'Material & vendor',status:'Booked'}},
  tb_setup:{label:'trial balance setup',plural:'Trial balance setup (per project)',sort:['project_id','asc'],validate:(o,r)=>(rows('tb_setup').some(x=>x.project_id===o.project_id&&(!r||x.id!==r.id))?'This project already has a setup row. Edit that one instead.':null),fields:[PR,F('contract_value','Total contract value (whole work order)','money',{list:1}),F('opening_billed','Already billed before the baseline date','money',{list:1}),F('opening_receivable','Still receivable on those older invoices','money',{list:1}),F('bank_balance','Bank balance of this project','money',{list:1}),F('bank_as_of','Bank balance as of','date',{list:1}),F('notes','Notes','textarea',{w:1})],defaults:{opening_billed:0,opening_receivable:0,bank_balance:0}},
  tb_heads:{label:'cost head',plural:'Cost heads: estimated cost and opening incurred',sort:['project_id','asc'],validate:(o,r)=>(rows('tb_heads').some(x=>x.project_id===o.project_id&&x.head===o.head&&(!r||x.id!==r.id))?'This project already has a cost head with that name.':null),fields:[PR,F('head','Cost head','text',{req:1,list:1}),SL('source','Where incurred cost comes from',['RA bills (auto)','Material & vendor costs (auto)','Site costs (auto)','Manual only'],{req:1,list:1}),F('estimated_cost','Estimated cost (whole work order)','money',{list:1}),F('opening_incurred','Incurred before the baseline date','money',{list:1}),F('notes','Notes','textarea',{w:1})],defaults:{source:'Manual only',estimated_cost:0,opening_incurred:0}},
  incidents:{label:'incident',plural:'Safety incidents',sort:['incident_date','desc'],fields:[PR,F('incident_date','Date','date',{req:1,list:1}),SL('type','Type',['Near miss','First aid','Medical treatment','Lost time injury','Fatality','Property damage','Fire','Environmental'],{req:1,list:1}),SL('severity','Severity',SEV,{list:1}),F('description','What happened','textarea',{req:1,w:1}),F('injured_count','People injured','int',{list:1}),F('root_cause','Root cause','textarea',{w:1}),F('corrective_action','Corrective action','textarea',{w:1}),SL('status','Status',['Open','Closed'],{list:1,filter:1})],defaults:{status:'Open',injured_count:0}},
@@ -258,7 +264,7 @@ async function fetchAll(t){let out=[],from=0,step=1000;const ok=t==='settings'?'
 async function loadAll(){const r=await Promise.all(TABLES.map(t=>fetchAll(t)));TABLES.forEach((t,i)=>S.data[t]=r[i])}
 async function reload(t){if(!S.demo)S.data[t]=await fetchAll(t)}
 async function dbIns(t,row){
-  if(S.demo){const r={id:uid(),created_at:new Date().toISOString(),created_by:S.user.id,...row};S.data[t].push(r);return r}
+  if(S.demo){const r={id:uid(),created_at:new Date().toISOString(),created_by:S.user.id,...(t==='material_requests'?{req_no:'MR-'+String(S.data[t].length+1).padStart(4,'0'),status:'Requested'}:{}),...row};S.data[t].push(r);return r}
   const {data,error}=await S.sb.from(t).insert(row).select().single();if(error)throw error;S.data[t].push(data);return data}
 async function dbUpd(t,id,patch,key='id'){
   if(S.demo){const r=S.data[t].find(x=>x[key]===id);Object.assign(r,patch);return r}
@@ -277,6 +283,7 @@ function modal(html){$('#modal').innerHTML=`<div class="ovl"><div class="mdl">${
 const closeModal=()=>{$('#modal').innerHTML='';$('#modal').onclick=null};
 function optsFor(f){
   if(f.t==='project')return rows('projects').map(p=>[p.id,p.name]);
+  if(f.t==='material')return rows('materials').map(m=>[m.id,`${m.name} (${m.unit})`]);
   if(f.t==='contractor')return rows('contractors').map(c=>[c.id,c.name]);
   if(f.t==='user')return (S.data.profiles||[]).filter(p=>p.active&&p.role!=='pending').map(p=>[p.id,`${p.full_name||p.email} · ${ROLES[p.role]||p.role}`]);
   if(f.k==='cost_type'&&!(isExec()||role()==='finance'))return (f.opts||[]).filter(o=>o!=='Overhead').map(o=>[o,o]);
@@ -287,7 +294,7 @@ function fieldHTML(f,v){
   else if(['num','money','pct','int'].includes(f.t))inp=`<input id="${id}" type="number" step="${f.t==='int'?1:'any'}" ${f.t==='pct'?'min="0" max="100"':''} value="${E(v)}">`;
   else if(f.t==='date')inp=`<input id="${id}" type="date" value="${E(v)}">`;
   else if(f.t==='bool')inp=`<input id="${id}" type="checkbox" style="width:auto" ${v?'checked':''}>`;
-  else if(['sel','project','contractor','user'].includes(f.t))inp=`<select id="${id}"><option value=""></option>${optsFor(f).map(([k,l])=>`<option value="${E(k)}" ${String(k)===String(v)?'selected':''}>${E(l)}</option>`).join('')}</select>`;
+  else if(['sel','project','contractor','user','material'].includes(f.t))inp=`<select id="${id}"><option value=""></option>${optsFor(f).map(([k,l])=>`<option value="${E(k)}" ${String(k)===String(v)?'selected':''}>${E(l)}</option>`).join('')}</select>`;
   else inp=`<input id="${id}" type="text" value="${E(v)}">`;
   return `<label class="fld ${f.w?'w2':''}"><span>${E(f.l)}${f.req?' *':''}${f.t==='money'?' (₹ Lakh)':''}</span>${inp}</label>`}
 function collect(fields){const o={};for(const f of fields){const el=$('#f_'+f.k);if(!el)continue;let v;
@@ -298,7 +305,7 @@ function openForm(name,id,def={}){
   const val=k=>r?r[k]:(def[k]!==undefined?def[k]:(en.defaults?.[k]));
   modal(`<div class="mh"><h3>${r?(w?'Edit':'View'):'Add'} ${E(en.label)}</h3><button class="x" data-close>×</button></div>
   <form id="frm"><div class="fg">${en.fields.map(f=>fieldHTML(f,val(f.k))).join('')}</div>
-  <div class="mf">${r&&w?'<button type="button" class="btn ghost danger" id="del">Delete</button>':''}<span class="sp"></span><button type="button" class="btn ghost" data-close>Close</button>${w?'<button class="btn pri">Save</button>':''}</div></form>`);
+  <div class="mf">${r&&(en.canDel?en.canDel(r):w)?'<button type="button" class="btn ghost danger" id="del">Delete</button>':''}<span class="sp"></span><button type="button" class="btn ghost" data-close>Close</button>${w?'<button class="btn pri">Save</button>':''}</div></form>`);
   if(!w)$$('#frm input,#frm select,#frm textarea').forEach(x=>x.disabled=true);
   $('#frm').onsubmit=async e=>{e.preventDefault();const o=collect(en.fields);
     for(const f of en.fields)if(f.req&&(o[f.k]==null||o[f.k]===''))return toast(`${f.l} is required`,1);
@@ -310,14 +317,14 @@ function openForm(name,id,def={}){
 
 /* ---------- generic list widget ---------- */
 function cell(f,r){const v=r[f.k];
-  switch(f.t){case 'project':return E(pname(v));case 'contractor':return E(cname(v));case 'user':return E(uname(v));
+  switch(f.t){case 'material':return E(mat(v).name);case 'num':return v==null?'':qf(v);case 'project':return E(pname(v));case 'contractor':return E(cname(v));case 'user':return E(uname(v));
   case 'money':return v==null?'':fmtL(v);case 'pct':return v==null?'':v+'%';case 'int':return v==null?'':v;
   case 'date':return fmtD(v);case 'bool':return v?'✓':'';
   case 'sel':return ['status','severity','priority','stage'].includes(f.k)?bdg(v):E(v);
   default:return E(v)}}
 const numCol=f=>['money','pct','int','num'].includes(f.t);
 function csvOut(name,list){const en=ENT[name];
-  const cv=(f,r)=>{let v=r[f.k];if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return '"'+String(v??'').replace(/"/g,'""')+'"'};
+  const cv=(f,r)=>{let v=r[f.k];if(f.t==='material')v=mat(v).name;if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return '"'+String(v??'').replace(/"/g,'""')+'"'};
   const txt=[en.fields.map(f=>'"'+f.l+'"').join(','),...list.map(r=>en.fields.map(f=>cv(f,r)).join(','))].join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=`nexus-${name}-${today()}.csv`;a.click()}
 function listMount(el){
@@ -335,7 +342,7 @@ function listMount(el){
     let list=rows(name).slice();if(proj)list=list.filter(r=>r.project_id===proj);else if(st.p)list=list.filter(r=>r.project_id===st.p);
     if(wh)list=list.filter(r=>wh[2]?r[wh[1]]!==wh[3]:r[wh[1]]===wh[3]);
     if(sf&&st.f)list=list.filter(r=>r[sf.k]===st.f);
-    if(st.q){const q=st.q.toLowerCase();list=list.filter(r=>en.fields.some(f=>{let v=r[f.k];if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return String(v??'').toLowerCase().includes(q)}))}
+    if(st.q){const q=st.q.toLowerCase();list=list.filter(r=>en.fields.some(f=>{let v=r[f.k];if(f.t==='material')v=mat(v).name;if(f.t==='project')v=pname(v);if(f.t==='contractor')v=cname(v);if(f.t==='user')v=uname(v);return String(v??'').toLowerCase().includes(q)}))}
     if(en.sort){const[k,d]=en.sort;list.sort((a,b)=>{const x=a[k]??'',y=b[k]??'';return (x<y?-1:x>y?1:0)*(d==='desc'?-1:1)})}
     $('.ct',el).textContent=list.length+' record'+(list.length===1?'':'s');
     const money=cols.filter(f=>f.t==='money');
@@ -426,8 +433,254 @@ function alerts(pid){
   rows('incidents').filter(r=>inP(r)&&r.type==='Fatality'&&r.incident_date>=addDays(t,-30)).forEach(r=>A.push({s:3,x:`Fatality recorded ${fmtD(r.incident_date)}${pn(r)}`,go:'#/qhse/incidents'}));
   rows('projects').filter(p=>!pid||p.id===pid).forEach(p=>{const x=projM(p);if(x.ytdPlan>0&&x.ytdAct<x.ytdPlan*.8)A.push({s:x.ytdAct<x.ytdPlan*.6?3:2,x:`${p.name} billing is ${Math.round(x.ytdAct/x.ytdPlan*100)}% of plan to date`,go:'#/project/'+p.id})});
   if(!pid)rows('tasks').filter(r=>ENT.tasks.late||true).filter(r=>r.status!=='Completed'&&r.due_date&&r.due_date<t&&(isExec()||r.assigned_to===S.user.id||r.assigned_by===S.user.id)).forEach(r=>A.push({s:2,x:`Task overdue: ${r.title} (${uname(r.assigned_to)})`,go:'#/tasks'}));
+  rows('purchase_orders').filter(o=>inP(o)&&poLate(o)).forEach(o=>A.push({s:2,x:`Delivery overdue: ${o.po_no} from ${cname(o.vendor_id)}${pn(o)}`,go:'#/purchase/receipts'}));
+  if(canApprove())rows('purchase_orders').filter(o=>inP(o)&&o.status==='Awaiting approval').forEach(o=>A.push({s:2,x:`PO waiting for approval: ${o.po_no}, ${rs(poValue(o.id))}${pn(o)}`,go:'#/purchase/orders'}));
   return A.sort((a,b)=>b.s-a.s)}
 const alertsHTML=(A,n=8)=>A.length?A.slice(0,n).map(a=>`<div class="alert s${a.s}" data-go="${a.go}"><span class="d"></span><span>${E(a.x)}</span></div>`).join('')+(A.length>n?`<div class="small muted">+ ${A.length-n} more</div>`:''):'<div class="empty">All clear. Nothing overdue right now.</div>';
+
+/* ---------- PURCHASE (Phase 1): request → PO → COO approval → goods receipt → stock ---------- */
+const rs=v=>'₹'+(+v||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const qf=v=>(+v||0).toLocaleString('en-IN',{maximumFractionDigits:3});
+const mat=id=>byId('materials',id)||{name:'—',unit:''};
+const isPur=()=>['admin','gm_purchase','purchase'].includes(role());
+const canApprove=()=>['admin','coo'].includes(role());
+const canAsk=()=>['admin','coo','gm_eng','pm','gm_purchase','purchase'].includes(role());
+const canReceive=()=>['admin','coo','gm_eng','pm','gm_purchase','purchase'].includes(role());
+const poLines=id=>rows('po_items').filter(i=>i.po_id===id);
+const doneQty=liId=>sum(rows('grn_items').filter(g=>g.po_item_id===liId),g=>g.qty_received-g.qty_rejected);
+const pendQty=li=>Math.max(0,+(li.qty-doneQty(li.id)).toFixed(3));
+const poValue=id=>sum(poLines(id),i=>i.qty*i.rate);
+const poGst=id=>sum(poLines(id),i=>i.qty*i.rate*(+i.gst_pct||0)/100);
+const poHasGrn=id=>rows('grns').some(g=>g.po_id===id);
+const poLate=o=>o.status==='Approved'&&o.delivery_due&&o.delivery_due<today()&&poLines(o.id).some(i=>pendQty(i)>0);
+const poState=o=>o.status==='Approved'&&poHasGrn(o.id)?'Part received':o.status==='Closed'?(poLines(o.id).some(i=>pendQty(i)>0)?'Closed short':'Received'):o.status;
+const poTone=s=>({'Received':'good','Approved':'info','Part received':'warn','Awaiting approval':'warn','Sent back':'bad','Cancelled':'','Draft':'','Closed short':''})[s];
+const vendors=()=>rows('contractors').filter(c=>c.party_type&&c.party_type!=='Contractor');
+const lastRate=(mid,not)=>rows('po_items').filter(i=>i.material_id===mid&&i.po_id!==not).map(i=>({i,o:byId('purchase_orders',i.po_id)})).filter(x=>x.o&&['Approved','Closed'].includes(x.o.status)).sort((a,b)=>a.o.po_date<b.o.po_date?1:-1)[0];
+const tbl=(head,body,empty)=>`<div class="tw"><table><thead><tr>${head.map(h=>`<th class="${h[1]?'n':''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${body||`<tr><td colspan="${head.length}" class="empty">${empty}</td></tr>`}</tbody></table></div>`;
+const PUR_TABLES=['materials','material_requests','purchase_orders','po_items','grns','grn_items','stock_entries','expenses'];
+async function purRefresh(){if(!S.demo)for(const t of PUR_TABLES)await reload(t)}
+/* actions run as database functions, so each is all-or-nothing and role-checked */
+async function rpc(fn,args){
+  if(S.demo)return DEMO_RPC[fn](args);
+  const {error}=await S.sb.rpc(fn,args);if(error)throw error;await purRefresh()}
+function demoSync(ids){ids.forEach(id=>{const r=byId('material_requests',id);if(r&&['Requested','Ordered'].includes(r.status))r.status=(S.data.po_items.some(i=>i.request_id===id&&byId('purchase_orders',i.po_id).status!=='Cancelled'))?'Ordered':'Requested'})}
+const DEMO_RPC={
+ nx_po_save({p_id,p_head,p_items,p_submit}){
+  if(!isPur())throw new Error('Only the Purchase team can raise a PO');
+  if(!p_items.length)throw new Error('Add at least one material line');
+  let o=p_id&&byId('purchase_orders',p_id);
+  if(o&&!['Draft','Sent back'].includes(o.status))throw new Error('Only a draft or sent-back PO can be edited');
+  for(const it of p_items)if(it.request_id){const r=byId('material_requests',it.request_id);
+    if(!r||r.project_id!==p_head.project_id||r.material_id!==it.material_id)throw new Error('A linked request does not match this project and material');
+    if(S.data.po_items.some(i=>i.request_id===r.id&&i.po_id!==p_id&&byId('purchase_orders',i.po_id).status!=='Cancelled'))throw new Error('That request is already on another PO')}
+  if(!o){o={id:uid(),po_no:'NX/PO/'+String(S.data.purchase_orders.length+1).padStart(4,'0'),created_by:S.user.id};S.data.purchase_orders.push(o)}
+  Object.assign(o,p_head,{status:p_submit?'Awaiting approval':'Draft'});if(p_submit)o.send_back_reason=null;
+  const old=S.data.po_items.filter(i=>i.po_id===o.id).map(i=>i.request_id);
+  S.data.po_items=S.data.po_items.filter(i=>i.po_id!==o.id);p_items.forEach(it=>S.data.po_items.push({id:uid(),po_id:o.id,...it}));
+  demoSync([...old,...p_items.map(i=>i.request_id)].filter(Boolean))},
+ nx_po_decide({p_id,p_approve,p_reason}){
+  if(!canApprove())throw new Error('Only the COO can approve a PO');
+  const o=byId('purchase_orders',p_id);if(o.status!=='Awaiting approval')throw new Error('This PO is not waiting for approval');
+  Object.assign(o,p_approve?{status:'Approved',approved_by:S.user.id,approved_at:new Date().toISOString()}:{status:'Sent back',send_back_reason:p_reason})},
+ nx_po_end({p_id,p_action}){const o=byId('purchase_orders',p_id);
+  if(p_action==='cancel'){if(poHasGrn(p_id))throw new Error('Material already received');o.status='Cancelled';demoSync(poLines(p_id).map(i=>i.request_id).filter(Boolean))}else o.status='Closed'},
+ nx_grn_save({p_po,p_head,p_items}){
+  const o=byId('purchase_orders',p_po);if(o.status!=='Approved')throw new Error('Material can be received only against an approved PO');
+  const got=p_items.filter(i=>i.qty_received>0);if(!got.length)throw new Error('Enter the quantity received');
+  for(const it of got){const li=byId('po_items',it.po_item_id);if(it.qty_rejected>it.qty_received)throw new Error('Rejected quantity cannot be more than received');
+    if(it.qty_received-it.qty_rejected>pendQty(li)+1e-9)throw new Error('Accepted quantity is more than the balance on the PO')}
+  const on=!o.delivery_due||p_head.received_date<=o.delivery_due,g={id:uid(),grn_no:'GRN-'+String(S.data.grns.length+1).padStart(4,'0'),po_id:o.id,project_id:o.project_id,...p_head,on_time:on,score:25*(!!p_head.quality_ok+!!p_head.environment_ok+!!p_head.legal_ok+on),created_by:S.user.id};
+  S.data.grns.push(g);let val=0;got.forEach(it=>{S.data.grn_items.push({id:uid(),grn_id:g.id,...it});val+=(it.qty_received-it.qty_rejected)*byId('po_items',it.po_item_id).rate});
+  if(val>0)S.data.expenses.push({id:uid(),project_id:o.project_id,cost_type:'Material & vendor',category:'Material – other',exp_date:p_head.received_date,party_id:o.vendor_id,bill_no:p_head.challan_no,description:`${g.grn_no} against ${o.po_no} (auto, excl. GST)`,amount:+(val/100000).toFixed(5),status:'Booked',grn_id:g.id});
+  if(poLines(o.id).every(i=>pendQty(i)<=0))o.status='Closed'},
+ nx_grn_cancel({p_id}){
+  if(!canApprove())throw new Error('Only the COO or Admin can cancel a goods receipt');
+  if(S.data.expenses.some(e=>e.grn_id===p_id&&e.status==='Paid'))throw new Error('Its cost is already marked Paid');
+  const g=byId('grns',p_id),o=byId('purchase_orders',g.po_id);
+  S.data.expenses=S.data.expenses.filter(e=>e.grn_id!==p_id);S.data.grn_items=S.data.grn_items.filter(i=>i.grn_id!==p_id);S.data.grns=S.data.grns.filter(x=>x.id!==p_id);
+  if(o.status==='Closed')o.status='Approved'}
+};
+/* ----- PO form ----- */
+function formModal(html){modal(html);$('#modal').onclick=e=>{if(e.target.closest('[data-close]'))closeModal()}}
+const opt=(list,v,blank='')=>`<option value="">${E(blank)}</option>`+list.map(([k,l])=>`<option value="${E(k)}" ${k===v?'selected':''}>${E(l)}</option>`).join('');
+function poForm(id,reqId){
+  const o=id?byId('purchase_orders',id):null,rq=reqId?byId('material_requests',reqId):null;
+  if(!rows('materials').length||!vendors().length)return toast('Add at least one material and one vendor first',1);
+  let lines=o?poLines(o.id).map(i=>({material_id:i.material_id,request_id:i.request_id,qty:i.qty,rate:i.rate,gst_pct:i.gst_pct}))
+    :[rq?{material_id:rq.material_id,request_id:rq.id,qty:rq.qty,rate:'',gst_pct:18}:{material_id:'',request_id:null,qty:'',rate:'',gst_pct:18}];
+  const head=o||{project_id:rq?.project_id||'',vendor_id:'',po_date:today(),delivery_due:rq?.need_by||'',terms:'',notes:''};
+  formModal(`<div class="mh"><h3>${o?'Edit '+E(o.po_no):'New purchase order'}</h3><button class="x" data-close>×</button></div>
+  ${o?.send_back_reason?`<div class="mb" style="padding-bottom:0"><span class="bdg bad">Sent back</span> ${E(o.send_back_reason)}</div>`:''}
+  <div class="fg"><label class="fld"><span>Project *</span><select id="po_pr">${opt(rows('projects').map(p=>[p.id,p.name]),head.project_id)}</select></label>
+  <label class="fld"><span>Vendor *</span><select id="po_vn">${opt(vendors().filter(v=>v.status!=='Blacklisted').map(v=>[v.id,v.name]),head.vendor_id)}</select></label>
+  <label class="fld"><span>PO date</span><input type="date" id="po_dt" value="${E(head.po_date||today())}"></label>
+  <label class="fld"><span>Delivery due *</span><input type="date" id="po_due" value="${E(head.delivery_due||'')}"></label>
+  <div class="fld w2"><span>Materials (rate in ₹ per unit, without GST)</span><div id="po_lines"></div>
+    <div class="row2"><button type="button" class="btn sm" id="po_add">+ Line</button><select id="po_rq" style="width:auto"></select></div></div>
+  <label class="fld w2"><span>Terms (payment, delivery)</span><textarea id="po_tm" rows="2">${E(head.terms||'')}</textarea></label>
+  <label class="fld w2"><span>Internal note</span><input id="po_nt" value="${E(head.notes||'')}"></label></div>
+  <div class="mf"><b id="po_tot"></b><span class="sp"></span><button type="button" class="btn" id="po_draft">Save draft</button><button type="button" class="btn pri" id="po_sub">Send to COO</button></div>`);
+  const tot=()=>{const b=sum(lines,l=>(+l.qty||0)*(+l.rate||0)),g=sum(lines,l=>(+l.qty||0)*(+l.rate||0)*(+l.gst_pct||0)/100);$('#po_tot').textContent=`${rs(b)} + GST ${rs(g)} = ${rs(b+g)}`};
+  const reqs=()=>rows('material_requests').filter(r=>r.project_id===$('#po_pr').value&&r.status==='Requested'&&!lines.some(l=>l.request_id===r.id));
+  const draw=()=>{
+    $('#po_lines').innerHTML=lines.map((l,i)=>{const lr=l.material_id&&lastRate(l.material_id,id);return `<div style="display:grid;grid-template-columns:1fr 80px 90px 64px 30px;gap:6px;margin-bottom:6px;align-items:start" data-i="${i}">
+      <div><select data-k="material_id" ${l.request_id?'disabled':''}>${opt(rows('materials').filter(m=>m.status!=='Inactive'||m.id===l.material_id).map(m=>[m.id,`${m.name} (${m.unit})`]),l.material_id,'Material')}</select>
+      <div class="small muted">${l.request_id?'From '+E(byId('material_requests',l.request_id)?.req_no)+'. ':''}${lr?`Last rate ${rs(lr.i.rate)} · ${E(cname(lr.o.vendor_id))}`:''}</div></div>
+      <input type="number" step="any" min="0" placeholder="Qty" data-k="qty" value="${E(l.qty)}"><input type="number" step="any" min="0" placeholder="Rate ₹" data-k="rate" value="${E(l.rate)}"><input type="number" step="any" min="0" placeholder="GST %" title="GST %" data-k="gst_pct" value="${E(l.gst_pct)}"><button type="button" class="btn sm ghost" data-rm>×</button></div>`}).join('');
+    const r=reqs();$('#po_rq').hidden=!r.length;$('#po_rq').innerHTML=opt(r.map(x=>[x.id,`${x.req_no}: ${mat(x.material_id).name} ${qf(x.qty)}`]),'','+ Add an open request');
+    $$('#po_lines [data-i]').forEach(row=>{const i=+row.dataset.i;$$('[data-k]',row).forEach(x=>{x.oninput=()=>{lines[i][x.dataset.k]=x.value;tot()};if(x.tagName==='SELECT')x.onchange=()=>{lines[i].material_id=x.value;draw()}});
+      $('[data-rm]',row).onclick=()=>{lines.splice(i,1);draw()}});tot()};
+  $('#po_add').onclick=()=>{lines.push({material_id:'',request_id:null,qty:'',rate:'',gst_pct:18});draw()};
+  $('#po_rq').onchange=e=>{const r=byId('material_requests',e.target.value);if(!r)return;if(lines.length===1&&!lines[0].material_id)lines=[];lines.push({material_id:r.material_id,request_id:r.id,qty:r.qty,rate:'',gst_pct:18});draw()};
+  $('#po_pr').onchange=()=>{lines=lines.filter(l=>!l.request_id);if(!lines.length)lines=[{material_id:'',request_id:null,qty:'',rate:'',gst_pct:18}];draw()};
+  const save=async submit=>{
+    const h={project_id:$('#po_pr').value,vendor_id:$('#po_vn').value,po_date:$('#po_dt').value||today(),delivery_due:$('#po_due').value||null,terms:$('#po_tm').value||null,notes:$('#po_nt').value||null};
+    if(!h.project_id||!h.vendor_id)return toast('Choose the project and vendor',1);if(!h.delivery_due)return toast('Enter the delivery due date',1);
+    if(!lines.length||lines.some(l=>!l.material_id||!(+l.qty>0)||l.rate===''||+l.rate<0))return toast('Every line needs a material, quantity and rate',1);
+    try{await rpc('nx_po_save',{p_id:id||null,p_head:h,p_items:lines.map(l=>({material_id:l.material_id,request_id:l.request_id||null,qty:+l.qty,rate:+l.rate,gst_pct:l.gst_pct===''?18:+l.gst_pct})),p_submit:submit});closeModal();toast(submit?'Sent to COO for approval':'Draft saved');render()}catch(er){toast(er.message,1)}};
+  $('#po_draft').onclick=()=>save(false);$('#po_sub').onclick=()=>save(true);draw()}
+/* ----- PO view ----- */
+function poView(id){
+  const o=byId('purchase_orders',id),L=poLines(id),st=poState(o),g=rows('grns').filter(x=>x.po_id===id),b=poValue(id),gst=poGst(id);
+  const btn=(a,l,c='')=>`<button type="button" class="btn ${c}" data-po="${a}">${l}</button>`;
+  const acts=[isPur()&&['Draft','Sent back'].includes(o.status)?btn('edit','Edit'):'',
+    (isPur()||role()==='coo')&&!g.length&&!['Closed','Cancelled'].includes(o.status)?btn('cancel','Cancel PO','danger'):'',
+    (isPur()||role()==='coo')&&o.status==='Approved'&&g.length?btn('close','Close short'):'',
+    ['Approved','Closed'].includes(o.status)?btn('print','Print'):'',
+    canReceive()&&o.status==='Approved'?btn('receive','Receive material','acc'):'',
+    canApprove()&&o.status==='Awaiting approval'?btn('back','Send back')+btn('ok','Approve','pri'):''].join('');
+  formModal(`<div class="mh"><h3>${E(o.po_no)} ${bdg(st,poTone(st))} ${poLate(o)?bdg('Overdue','bad'):''}</h3><button class="x" data-close>×</button></div>
+  <div class="mb"><p style="margin-top:0"><b>${E(cname(o.vendor_id))}</b> · ${E(pname(o.project_id))}<br><span class="small muted">PO date ${fmtD(o.po_date)} · due ${fmtD(o.delivery_due)||'—'}${o.approved_by?` · approved by ${E(uname(o.approved_by))}`:''}</span></p>
+  ${o.send_back_reason?`<p><span class="bdg bad">Sent back</span> ${E(o.send_back_reason)}</p>`:''}
+  ${tbl([['Material'],['Ordered',1],['Received',1],['Balance',1],['Rate',1],['Amount',1]],L.map(i=>{const m=mat(i.material_id),lr=lastRate(i.material_id,id);return `<tr><td><b>${E(m.name)}</b>${lr?`<div class="small muted">Last rate ${rs(lr.i.rate)}</div>`:''}</td><td class="n">${qf(i.qty)} ${E(m.unit)}</td><td class="n">${qf(doneQty(i.id))}</td><td class="n">${qf(pendQty(i))}</td><td class="n">${rs(i.rate)}</td><td class="n">${rs(i.qty*i.rate)}</td></tr>`}).join(''),'No lines')}
+  <p class="right">${rs(b)} + GST ${rs(gst)} = <b>${rs(b+gst)}</b></p>${o.terms?`<p class="small"><b>Terms:</b> ${E(o.terms)}</p>`:''}${o.notes?`<p class="small muted">Note: ${E(o.notes)}</p>`:''}
+  ${g.length?`<p class="small muted">Receipts: ${g.map(x=>`${E(x.grn_no)} on ${fmtD(x.received_date)}`).join(', ')}</p>`:''}
+  <div id="po_back" hidden><label class="fld"><span>Why is it being sent back?</span><input id="po_why"></label><button type="button" class="btn pri sm mt" data-po="backok">Confirm send back</button></div></div>
+  <div class="mf"><span class="sp"></span>${acts}</div>`);
+  const run=async(fn,args,msg)=>{try{await rpc(fn,args);closeModal();toast(msg);render()}catch(er){toast(er.message,1)}};
+  $$('[data-po]').forEach(x=>x.onclick=()=>{const a=x.dataset.po;
+    if(a==='edit')poForm(id);else if(a==='receive')grnForm(id);else if(a==='print')poPrint(id);
+    else if(a==='ok')run('nx_po_decide',{p_id:id,p_approve:true,p_reason:null},'PO approved');
+    else if(a==='back')$('#po_back').hidden=false;
+    else if(a==='backok'){const w=$('#po_why').value.trim();if(!w)return toast('Give a reason',1);run('nx_po_decide',{p_id:id,p_approve:false,p_reason:w},'Sent back to Purchase')}
+    else if(a==='cancel'){if(confirm('Cancel this PO?'))run('nx_po_end',{p_id:id,p_action:'cancel'},'PO cancelled')}
+    else if(a==='close'){if(confirm('Stop waiting for the balance and close this PO?'))run('nx_po_end',{p_id:id,p_action:'close'},'PO closed')}})}
+function poPrint(id){
+  const o=byId('purchase_orders',id),v=byId('contractors',o.vendor_id)||{},p=byId('projects',o.project_id)||{},w=window.open('','_blank');
+  if(!w)return toast('Allow pop-ups to print',1);
+  w.document.write(`<!DOCTYPE html><title>${E(o.po_no.replace(/\//g,'-'))}</title><style>body{font:13px Arial,sans-serif;margin:32px}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #999;padding:6px;text-align:left}td.n{text-align:right}</style>
+  <h2 style="margin:0">Nexus Buildcorp</h2><h3>Purchase Order ${E(o.po_no)}</h3><p>Date: ${fmtD(o.po_date)}<br>Project: ${E(p.name)} ${E(p.location||'')}<br>Deliver by: ${fmtD(o.delivery_due)}</p>
+  <p><b>Vendor:</b> ${E(v.name)}<br>${E(v.contact_person||'')} ${E(v.phone||'')}<br>GSTIN: ${E(v.gst_no||'—')}</p>
+  <table><tr><th>Material</th><th>Qty</th><th>Unit</th><th>Rate</th><th>GST %</th><th>Amount (excl. GST)</th></tr>${poLines(id).map(i=>{const m=mat(i.material_id);return `<tr><td>${E(m.name)}</td><td class="n">${qf(i.qty)}</td><td>${E(m.unit)}</td><td class="n">${rs(i.rate)}</td><td class="n">${i.gst_pct}</td><td class="n">${rs(i.qty*i.rate)}</td></tr>`}).join('')}</table>
+  <p style="text-align:right">Value ${rs(poValue(id))}<br>GST ${rs(poGst(id))}<br><b>Total ${rs(poValue(id)+poGst(id))}</b></p><p><b>Terms:</b> ${E(o.terms||'—')}</p><p style="margin-top:50px">Approved by: ${E(uname(o.approved_by))}</p>`);
+  w.document.close();w.print()}
+/* ----- goods receipt ----- */
+function grnForm(id){
+  const o=byId('purchase_orders',id),L=poLines(id).filter(i=>pendQty(i)>0);
+  const chk=(k,l)=>`<label class="row2"><input type="checkbox" id="g_${k}" style="width:auto"><span>${l}</span></label>`;
+  formModal(`<div class="mh"><h3>Receive material · ${E(o.po_no)}</h3><button class="x" data-close>×</button></div>
+  <div class="fg"><label class="fld"><span>Received on *</span><input type="date" id="g_dt" max="${today()}" value="${today()}"></label><label class="fld"><span>Challan no.</span><input id="g_ch"></label><label class="fld w2"><span>Vehicle no.</span><input id="g_vh"></label>
+  <div class="fld w2">${tbl([['Material'],['Balance',1],['Received now',1],['Rejected',1]],L.map(i=>{const m=mat(i.material_id);return `<tr data-li="${i.id}"><td>${E(m.name)}</td><td class="n">${qf(pendQty(i))} ${E(m.unit)}</td><td style="width:110px"><input type="number" step="any" min="0" data-r></td><td style="width:100px"><input type="number" step="any" min="0" data-x></td></tr>`}).join(''),'Nothing pending')}</div>
+  <div class="fld w2"><span>Vendor check: tick what is in order (25 points each; delivery time is scored from the date)</span>${chk('quality','Quality matches the PO and challan')}${chk('environment','Environment: PUC and vehicle fitness valid')}${chk('legal','Legal: driving licence, e-way bill, FASTag')}</div>
+  <label class="fld w2"><span>Remarks</span><input id="g_rm"></label></div>
+  <div class="mf"><span class="sp"></span><button type="button" class="btn ghost" data-close>Close</button><button type="button" class="btn pri" id="g_ok">Save receipt</button></div>`);
+  $('#g_ok').onclick=async e=>{
+    const items=$$('[data-li]').map(r=>({po_item_id:r.dataset.li,qty_received:+$('[data-r]',r).value||0,qty_rejected:+$('[data-x]',r).value||0})).filter(x=>x.qty_received>0||x.qty_rejected>0);
+    if(!items.length)return toast('Enter the quantity received',1);if(items.some(x=>x.qty_rejected>x.qty_received))return toast('Rejected cannot be more than received',1);
+    const b=e.target;b.disabled=true;
+    try{await rpc('nx_grn_save',{p_po:id,p_head:{received_date:$('#g_dt').value||today(),challan_no:$('#g_ch').value||null,vehicle_no:$('#g_vh').value||null,remarks:$('#g_rm').value||null,quality_ok:$('#g_quality').checked,environment_ok:$('#g_environment').checked,legal_ok:$('#g_legal').checked},p_items:items});closeModal();toast('Receipt saved, stock and cost updated');render()}catch(er){b.disabled=false;toast(er.message,1)}}}
+/* ----- CSV upload ----- */
+function parseCSV(t){const out=[];let row=[],v='',q=false;t=t.replace(/^\uFEFF/,'');
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){v+='"';i++}else q=false}else v+=c}else if(c==='"')q=true;else if(c===','){row.push(v);v=''}else if(c==='\n'){row.push(v);out.push(row);row=[];v=''}else if(c!=='\r')v+=c}
+  if(v!==''||row.length){row.push(v);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
+const UP={
+ materials:{cols:['name','code','category','unit'],ex:['OPC 53 Grade Cement','CEM53','Cement','Bag'],t:'materials',
+   row(o){if(!o.name||!o.unit)return 'name and unit are needed';if(rows('materials').some(m=>m.name.toLowerCase()===o.name.toLowerCase()))return 'skip';return {name:o.name,code:o.code||null,category:o.category||null,unit:o.unit,status:'Active'}}},
+ vendors:{cols:['name','contact person','phone','gst no','materials'],ex:['Sample Traders','Contact name','9800000000','','Cement, Steel'],t:'contractors',
+   row(o){if(!o.name)return 'name is needed';if(rows('contractors').some(m=>m.name.toLowerCase()===o.name.toLowerCase()))return 'skip';return {name:o.name,contact_person:o['contact person']||null,phone:o.phone||null,gst_no:o['gst no']||null,trades:o.materials||null,party_type:'Material vendor',status:'Active'}}},
+ 'opening-stock':{cols:['project','material','qty','date'],ex:['Midas City','OPC 53 Grade Cement','500',''],t:'stock_entries',
+   row(o){const p=rows('projects').find(x=>[x.name,x.code].some(n=>(n||'').toLowerCase()===o.project.toLowerCase())),m=rows('materials').find(x=>x.name.toLowerCase()===o.material.toLowerCase()),q=Number(o.qty.replace(/,/g,''));
+     if(!p)return `project "${o.project}" not found`;if(!m)return `material "${o.material}" not found`;if(!(q>0))return 'quantity must be more than 0';
+     if(o.date&&!/^\d{4}-\d{2}-\d{2}$/.test(o.date))return 'date must be YYYY-MM-DD, or left blank';
+     if(rows('stock_entries').some(s=>s.kind==='Opening'&&s.project_id===p.id&&s.material_id===m.id))return 'skip';
+     return {project_id:p.id,material_id:m.id,kind:'Opening',qty:q,entry_date:o.date||today()}}}};
+function upload(kind){
+  const u=UP[kind],inp=document.createElement('input');inp.type='file';inp.accept='.csv';
+  inp.onchange=async()=>{try{const R=parseCSV(await inp.files[0].text()),h=(R.shift()||[]).map(x=>x.trim().toLowerCase());
+    const missing=u.cols.filter(c=>c!=='date'&&!h.includes(c));if(missing.length)return toast('Missing column(s): '+missing.join(', '),1);
+    const add=[],bad=[],seen=new Set();let skip=0;
+    R.forEach((r,i)=>{const o={};u.cols.forEach(c=>o[c]=(r[h.indexOf(c)]||'').trim());const x=u.row(o),key=typeof x==='object'?JSON.stringify([x.name?.toLowerCase(),x.project_id,x.material_id]):'';
+      if(x==='skip'||(key&&seen.has(key)))skip++;else if(typeof x==='string')bad.push(`Row ${i+2}: ${x}`);else{seen.add(key);add.push(x)}});
+    if(bad.length)return alert('Nothing was uploaded. Please fix these rows:\n\n'+bad.slice(0,12).join('\n')+(bad.length>12?`\n…and ${bad.length-12} more`:''));
+    if(!add.length)return toast(`Nothing new to add (${skip} already there)`);
+    if(!confirm(`Add ${add.length} row(s)?${skip?` ${skip} already there will be skipped.`:''}`))return;
+    if(S.demo)add.forEach(x=>S.data[u.t].push({id:uid(),created_by:S.user.id,...x}));
+    else{const {error}=await S.sb.from(u.t).insert(add);if(error)throw error;await reload(u.t)}
+    toast(`${add.length} added`);render()}catch(er){toast(er.message,1)}};
+  inp.click()}
+const upBtns=k=>`<div class="tb"><button class="btn sm acc" data-up="${k}">Upload CSV</button><button class="btn sm ghost" data-tpl="${k}">Download blank format</button><span class="small muted">In Excel: Save As → CSV (UTF-8).</span></div>`;
+/* ----- stock ----- */
+function stockRows(){
+  const M_={},at=(p,m)=>M_[p+m]||(M_[p+m]={p,m,open:0,rec:0,used:0,adj:0});
+  rows('stock_entries').forEach(e=>{const x=at(e.project_id,e.material_id);if(e.kind==='Opening')x.open+=+e.qty;else if(e.kind==='Used')x.used+=+e.qty;else x.adj+=(e.kind==='Correction (+)'?1:-1)*e.qty});
+  rows('grn_items').forEach(i=>{const g=byId('grns',i.grn_id),li=byId('po_items',i.po_item_id);if(g&&li&&rows('grns').includes(g))at(g.project_id,li.material_id).rec+=i.qty_received-i.qty_rejected});
+  return Object.values(M_).map(x=>({...x,bal:+(x.open+x.rec-x.used+x.adj).toFixed(3),due:sum(rows('po_items').filter(i=>i.material_id===x.m&&byId('purchase_orders',i.po_id)?.project_id===x.p&&byId('purchase_orders',i.po_id).status==='Approved'),pendQty)}))
+    .sort((a,b)=>(pname(a.p)+mat(a.m).name).localeCompare(pname(b.p)+mat(b.m).name))}
+/* ----- page ----- */
+function purOverview(){
+  const O=rows('purchase_orders'),wait=O.filter(o=>o.status==='Awaiting approval'),late=O.filter(poLate),req=rows('material_requests').filter(r=>r.status==='Requested'),ym=today().slice(0,7);
+  const month=sum(rows('grns').filter(g=>g.received_date.startsWith(ym)),g=>sum(rows('grn_items').filter(i=>i.grn_id===g.id),i=>(i.qty_received-i.qty_rejected)*(byId('po_items',i.po_item_id)?.rate||0)));
+  const list=(l,empty)=>tbl([['PO'],['Vendor'],['Project'],['Due'],['Value',1]],l.map(o=>`<tr class="row" data-pur="po" data-id="${o.id}"><td><b>${E(o.po_no)}</b></td><td>${E(cname(o.vendor_id))}</td><td>${E(pname(o.project_id))}</td><td>${fmtD(o.delivery_due)}</td><td class="n">${rs(poValue(o.id))}</td></tr>`).join(''),empty);
+  return `<div class="grid g4">${kpi('Requests waiting for a PO',req.length,'',req.length?'warn':'good',canR('material_requests')?'#/purchase/requests':'')}${kpi('POs awaiting COO',wait.length,rs(sum(wait,o=>poValue(o.id))),wait.length?'warn':'good')}${kpi('Overdue deliveries',late.length,'Approved POs only',late.length?'bad':'good')}${kpi('Received this month',rs(month),'Accepted, excl. GST','acc')}</div>
+  <div class="sec"><h3>Awaiting approval</h3></div>${list(wait,'Nothing waiting.')}<div class="sec"><h3>Overdue deliveries</h3></div>${list(late,'Nothing overdue.')}`}
+function pagePurchase(tab){
+  const tabs=[['overview','Overview'],['requests','Material requests'],['orders','Purchase orders'],['receipts','Goods receipt'],['stock','Stock'],['materials','Materials'],['vendors','Vendors']];
+  let h=tabsHTML('purchase',tabs,tab)+scopeNote();
+  if(tab==='requests'){
+    const R=rows('material_requests').slice().sort((a,b)=>(a.status==='Requested'?0:1)-(b.status==='Requested'?0:1)||(a.req_no<b.req_no?1:-1));
+    return h+`<div class="tb"><h3>Material requests</h3><span class="sp"></span>${canAsk()?'<button class="btn sm pri" data-pur="req-add">+ Request material</button>':''}</div>
+    ${tbl([['No.'],['Project'],['Material'],['Qty',1],['Needed by'],['Raised by'],['Status'],['']],R.map(r=>{const open=r.status==='Requested',mine=r.created_by===S.user.id,m=mat(r.material_id);return `<tr class="${open&&r.need_by&&r.need_by<today()?'late':''}"><td><b>${E(r.req_no)}</b></td><td>${E(pname(r.project_id))}</td><td>${E(m.name)}${r.remarks?`<div class="small muted">${E(r.remarks)}</div>`:''}${r.reject_reason&&r.status==='Rejected'?`<div class="small muted">Rejected: ${E(r.reject_reason)}</div>`:''}</td><td class="n">${qf(r.qty)} ${E(m.unit)}</td><td>${fmtD(r.need_by)}</td><td>${E(uname(r.created_by))}</td><td>${bdg(r.status,r.status==='Ordered'?'good':open?'warn':'')}</td><td style="white-space:nowrap">${open&&isPur()?`<button class="btn sm pri" data-pur="req-po" data-id="${r.id}">Raise PO</button> <button class="btn sm" data-pur="req-reject" data-id="${r.id}">Reject</button> `:''}${open&&canAsk()&&(mine||isPur()||role()==='coo')?`<button class="btn sm ghost" data-pur="req-edit" data-id="${r.id}">Edit</button><button class="btn sm ghost" data-pur="req-cancel" data-id="${r.id}">Cancel</button>`:''}</td></tr>`}).join(''),'No requests yet.')}`}
+  if(tab==='orders'){
+    const f=S.ls.poF||'',O=rows('purchase_orders').filter(o=>!f||poState(o)===f).sort((a,b)=>a.po_no<b.po_no?1:-1);
+    return h+`<div class="tb"><h3>Purchase orders</h3><span class="ct">${O.length}</span><span class="sp"></span><select data-pof><option value="">All statuses</option>${['Draft','Awaiting approval','Sent back','Approved','Part received','Received','Closed short','Cancelled'].map(s=>`<option ${s===f?'selected':''}>${s}</option>`).join('')}</select><button class="btn sm" data-pur="po-csv">Export CSV</button>${isPur()?'<button class="btn sm pri" data-pur="po-add">+ New PO</button>':''}</div>
+    ${tbl([['PO'],['Date'],['Vendor'],['Project'],['Materials'],['Value excl. GST',1],['Due'],['Status']],O.map(o=>{const s=poState(o);return `<tr class="row ${poLate(o)?'late':''}" data-pur="po" data-id="${o.id}"><td><b>${E(o.po_no)}</b></td><td>${fmtD(o.po_date)}</td><td>${E(cname(o.vendor_id))}</td><td>${E(pname(o.project_id))}</td><td>${E(poLines(o.id).map(i=>mat(i.material_id).name).join(', '))}</td><td class="n">${rs(poValue(o.id))}</td><td>${fmtD(o.delivery_due)}</td><td>${bdg(s,poTone(s))}${poLate(o)?' '+bdg('Overdue','bad'):''}</td></tr>`}).join(''),'No purchase orders yet.')}`}
+  if(tab==='receipts'){
+    const P=rows('purchase_orders').filter(o=>o.status==='Approved').sort((a,b)=>(a.delivery_due||'9')<(b.delivery_due||'9')?-1:1),G=rows('grns').slice().sort((a,b)=>a.grn_no<b.grn_no?1:-1),tk=v=>v?'✓':'✗';
+    return h+`<div class="sec"><h3>Expected: ordered against received</h3></div>${tbl([['PO'],['Vendor'],['Project'],['Ordered / received'],['Due'],['']],P.map(o=>`<tr class="${poLate(o)?'late':''}"><td><b>${E(o.po_no)}</b></td><td>${E(cname(o.vendor_id))}</td><td>${E(pname(o.project_id))}</td><td>${poLines(o.id).map(i=>`${E(mat(i.material_id).name)}: ${qf(doneQty(i.id))} of ${qf(i.qty)} ${E(mat(i.material_id).unit)}`).join('<br>')}</td><td>${fmtD(o.delivery_due)} ${poLate(o)?bdg('Overdue','bad'):''}</td><td>${canReceive()?`<button class="btn sm acc" data-pur="receive" data-id="${o.id}">Receive</button>`:''}</td></tr>`).join(''),'No approved PO is waiting for material.')}
+    <div class="sec"><h3>Receipts</h3></div>${tbl([['GRN'],['Date'],['PO'],['Vendor'],['Project'],['Received'],['Quality · Env · Legal · Time'],['Score',1],['']],G.map(g=>{const o=byId('purchase_orders',g.po_id)||{};return `<tr><td><b>${E(g.grn_no)}</b><div class="small muted">${E(g.challan_no||'')}</div></td><td>${fmtD(g.received_date)}</td><td>${E(o.po_no)}</td><td>${E(cname(o.vendor_id))}</td><td>${E(pname(g.project_id))}</td><td>${rows('grn_items').filter(i=>i.grn_id===g.id).map(i=>{const m=mat(byId('po_items',i.po_item_id)?.material_id);return `${E(m.name)}: ${qf(i.qty_received-i.qty_rejected)} ${E(m.unit)}${+i.qty_rejected?` <span class="bdg bad">${qf(i.qty_rejected)} rejected</span>`:''}`}).join('<br>')}</td><td>${[g.quality_ok,g.environment_ok,g.legal_ok,g.on_time].map(tk).join(' · ')}</td><td class="n">${g.score}</td><td>${canApprove()?`<button class="btn sm ghost danger" data-pur="grn-cancel" data-id="${g.id}">Cancel</button>`:''}</td></tr>`}).join(''),'No material received yet.')}`}
+  if(tab==='stock'){
+    const f=S.ls.stP||'',R=stockRows().filter(x=>!f||x.p===f);
+    return h+(canW('stock_entries')?upBtns('opening-stock'):'')+`<div class="tb"><h3>Stock by project</h3><span class="sp"></span><select data-stp><option value="">All projects</option>${rows('projects').map(p=>`<option value="${p.id}" ${p.id===f?'selected':''}>${E(p.name)}</option>`).join('')}</select><button class="btn sm" data-pur="stock-csv">Export CSV</button></div>
+    ${tbl([['Project'],['Material'],['Opening',1],['Received',1],['Used',1],['Correction',1],['In stock',1],['Still to come',1]],R.map(x=>`<tr class="${x.bal<0?'late':''}"><td>${E(pname(x.p))}</td><td><b>${E(mat(x.m).name)}</b> <span class="small muted">${E(mat(x.m).unit)}</span></td><td class="n">${qf(x.open)}</td><td class="n">${qf(x.rec)}</td><td class="n">${qf(x.used)}</td><td class="n">${qf(x.adj)}</td><td class="n"><b>${qf(x.bal)}</b></td><td class="n">${qf(x.due)}</td></tr>`).join(''),'No stock yet. Upload opening stock or receive material.')}`+LM('stock_entries',{title:'Stock entries (opening, used, corrections)'})}
+  if(tab==='materials')return h+(canW('materials')?upBtns('materials'):'')+LM('materials');
+  if(tab==='vendors'){
+    const sc=vendors().map(v=>{const po=rows('purchase_orders').filter(o=>o.vendor_id===v.id),G=rows('grns').filter(g=>po.some(o=>o.id===g.po_id));return {v,po,G}}).filter(x=>x.G.length).map(x=>({...x,s:sum(x.G,g=>g.score)/x.G.length})).sort((a,b)=>b.s-a.s);
+    return h+(canW('contractors')?upBtns('vendors'):'')+`<div class="sec"><h3>Vendor score</h3><small>Average of the four checks at goods receipt</small></div>${tbl([['Vendor'],['Receipts',1],['On time',1],['Score out of 100',1]],sc.map(x=>`<tr><td><b>${E(x.v.name)}</b></td><td class="n">${x.G.length}</td><td class="n">${pct(x.G.filter(g=>g.on_time).length,x.G.length)}%</td><td class="n"><span class="bdg ${x.s>=90?'good':x.s>=70?'warn':'bad'}">${x.s.toFixed(0)}</span></td></tr>`).join(''),'Scores appear after the first goods receipt.')}`+LM('contractors',{where:'party_type:Material vendor',title:'Material vendors'})}
+  return h+purOverview()}
+document.addEventListener('click',async e=>{
+  const up=e.target.closest('[data-up]');if(up)return upload(up.dataset.up);
+  const tp=e.target.closest('[data-tpl]');if(tp){const u=UP[tp.dataset.tpl];return dlCsv(tp.dataset.tpl+'-format',[u.cols,u.ex])}
+  const a=e.target.closest('[data-pur]');if(!a)return;const id=a.dataset.id;
+  try{switch(a.dataset.pur){
+   case 'po':poView(id);break;case 'po-add':poForm();break;case 'req-po':poForm(null,id);break;case 'receive':grnForm(id);break;
+   case 'req-add':openForm('material_requests');break;case 'req-edit':openForm('material_requests',id);break;
+   case 'req-cancel':if(confirm('Cancel this request?')){await dbUpd('material_requests',id,{status:'Cancelled'});render()}break;
+   case 'req-reject':{const why=prompt('Reason for rejecting this request');if(why&&why.trim()){await dbUpd('material_requests',id,{status:'Rejected',reject_reason:why.trim()});render()}break}
+   case 'grn-cancel':if(confirm('Cancel this receipt? Its stock and cost will be removed.')){await rpc('nx_grn_cancel',{p_id:id});toast('Receipt cancelled');render()}break;
+   case 'po-csv':dlCsv('purchase-orders',[['PO','Date','Vendor','Project','Material','Unit','Ordered','Received','Rate','GST %','Due','Status'],...rows('purchase_orders').flatMap(o=>poLines(o.id).map(i=>[o.po_no,o.po_date,cname(o.vendor_id),pname(o.project_id),mat(i.material_id).name,mat(i.material_id).unit,i.qty,doneQty(i.id),i.rate,i.gst_pct,o.delivery_due,poState(o)]))]);break;
+   case 'stock-csv':dlCsv('stock',[['Project','Material','Unit','Opening','Received','Used','Correction','In stock','Still to come'],...stockRows().map(x=>[pname(x.p),mat(x.m).name,mat(x.m).unit,x.open,x.rec,x.used,x.adj,x.bal,x.due])]);break;
+  }}catch(er){toast(er.message||'Something went wrong',1)}});
+document.addEventListener('change',e=>{
+  if(e.target.matches('[data-pof]')){S.ls.poF=e.target.value;render()}
+  if(e.target.matches('[data-stp]')){S.ls.stP=e.target.value;render()}});
+function purDemo(mk,pid,d){
+  [['gm_purchase','Demo GM Purchase'],['purchase','Demo Purchase Executive']].forEach(([r,n])=>mk('profiles',{id:'u_'+r,email:r+'@demo.local',full_name:n,role:r,active:true}));
+  const m=[['OPC 53 Grade Cement','Cement','Bag'],['TMT Bar Fe500D 12 mm','Steel','Tonne'],['AAC Block 600×200×150','Masonry','m3']].map(([name,category,unit])=>mk('materials',{name,category,unit,status:'Active'}));
+  const v=['Demo Cement Traders','Demo Steel Mart'].map(name=>mk('contractors',{name,party_type:'Material vendor',status:'Active'}));
+  const po=(n,vn,mi,qty,rate,due,status)=>{const o=mk('purchase_orders',{po_no:'NX/PO/000'+n,project_id:pid('Midas City'),vendor_id:v[vn].id,po_date:d(-12),delivery_due:d(due),status});mk('po_items',{po_id:o.id,material_id:m[mi].id,qty,rate,gst_pct:18});return o};
+  po(1,0,0,1000,360,-2,'Approved');po(2,1,1,25,58000,6,'Awaiting approval');
+  mk('material_requests',{req_no:'MR-0001',project_id:pid('Midas City'),material_id:m[2].id,qty:90,need_by:d(8),status:'Requested',created_by:'u_pm'})}
 
 /* ---------- demo data ---------- */
 function demoSeed(){
@@ -471,24 +724,26 @@ function demoSeed(){
   [['Demo Developer A','Residential, Wakad','Pune','LoI signed',42000,70],['Demo Developer B','Township phase 1, Hinjewadi','Pune','Proposal',65000,35],['Demo Developer C','Mid-rise, Baner','Pune','Meeting',28000,20],['Demo Developer D','Towers, Kharadi','Pune','Negotiation',51000,55],['Demo Developer E','Premium, Mumbai suburb','Mumbai','Lead',90000,10]].forEach(([dv,pn,lo,st,v,pb],i)=>mk('bd_pipeline',{developer:dv,project_name:pn,location:lo,stage:st,est_value:v,probability:pb,expected_close:d(40+i*35),owner_id:'u_bd',next_step:'Follow-up meeting'}));
   [['Execution pace must nearly triple','Execution',4,5],['New orders of about ₹13,000 Cr in five years','Orders & Growth',4,5],['Outside developers may hesitate to use a competitor’s sister company','Client concentration',3,5],['Margin is a flat 5% mark-up','Margin',3,4],['Leadership in place before turnover doubles','People & Leadership',4,4],['Project heads trained a year ahead','People & Leadership',3,4],['Cash and governance keep pace with growth','Cash & Governance',3,5]].forEach(([t,c,l,i])=>mk('risks',{title:t,category:c,likelihood:l,impact:i,status:'Open',owner_id:'u_ceo'}));
   [['Finalise outside-developer contract template','u_vp','u_ceo','Management','High',7,'In progress'],['Close Momento MEP clash','u_gm_dd','u_coo','Design & Development','Critical',-1,'Open'],['Raise Aikyam billing pace plan','u_gm_eng','u_ceo','Engineering','High',5,'Awaiting approval'],['Clear pending RA bills','u_cbd','u_gm_cbd','Contracts & Billing','Medium',-2,'In progress'],['Update drawing register Midas City','u_dd','u_gm_dd','Design & Development','Medium',9,'Open'],['Monthly safety audit report','u_qhse','u_coo','QHSE','Medium',12,'Completed']].forEach(([t,to,by,dp,pr,du,st])=>mk('tasks',{title:t,assigned_to:to,assigned_by:by,dept:dp,priority:pr,due_date:d(du),status:st,submitted_at:st==='Awaiting approval'||st==='Completed'?new Date().toISOString():null}));
+  purDemo(mk,pid,d);
   S.fy=planFY()}
 
 /* ---------- navigation ---------- */
 const NAV=[
- {g:'Overview',items:[{id:'home',l:'Command Centre',r:ALL}]},
- {g:'Delivery',items:[{id:'projects',l:'Projects',r:ALL},{id:'dd',l:'Design & Development',r:ALL.filter(x=>x!=='pm')},{id:'eng',l:'Engineering',r:ALL},{id:'cbd',l:'Contracts & Billing',r:[...EX,'gm_eng','pm','gm_cbd','cbd','finance']},{id:'qhse',l:'Safety & Quality',r:ALL}]},
+ {g:'Overview',items:[{id:'home',l:'Command Centre',r:[...ALL,...PURCH]}]},
+ {g:'Delivery',items:[{id:'projects',l:'Projects',r:ALL},{id:'dd',l:'Design & Development',r:ALL.filter(x=>x!=='pm')},{id:'eng',l:'Engineering',r:ALL},{id:'cbd',l:'Contracts & Billing',r:[...EX,'gm_eng','pm','gm_cbd','cbd','finance']},{id:'qhse',l:'Safety & Quality',r:ALL},{id:'purchase',l:'Purchase & Stock',r:PUR_R}]},
  {g:'Finance',items:[{id:'pnl',l:'Profit & Loss',r:[...EX,'finance']}]},
  {g:'Growth',items:[{id:'bd',l:'Business Development',r:[...EX,'bd','finance','gm_cbd']}]},
- {g:'Work',items:[{id:'tasks',l:'Tasks & Approvals',r:ALL}]},
+ {g:'Work',items:[{id:'tasks',l:'Tasks & Approvals',r:[...ALL,...PURCH]}]},
  {g:'Strategy',items:[{id:'plan',l:'AOP & Risks',r:[...EX,'gm_eng','gm_cbd','gm_dd','finance','planning','bd']}]},
  {g:'Admin',items:[{id:'admin',l:'People & Access',r:[...EX]}]}];
 const navItem=id=>NAV.flatMap(g=>g.items).find(i=>i.id===id);
-const allowed=id=>id==='project'?canR('projects'):!!navItem(id)?.r.includes(role());
+const allowed=id=>id==='project'?canR('projects')&&!PURCH.includes(role()):!!navItem(id)?.r.includes(role());
 const tabsHTML=(base,tabs,cur)=>`<div class="tabs">${tabs.map(([id,l])=>`<a href="#/${base}${id===tabs[0][0]?'':'/'+id}" class="${(cur||tabs[0][0])===id?'on':''}">${l}</a>`).join('')}</div>`;
 const scopeNote=()=>SCOPED.includes(role())?`<div class="sub">Showing your assigned projects only.</div>`:'';
 
 /* ---------- PAGE: Command Centre ---------- */
 function pageHome(){
+  if(PURCH.includes(role()))return `<div class="sub">${E(fmtD(today()))}</div>`+purOverview();
   const m=M(),r=role(),lead=isExec()||['gm_eng','gm_cbd','gm_dd','finance','planning'].includes(r),money=canR('client_invoices');
   const hr=new Date().getHours(),first=(S.profile.full_name||'').split(' ')[0]||'there';
   let h=`<div class="sub">Good ${hr<12?'morning':hr<17?'afternoon':'evening'}, ${E(first)}. ${E(S.fy)} · ${fmtD(today())}</div>`;
@@ -795,7 +1050,7 @@ function pagePnl(tab){
   <div class="sec"><h3>Projects below target</h3></div><div class="tw"><table><thead><tr><th>Project</th><th class="n">Net margin</th><th class="n">Target</th><th class="n">Profit gap</th></tr></thead><tbody>${A.per.filter(z=>z.rev&&z.net/z.rev*100<(+z.p.profit_pct||0)).map(z=>`<tr class="row" data-go="#/pnl/projects"><td><b>${E(z.p.name)}</b></td><td class="n">${(z.net/z.rev*100).toFixed(1)}%</td><td class="n">${z.p.profit_pct}%</td><td class="n">${fmtCr(z.net-z.rev*(+z.p.profit_pct||0)/100)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Every project with billing is at or above its target margin.</td></tr>'}</tbody></table></div>`;
   return h}
 
-const PAGES={pnl:pagePnl,home:pageHome,projects:pageProjects,project:pageProject,dd:pageDD,eng:pageEng,cbd:pageCBD,qhse:pageQHSE,bd:pageBD,tasks:pageTasks,plan:pagePlan,admin:pageAdmin};
+const PAGES={purchase:pagePurchase,pnl:pagePnl,home:pageHome,projects:pageProjects,project:pageProject,dd:pageDD,eng:pageEng,cbd:pageCBD,qhse:pageQHSE,bd:pageBD,tasks:pageTasks,plan:pagePlan,admin:pageAdmin};
 
 /* ---------- shell, router ---------- */
 function mountShell(){
@@ -825,6 +1080,7 @@ function render(){
   $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.nav===id||(id==='project'&&a.dataset.nav==='projects')));
   $('#ttl').textContent=id==='project'?(byId('projects',S.route[1])?.name||'Project'):(navItem(id)?.l||'');
   const pend=rows('tasks').filter(t=>t.assigned_to===S.user.id&&t.status!=='Completed').length,c=$('[data-cnt="tasks"]');if(c){c.textContent=pend;c.hidden=!pend}
+  const pc=$('[data-cnt="purchase"]');if(pc){const n=canApprove()?rows('purchase_orders').filter(o=>o.status==='Awaiting approval').length:PURCH.includes(role())?rows('material_requests').filter(r=>r.status==='Requested').length:0;pc.textContent=n;pc.hidden=!n}
   document.title=`${$('#ttl').textContent} · Nexus One`;window.scrollTo(0,0)}
 window.addEventListener('hashchange',render);
 
