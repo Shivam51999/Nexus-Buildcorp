@@ -812,20 +812,20 @@ function scNote(c,P){
   if(c.state==='old')return 'Work done: Schedule Control is not sending project-wise figures yet. Its Apps Script needs updating.';
   const used=new Set();P.forEach(p=>[p.name,p.code].forEach(n=>used.add(scKey(n))));
   const other=Object.keys(c.by).filter(k=>!used.has(k)).map(k=>c.names[k]);
-  return `To be billed = work done − billed (a minus figure means billing is ahead of work). Work done is from Schedule Control for ${E(S.fy)}${c.asOn?', as on '+E(c.asOn):''}.${other.length&&!SCOPED.includes(role())?' Not matched to a project here: '+E(other.join(', '))+'.':''}`}
+  return `Balance to target = plan (annual target) − work done (a minus figure means the target is crossed). To be billed = work done − billed (a minus figure means billing is ahead of work). Work done is from Schedule Control for ${E(S.fy)}${c.asOn?', as on '+E(c.asOn):''}.${other.length&&!SCOPED.includes(role())?' Not matched to a project here: '+E(other.join(', '))+'.':''}`}
 
 /* ---------- PAGE: Projects ---------- */
 function pageProjects(tab){
   const m=M(),w=canW('projects');
   let h=tabsHTML('projects',[['list','Portfolio'],['plan','Monthly billing plan']],tab==='plan'?'plan':'list')+scopeNote();
   if(tab==='plan')return h+billingGrid();
-  const money=canR('client_invoices'),sc=scLoad(S.fy),done=m.pms.map(x=>({wd:scDone(sc,x.p),billed:x.billed})).filter(x=>x.wd!=null);
+  const money=canR('client_invoices'),sc=scLoad(S.fy),done=m.pms.map(x=>({wd:scDone(sc,x.p),billed:x.billed,plan:x.plan})).filter(x=>x.wd!=null);
   h+=`<div class="grid g4">${kpi('Projects',m.P.length,`${m.P.filter(p=>p.status==='Active').length} active`)}${kpi('Work in hand',fmtCr(m.woTot),'Across all projects','acc')}${kpi('Plan for '+planFY(),fmtCr(sum(m.P,p=>p.fy_plan)),pct(sum(m.P,p=>p.fy_plan),m.woTot)+'% of work in hand')}${kpi('Outside-developer work',m.outPlanShare.toFixed(0)+'%','Of this year\'s plan',m.outPlanShare?'good':'warn')}</div>
   <div class="tb mt"><h3>All projects</h3><span class="sp"></span><button class="btn sm" data-act="csv-projects">Export CSV</button>${w?'<button class="btn sm pri" data-act="proj-add">+ Add project</button>':''}</div>
   <div class="small muted" style="margin-bottom:8px">${scNote(sc,m.P)}</div>
-  <div class="tw"><table><thead><tr><th>Project</th><th class="n">Work in hand</th><th class="n">Plan</th><th class="n">Work done</th><th class="n">Billed</th><th class="n">To be billed</th><th></th></tr></thead><tbody>
-  ${m.pms.sort((a,b)=>b.p.wo_in_hand-a.p.wo_in_hand).map(x=>{const p=x.p,wd=scDone(sc,p);return `<tr class="row" data-go="#/project/${p.id}"><td><b>${E(p.name)}</b><br><span class="small muted">${E(p.location||'')}</span></td><td class="n">${fmtCr(p.wo_in_hand)}</td><td class="n">${fmtCr(x.plan)}</td><td class="n">${wd==null?'—':fmtCr(wd)}</td><td class="n">${fmtCr(x.billed)}</td><td class="n">${money&&wd!=null?fmtCr(wd-x.billed):'—'}</td><td>${w?`<button class="btn sm" data-act="proj-edit" data-id="${p.id}">Edit</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No projects yet</td></tr>'}
-  </tbody><tfoot><tr><td>Total</td><td class="n">${fmtCr(m.woTot)}</td><td class="n">${fmtCr(sum(m.pms,x=>x.plan))}</td><td class="n">${done.length?fmtCr(sum(done,x=>x.wd)):'—'}</td><td class="n">${fmtCr(m.billed)}</td><td class="n">${money&&done.length?fmtCr(sum(done,x=>x.wd-x.billed)):'—'}</td><td></td></tr></tfoot></table></div>`;
+  <div class="tw"><table><thead><tr><th>Project</th><th class="n">Work in hand</th><th class="n">Plan</th><th class="n">Work done</th><th class="n">Balance to target</th><th class="n">Billed</th><th class="n">To be billed</th><th></th></tr></thead><tbody>
+  ${m.pms.sort((a,b)=>b.p.wo_in_hand-a.p.wo_in_hand).map(x=>{const p=x.p,wd=scDone(sc,p);return `<tr class="row" data-go="#/project/${p.id}"><td><b>${E(p.name)}</b><br><span class="small muted">${E(p.location||'')}</span></td><td class="n">${fmtCr(p.wo_in_hand)}</td><td class="n">${fmtCr(x.plan)}</td><td class="n">${wd==null?'—':fmtCr(wd)}</td><td class="n">${wd==null?'—':fmtCr(x.plan-wd)}</td><td class="n">${fmtCr(x.billed)}</td><td class="n">${money&&wd!=null?fmtCr(wd-x.billed):'—'}</td><td>${w?`<button class="btn sm" data-act="proj-edit" data-id="${p.id}">Edit</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">No projects yet</td></tr>'}
+  </tbody><tfoot><tr><td>Total</td><td class="n">${fmtCr(m.woTot)}</td><td class="n">${fmtCr(sum(m.pms,x=>x.plan))}</td><td class="n">${done.length?fmtCr(sum(done,x=>x.wd)):'—'}</td><td class="n">${done.length?fmtCr(sum(done,x=>x.plan-x.wd)):'—'}</td><td class="n">${fmtCr(m.billed)}</td><td class="n">${money&&done.length?fmtCr(sum(done,x=>x.wd-x.billed)):'—'}</td><td></td></tr></tfoot></table></div>`;
   return h}
 function billingGrid(){
   const fy=S.fy,w=canW('billing_plan'),P=rows('projects');
